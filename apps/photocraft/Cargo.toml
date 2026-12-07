@@ -3,14 +3,18 @@ name = "photocraft"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-default-run = "photocraft"
-description = "PhotoCraft: an open-source, native image editor"
+default-run = "gdd-ai-image"
+description = "gdd AI image: an open-source, native image editor"
 build = "build.rs"
 
 [features]
 # Open HEIC/HEIF photos (the optional craft-heif crate). Not default so distributors choose
 # it; official builds (CI, packaging/, release) build with `--features heif`.
 heif = ["photocraft-codecs/heif"]
+
+[[bin]]
+name = "gdd-ai-image"
+path = "src/main.rs"
 
 [lints]
 workspace = true

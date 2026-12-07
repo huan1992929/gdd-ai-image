@@ -72,7 +72,7 @@ the signer caller has no platform input. The shared Linux leg runs the app's
 and signs with the stable OpenPGP key; the macOS leg runs `packaging/macos/nightly.sh --arch aarch64`
 unsigned on main, then `packaging/macos/nightly-sign.sh` (stable `import-cert.sh`, Developer ID,
 hardened runtime, notarization and stapling) and `nightly-verify.sh` from the protected release
-checkout. Those scripts are owned by PhotoCraft's Linux and macOS packaging authors, not by these
+checkout. Those scripts are owned by gdd AI image's Linux and macOS packaging authors, not by these
 callers. Neither leg has run on hosted runners: launch, profile isolation beside stable and the
 Launcher install still need Linux and macOS desktop QA.
 This is not a hosted no-key test, a native signing result or a working nightly feed.
@@ -104,7 +104,7 @@ advanced to.
 ## Ownership and interface
 
 - `.github/workflows/nightly.yml`: default-main registration of the unsigned producer, named
-  `PhotoCraft unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
+  `gdd AI image unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
   may be passed or inherited.
 - `.github/workflows/nightly-dispatch.yml`: completion transport only, still literally off until a
   schedule is approved. On activation it accepts
@@ -128,7 +128,7 @@ advanced to.
   request inputs are consistently `producer_run_id` and `producer_run_attempt`, while
   `tooling-revision` keeps its existing hyphen spelling. Confirm the final landed interface
   before any future pin update or activation. Unsigned inputs are `tooling-revision`, `app-name`,
-  `manual-actors` (default `[]`), `craft-fonts-ref` and `platforms`; PhotoCraft's title is reviewed source,
+  `manual-actors` (default `[]`), `craft-fonts-ref` and `platforms`; gdd AI image's title is reviewed source,
   not an `app-title` input. The reusable caller grants maximum permissions only; each
   callee job must narrow them independently.
   Shared code owns attestation validation, candidate quality, archive bounds, native signing,
@@ -154,7 +154,7 @@ without `platform`, `unsigned_artifact_name` and `windows_publisher_subject`, pl
 
 | Field | Required source of authority |
 |---|---|
-| `repository`, `repository_id` | Exact PhotoCraft repository and authenticated numeric ID |
+| `repository`, `repository_id` | Exact gdd AI image repository and authenticated numeric ID |
 | `producer_workflow_id`, `producer_workflow_path` | Real default-branch registration ID and `.github/workflows/nightly.yml` |
 | `producer_tooling_revision`, `producer_workflow_ref` | Approved shared unsigned producer/attester commit and exact reusable path at that commit |
 | `signer_workflow_path`, `signer_tooling_revision` | `.github/workflows/nightly-sign.yml` and reviewed public shared signer commit |
@@ -281,7 +281,7 @@ The same suite covers all three callers for the no-cache/no-platform-secret boun
 requires `nightly-dispatch.yml`'s jobs to stay explicitly off (a top-level OR cannot override
 false), checks the enabled producer and signer for their exact context guards (every `if:` form
 and continuation line is read), requires the manual actors to be exactly the release managers in
-both the caller and the policy, and refuses any registered nightly schedule. It also rejects changed root serialization: the fixed PhotoCraft nightly group, `queue: max`,
+both the caller and the policy, and refuses any registered nightly schedule. It also rejects changed root serialization: the fixed gdd AI image nightly group, `queue: max`,
 and `cancel-in-progress: false` must remain literal. Mutation regressions reject invalid queue
 values, cancellation and request-dependent groups. Packaging lint runs this suite in its
 independent contents-read-only `nightly-source-contract` job, including config-only changes;

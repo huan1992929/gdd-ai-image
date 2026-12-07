@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validate the staged Arch launcher without building or opening PhotoCraft.
+# Validate the staged Arch launcher without building or opening gdd AI image.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -11,15 +11,15 @@ base=photocraft-0.0.1-nightly.1-linux-x86_64
 mkdir -p "$stage/bin" "$dst" "$work/extract"
 
 # A local argv/env recorder stands in for the compiled binaries. It never opens a UI.
-cat >"$stage/bin/photocraft" <<'RECORDER'
+cat >"$stage/bin/gdd-ai-image" <<'RECORDER'
 #!/bin/sh
 printf 'config=<%s>\n' "${PHOTOCRAFT_CONFIG_DIR:-}"
 for arg in "$@"; do
   printf '<%s>\n' "$arg"
 done
 RECORDER
-chmod 755 "$stage/bin/photocraft"
-cp "$stage/bin/photocraft" "$stage/bin/photocraft-cli"
+chmod 755 "$stage/bin/gdd-ai-image"
+cp "$stage/bin/gdd-ai-image" "$stage/bin/gdd-ai-image-cli"
 
 bash "$HERE/nightly-arch-tar.sh" "$stage" "$work/stage" "$dst" "$base"
 tar -xzf "$dst/$base.tar.gz" -C "$work/extract"
@@ -28,12 +28,12 @@ bin="$work/extract/$base/bin"
 mkdir -p "$work/installed"
 cp -R "$bin" "$work/installed/bin"
 bin="$work/installed/bin"
-mv "$bin/photocraft" "$bin/photocraft-nightly"
-mv "$bin/photocraft-cli" "$bin/photocraft-nightly-cli"
+mv "$bin/gdd-ai-image" "$bin/gdd-ai-image-nightly"
+mv "$bin/gdd-ai-image-cli" "$bin/gdd-ai-image-nightly-cli"
 
 [[ ! -e "$stage/bin/.photocraft-nightly" ]]
-cmp "$stage/bin/photocraft" "$bin/.photocraft-nightly/photocraft"
-cmp "$stage/bin/photocraft-cli" "$bin/photocraft-nightly-cli"
+cmp "$stage/bin/gdd-ai-image" "$bin/.photocraft-nightly/photocraft"
+cmp "$stage/bin/gdd-ai-image-cli" "$bin/gdd-ai-image-nightly-cli"
 export HOME="$work/home with space"
 unset XDG_DATA_HOME PHOTOCRAFT_CONFIG_DIR
 expect() {

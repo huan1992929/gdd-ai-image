@@ -27,8 +27,8 @@ fn main() {
             std::process::exit(1);
         }
     };
-    println!("cargo:rerun-if-changed=../../assets/app-icon/photocraft.ico");
-    println!("cargo:rerun-if-changed=../../assets/app-icon/photocraft-nightly.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/gdd-ai-image.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/gdd-ai-image-nightly.ico");
     println!("cargo:rerun-if-env-changed=PHOTOCRAFT_REQUIRE_WINRES");
     println!("cargo:rerun-if-changed=git_checkout.rs");
     git_checkout::emit();
@@ -61,12 +61,12 @@ fn main() {
     }
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "PhotoCraft Nightly" } else { "PhotoCraft" })
-        .set("FileDescription", if nightly { "PhotoCraft Nightly image editor" } else { "PhotoCraft image editor" })
+        .set("ProductName", if nightly { "gdd AI image Nightly" } else { "gdd AI image" })
+        .set("FileDescription", if nightly { "Nightly image editor" } else { "Image editor" })
         .set("CompanyName", "Learning Machines LLC")
         .set("LegalCopyright", "Copyright (c) the PhotoCraft authors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "photocraft.exe")
-        .set("InternalName", "photocraft");
+        .set("OriginalFilename", "gdd-ai-image.exe")
+        .set("InternalName", "gdd-ai-image");
     if nightly {
         // Launcher verifies the PE ProductVersion against the exact feed identity, not FileVersion.
         res.set("ProductVersion", &built_version);

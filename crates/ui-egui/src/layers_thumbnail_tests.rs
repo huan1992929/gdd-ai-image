@@ -1,5 +1,5 @@
-//! What a click or double-click on a Layers panel thumbnail runs in PhotoCraft: the panel reports
-//! the part and modifiers (`ThumbClick`, `Activate`), PhotoCraft picks the command.
+//! What a click or double-click on a Layers panel thumbnail runs in gdd AI image: the panel reports
+//! the part and modifiers (`ThumbClick`, `Activate`), gdd AI image picks the command.
 
 use craft::layers::ui::tree::LayerPart;
 use egui::Modifiers;
