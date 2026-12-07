@@ -1,6 +1,6 @@
 # Summary
 
-[PhotoCraft Documentation](README.md)
+[gdd AI image Documentation](README.md)
 
 # Getting started
 

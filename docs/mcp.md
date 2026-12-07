@@ -2,7 +2,7 @@
 
 ## Set up
 
-Agents use PhotoCraft through its own CLI alone: `photocraft-cli mcp` is an MCP server on stdio.
+Agents use gdd AI image through its own CLI alone: `photocraft-cli mcp` is an MCP server on stdio.
 
 1. Install `photocraft-cli` onto `PATH` with `cargo install --path apps/photocraft-cli --locked`
    ([details below](#install-and-register)), or use the one a release ships
@@ -23,7 +23,7 @@ With `--headless`, as above, the agent can open files only below the read root a
 below the write root; leaving a root out denies that direction of file access. See [Start a session](#start-a-session) for more
 read roots and what a write root allows. `--headless` runs an in-process engine session without
 a window; without it, a build with the suite's experimental `AI-MCP` flag may reach the open
-PhotoCraft window instead. To drive a running PhotoCraft from scripts or tests, start it with
+gdd AI image window instead. To drive a running gdd AI image from scripts or tests, start it with
 `photocraft --control <port>` and use `photocraft-cli mcp --bridge` (below).
 
 ## Install and register
@@ -65,7 +65,7 @@ not put the CLI on `PATH`.
 
 ## Start a session
 
-PhotoCraft follows the same conventions as FilmCraft #28. Start a headless session:
+gdd AI image follows the same conventions as FilmCraft #28. Start a headless session:
 
 ```sh
 photocraft-cli mcp --headless \
@@ -114,7 +114,7 @@ headless CLI file access.
 A client has the full rights of the roots it is given: it can read any file below the read
 root, and `doc_save`, `doc_export` and the export tools can create files anywhere below the
 write root. `doc_save` and `doc_export` replace an existing file only when its extension is an
-image or document format PhotoCraft writes (PNG, JPEG, TIFF, PSD, PSB, .pcraft, OpenRaster,
+image or document format gdd AI image writes (PNG, JPEG, TIFF, PSD, PSB, .pcraft, OpenRaster,
 PDF, …) or its bytes are an image; anything else (`src/main.rs`, `.env`) is refused and left
 untouched. The multi-file exports (layers, data sets) never replace a file. An agent reads
 text from documents (layer names, metadata) that may try to steer it, so prefer a dedicated

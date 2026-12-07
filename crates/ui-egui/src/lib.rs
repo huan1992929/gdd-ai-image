@@ -1,4 +1,4 @@
-//! PhotoCraft's first UI shell, built on egui/eframe.
+//! gdd AI image's first UI shell, built on egui/eframe.
 //!
 //! This crate is deliberately thin. Every action goes through
 //! [`photocraft_engine::Session::execute`], and all UI state lives in [`state::UiState`] (plain
@@ -9,13 +9,20 @@
 #![recursion_limit = "256"]
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
-/// PhotoCraft as craft-update knows it, with its 128 px icon and accent colour: the update
+/// gdd AI image as craft-update knows it, with its 128 px icon and accent colour: the update
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
-    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.photocraft.png")),
-    accent: Some([0x2f, 0x7b, 0xf5]),
-    ..craft::update::suite::PHOTOCRAFT
+    id: "gdd-ai-image",
+    name: "gdd AI image",
+    tagline: "Image editing",
+    repo: "huan1992929/gdd-ai-image",
+    former_ids: &[],
+    former_names: &[],
+    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.gdd.aiimage.png")),
+    accent: Some([0x1b, 0x6b, 0x45]),
+    developer: "gdd",
+    bundle_id_override: Some("com.gdd.aiimage"),
 };
 
 /// Translate a string literal into the current UI language: `tl!("Image Size…")`.

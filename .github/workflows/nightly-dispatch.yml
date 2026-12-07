@@ -3,7 +3,7 @@ name: Dispatch release-ref nightly
 # Transport only, never authorization. No checkout, payload parsing or release environment.
 on:
   workflow_run:
-    workflows: [PhotoCraft unsigned nightly]
+    workflows: [gdd AI image unsigned nightly]
     types: [completed]
     branches: [main]
 
@@ -11,9 +11,7 @@ permissions: {}
 
 jobs:
   dispatch:
-    if: >-
-      github.repository == 'storytold/photocraft' &&
-      github.event_name == 'workflow_run'
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

@@ -1,9 +1,9 @@
 [book]
-authors = ["PhotoCraft contributors"]
+authors = ["gdd AI image contributors"]
 language = "en"
 multilingual = false
 src = "src"
-title = "PhotoCraft Documentation"
+title = "gdd AI image Documentation"
 
 [build]
 build-dir = "output"
