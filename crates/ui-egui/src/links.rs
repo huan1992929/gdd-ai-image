@@ -6,7 +6,6 @@ use crate::PhotocraftApp;
 
 pub const REPO: &str = "https://github.com/huan1992929/gdd-ai-image";
 pub const APP_PAGE: &str = REPO;
-pub const TUTORIALS: &str = REPO;
 pub const GITHUB: &str = REPO;
 pub const ISSUES: &str = "https://github.com/huan1992929/gdd-ai-image/issues";
 

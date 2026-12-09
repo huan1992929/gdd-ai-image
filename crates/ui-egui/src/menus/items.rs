@@ -216,6 +216,10 @@ pub fn base_rows(app: &PhotocraftApp) -> Vec<Row> {
     // 2) Our commands that Photoshop's tree doesn't list (or lists under another id).
     let mut extra: Vec<Row> = Vec::new();
     for &(id, label, path, sc) in UI_COMMANDS {
+        // An empty path keeps the command (automation) without a Help or other menu row.
+        if path.is_empty() {
+            continue;
+        }
         let mut row = Row::new(path, id, label).enabled(is_enabled(app, id));
         if let Some(chord) = shortcut_of(app, id, sc) {
             row = row.shortcut(chord);

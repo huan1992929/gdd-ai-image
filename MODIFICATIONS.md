@@ -9,6 +9,7 @@ PhotoCraft is dual-licensed under the MIT License or the Apache License, Version
 ## Main changes
 
 - User-facing name is **朝晖影像**. The window title, About window, menus, startup failure dialog, installer, Start menu shortcut, and file-type descriptions use that name.
+- The Home screen, Help menu, and About window do not offer links that open a website, repository, issue tracker, or release page.
 - Executable filenames are `gdd-ai-image` and `gdd-ai-image-cli`. Cargo package names stay `photocraft` and `photocraft-cli`.
 - Application id is `com.gdd.aiimage` (desktop file, Flatpak id, and the OS window id).
 - Windows Installer UpgradeCode is `C513858C-D1C2-48A5-8B67-897CBF362DAD`. The main component GUID is `611E4727-E3EC-43B2-BEB1-6DD18EB053AD`. These are new so an install cannot replace or be replaced by official PhotoCraft.

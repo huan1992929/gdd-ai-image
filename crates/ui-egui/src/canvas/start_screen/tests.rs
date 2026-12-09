@@ -1,5 +1,5 @@
-//! #15527: the Home screen uses the framework's Home layout, with Home and Learn in a left rail beside the content,
-//! the community links at the bottom of that rail and the 朝晖影像 title above the page.
+//! #15527: the Home screen uses the framework's Home layout, with Home in a left rail beside the content
+//! and the 朝晖影像 title above the page. The rail does not offer website or repository links.
 use crate::PhotocraftApp;
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
@@ -13,6 +13,7 @@ fn harness() -> H {
     let mut h = Harness::builder()
         .with_size(egui::vec2(1100.0, 700.0))
         .with_max_steps(64)
+        .allow_missing_glyphs()
         .with_context(app.ctx().clone())
         .build_ui_state(|ui, app: &mut Box<PhotocraftApp>| super::start_screen(app, ui), app);
     PhotocraftApp::setup_context(&h.ctx, Default::default());
@@ -30,15 +31,11 @@ fn home_and_the_links_sit_in_a_rail_left_of_the_content_at_desktop_width() {
     let h = harness();
     let hint = rect(&h, DROP_HINT);
     let title = rect(&h, "朝晖影像");
-    for label in ["Home", "Learn", "Website", "GitHub"] {
-        let link = rect(&h, label);
-        assert!(link.right() <= hint.left(), "{label} {link:?} must be in the rail left of the drop hint {hint:?}");
-        assert!(link.right() <= title.left(), "{label} {link:?} must be left of the title {title:?}");
-    }
-    assert!(rect(&h, "Home").bottom() <= rect(&h, "Learn").top(), "Learn follows Home");
-    let middle = h.ctx.content_rect().center().y;
-    for label in ["Website", "GitHub"] {
-        assert!(rect(&h, label).top() > middle, "{label} sits at the bottom of the rail");
+    let home = rect(&h, "Home");
+    assert!(home.right() <= hint.left(), "Home {home:?} must be in the rail left of the drop hint {hint:?}");
+    assert!(home.right() <= title.left(), "Home {home:?} must be left of the title {title:?}");
+    for label in ["Learn", "Website", "GitHub", "网站", "学习"] {
+        assert!(h.query_all_by_label(label).next().is_none(), "{label} is not on the home screen");
     }
     assert!(title.bottom() <= hint.top(), "the title is above the page");
 }
@@ -52,6 +49,7 @@ fn card_width(width: f32) -> f32 {
     let mut h = Harness::builder()
         .with_size(egui::vec2(width, 700.0))
         .with_max_steps(64)
+        .allow_missing_glyphs()
         .with_context(app.ctx().clone())
         .build_ui_state(|ui, app: &mut Box<PhotocraftApp>| super::start_screen(app, ui), app);
     PhotocraftApp::setup_context(&h.ctx, Default::default());

@@ -95,8 +95,8 @@ pub(crate) fn show(app: &mut PhotocraftApp, ctx: &egui::Context) {
     };
     match action {
         Action::None => {}
-        Action::OpenUrl(url) => {
-            let _ = crate::links::open(app, ctx, &url);
+        Action::OpenUrl(_url) => {
+            // Download would open the release page. The app does not offer that link.
         }
         // The guarded close path asks about unsaved work and waits for saves; the restart helper
         // relaunches once the process exits.
