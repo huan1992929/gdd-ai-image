@@ -61,7 +61,7 @@ fn main() {
     }
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "gdd AI image Nightly" } else { "gdd AI image" })
+        .set("ProductName", if nightly { "朝晖影像 Nightly" } else { "朝晖影像" })
         .set("FileDescription", if nightly { "Nightly image editor" } else { "Image editor" })
         .set("CompanyName", "Learning Machines LLC")
         .set("LegalCopyright", "Copyright (c) the PhotoCraft authors. MIT OR Apache-2.0.")

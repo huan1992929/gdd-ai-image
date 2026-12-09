@@ -1,4 +1,4 @@
-//! gdd AI image's icon names. The glyphs come from the framework's catalog and from the app's own set in
+//! 朝晖影像's icon names. The glyphs come from the framework's catalog and from the app's own set in
 //! `icon_data.rs`, registered once by [`register`]; drawing is the framework's `Icon` / `IconSpec::svg`.
 
 use std::borrow::Cow;
@@ -45,7 +45,7 @@ mod tests {
     use crate::icon_data::ICONS;
 
     /// A missing glyph paints nothing and only logs, so a call site left on a renamed (hyphenated)
-    /// name is caught here: every name gdd AI image asks for resolves once the app set is registered.
+    /// name is caught here: every name 朝晖影像 asks for resolves once the app set is registered.
     #[test]
     fn every_name_photocraft_asks_for_resolves() {
         register();

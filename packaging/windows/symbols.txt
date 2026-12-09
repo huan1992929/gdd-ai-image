@@ -1,15 +1,15 @@
-gdd AI image debug symbols
+朝晖影像 debug symbols
 
 gdd_ai_image.pdb and gdd_ai_image_cli.pdb are the debug symbols of gdd-ai-image.exe and
 gdd-ai-image-cli.exe from the release with the same version and architecture as this zip. They
 were written by the same build as those exes, so they match only them: a PDB from a local build
 of the same commit doesn't.
 
-They hold gdd AI image's function names (release builds carry no source line tables), which is
-what a profiler needs to show where the time goes. gdd AI image doesn't need them to run.
+They hold 朝晖影像's function names (release builds carry no source line tables), which is
+what a profiler needs to show where the time goes. 朝晖影像 doesn't need them to run.
 
 To use them, either copy both files next to gdd-ai-image.exe (the installer's folder, by default
-C:\Program Files\gdd AI image), or add this folder to the profiler's symbol path:
+C:\Program Files\朝晖影像), or add this folder to the profiler's symbol path:
 
   Windows Performance Analyzer: Trace > Configure Symbol Paths, add this folder, then
                                 Trace > Load Symbols.
@@ -17,5 +17,5 @@ C:\Program Files\gdd AI image), or add this folder to the profiler's symbol path
   Visual Studio:                Tools > Options > Debugging > Symbols, add this folder.
   Any tool reading _NT_SYMBOL_PATH: set _NT_SYMBOL_PATH to this folder.
 
-When you share a profile in a gdd AI image issue, say which version and architecture you ran
+When you share a profile in a 朝晖影像 issue, say which version and architecture you ran
 (Help > System Info).

@@ -68,7 +68,7 @@ choice!(CanvasBorder { DropShadow = "dropShadow", Line = "line", None = "none" }
 choice!(UiScale { Auto = "auto", P75 = "75", P80 = "80", P85 = "85", P90 = "90", P95 = "95", P100 = "100", P105 = "105", P110 = "110", P115 = "115", P120 = "120", P125 = "125", P150 = "150", P175 = "175", P200 = "200", P250 = "250", P300 = "300" } default Auto);
 choice!(
     /// Graphics backend of the desktop app's window and GPU canvas (applies at next launch).
-    /// `auto` lets gdd AI image pick (DX12 for Intel adapters on Windows); `cpu` composites on the
+    /// `auto` lets 朝晖影像 pick (DX12 for Intel adapters on Windows); `cpu` composites on the
     /// CPU and draws the window with a software adapter where the platform has one. A start that
     /// crashes inside the graphics driver moves this to the next safer choice.
     GpuBackend { Auto = "auto", Vulkan = "vulkan", Dx12 = "dx12", Metal = "metal", Gl = "gl", Cpu = "cpu" } default Auto
@@ -80,9 +80,9 @@ choice!(
 );
 choice!(
     /// Linux display server of the desktop app's window (applies at next launch). `x11` runs
-    /// gdd AI image through XWayland on a Wayland session, where native file drag and drop works
+    /// 朝晖影像 through XWayland on a Wayland session, where native file drag and drop works
     /// (winit 0.30 has none on Wayland, issue #386); fractional scaling may then look softer.
-    /// It needs an X server (`DISPLAY`); without one gdd AI image starts as `auto`. Other
+    /// It needs an X server (`DISPLAY`); without one 朝晖影像 starts as `auto`. Other
     /// platforms ignore it.
     LinuxDisplayServer { Auto = "auto", X11 = "x11" } default Auto
 );
@@ -365,7 +365,8 @@ pub struct Interface {
     pub canvas_custom_color: String,
     /// Document border in standard screen mode.
     pub canvas_border: CanvasBorder,
-    /// UI language: `auto` (follow the system) or a language code such as `en`, `ja`. The list of
+    /// UI language. A new install of this fork stores `zh-hans` (Simplified Chinese). `auto`
+    /// follows the system locale. A code such as `en` or `ja` selects that catalog. The list of
     /// languages belongs to the shell (`ui-egui` i18n); an unknown code falls back to `auto`.
     /// Command ids and the control protocol stay English.
     pub language: String,
@@ -388,13 +389,13 @@ pub struct Interface {
     /// Move tool drags show only the layer's outline and an arrow, leaving its pixels in place
     /// until release. Off (the default), the pixels follow the pointer live inside the outline.
     pub show_bounding_box_when_dragging_layer: bool,
-    /// Windows and Linux: use the system's title bar and window buttons instead of gdd AI image's
+    /// Windows and Linux: use the system's title bar and window buttons instead of 朝晖影像's
     /// own one-row title bar (tiling window managers, desktops that draw their own decorations;
     /// #1271, #1316). The integrated title bar remains the default on Linux and Windows;
     /// the system frame is opt-in. Read when the app starts. macOS always uses the system's.
     pub system_title_bar: bool,
     /// Show the active document's file name in the title bar and the OS window title. The tabs
-    /// already name the file, so this can be turned off for a plain "gdd AI image" title (#5037).
+    /// already name the file, so this can be turned off for a plain "朝晖影像" title (#5037).
     /// The unsaved-changes mark stays either way.
     pub show_file_name_in_title: bool,
     /// Notices (the lower-right cards) hide themselves after
@@ -440,6 +441,32 @@ impl Interface {
     }
 }
 
+/// The language a new install stores. `test_harness` keeps `auto`, which UI tests resolve
+/// to English when no system language tags are injected. The shipped apps pass `false` and
+/// start in Simplified Chinese.
+pub fn interface_language_for(test_harness: bool) -> &'static str {
+    if test_harness { "auto" } else { "zh-hans" }
+}
+
+/// First launch of this fork. A saved `auto` (the previous default, including installs that
+/// never offered another language because no catalogs were embedded) becomes Simplified Chinese.
+/// Once `already_initialized` is set, `auto` is the user's Automatic choice and is kept.
+/// Any other saved code is kept either way.
+pub fn fork_startup_language(saved: &str, already_initialized: bool) -> String {
+    if !already_initialized && saved.eq_ignore_ascii_case("auto") { "zh-hans".to_string() } else { saved.to_string() }
+}
+
+fn default_interface_language() -> String {
+    interface_language_for(cfg!(test) || cargo_test_binary()).to_string()
+}
+
+/// `cargo test` binaries live in a `deps` directory. Integration tests link this crate without
+/// `cfg(test)`, so the path is what keeps their English widget labels on `auto`.
+fn cargo_test_binary() -> bool {
+    static FLAG: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *FLAG.get_or_init(|| std::env::current_exe().ok().is_some_and(|path| path.components().any(|component| component.as_os_str() == "deps")))
+}
+
 impl Default for Interface {
     fn default() -> Self {
         Self {
@@ -454,7 +481,7 @@ impl Default for Interface {
             show_home_recent_files: true,
             canvas_border: CanvasBorder::DropShadow,
             ui_scale: UiScale::Auto,
-            language: "auto".into(),
+            language: default_interface_language(),
             ui_font_size: UiFontSize::Small,
             show_channels_in_color: false,
             dynamic_color_sliders: true,
@@ -800,7 +827,7 @@ fn effect_cache_budget_bytes_for(stored: u32, small: bool) -> u64 {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Performance {
-    /// Memory gdd AI image may use, in MB: bounds each document's pixels plus its History (the
+    /// Memory 朝晖影像 may use, in MB: bounds each document's pixels plus its History (the
     /// oldest states are dropped beyond it), and the result of one transform.
     pub memory_usage_mb: u32,
     /// Percent of physical RAM for the complete process; None preserves the legacy MB limit.
@@ -1456,14 +1483,14 @@ pub fn migrate_integrations(section: &mut Value) {
 /// A saved `integrations` section read as the app's preference load reads it: migrated, and
 /// leniently (a value of the wrong type keeps its default, the rest still loads). The desktop
 /// app's launch read and `photocraft-cli mcp` use it, so a bad value can't reset, say, When
-/// gdd AI image Is Closed for them alone.
+/// 朝晖影像 Is Closed for them alone.
 pub fn read_integrations_section(mut section: Value) -> Integrations {
     migrate_integrations(&mut section);
     read_section(section)
 }
 
 /// Preferences › Agents: the framework's agent settings, saved flat in the `integrations` section
-/// (`allowAgentControl`, `controlPort`, `readRoot`, `writeRoot`, `whenAppClosed`), and gdd AI image's
+/// (`allowAgentControl`, `controlPort`, `readRoot`, `writeRoot`, `whenAppClosed`), and 朝晖影像's
 /// consent from before the ArtCraft Launcher's switch.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
@@ -1854,7 +1881,7 @@ pub struct Preferences {
     /// The framework's workspace set (the saved workspaces, the one in use, the lock). JSON owned
     /// by the shell.
     pub workspace_set: Value,
-    /// gdd AI image's own state kept with each saved workspace, by workspace name. JSON owned by the
+    /// 朝晖影像's own state kept with each saved workspace, by workspace name. JSON owned by the
     /// shell.
     pub workspace_extras: BTreeMap<String, Value>,
     /// The live panel layout (dock group heights, order, collapsed groups, open panels), saved

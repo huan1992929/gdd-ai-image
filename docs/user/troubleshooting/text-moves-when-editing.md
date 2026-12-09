@@ -1,11 +1,11 @@
 ---
 title: Text moves when I start editing a PSD text layer
-description: In gdd AI image 0.7.0, a text layer from a Photoshop file can jump when you click it with the Type tool. gdd AI image 0.8.2 fixes the known causes; update.
+description: In 朝晖影像 0.7.0, a text layer from a Photoshop file can jump when you click it with the Type tool. 朝晖影像 0.8.2 fixes the known causes; update.
 order: 20
 verified: 0.8.2
 ---
 
-Update gdd AI image. In version 0.7.0, a text layer from a Photoshop file could jump or disappear when you started editing it. gdd AI image 0.8.2 reads the text's styles and position the way Photoshop saved them, so the text stays where it was.
+Update 朝晖影像. In version 0.7.0, a text layer from a Photoshop file could jump or disappear when you started editing it. 朝晖影像 0.8.2 reads the text's styles and position the way Photoshop saved them, so the text stays where it was.
 
 ## Symptoms
 
@@ -22,7 +22,7 @@ If you already saved the file in 0.7.0 after the text moved, the moved text is n
 
 ## Why this happens
 
-Clicking a PSD text layer with the Type tool starts editing it, and gdd AI image then lays the text out itself instead of showing the pixels Photoshop saved. gdd AI image 0.7.0 read the alignment and size of each run of text only from Photoshop's default styles, and ignored part of the text position that recent Photoshop versions store. Both are fixed in 0.8.2 ([issue 3795](https://github.com/huan1992929/gdd-ai-image/issues/3795), [pull request 3819](https://github.com/huan1992929/gdd-ai-image/pull/3819)).
+Clicking a PSD text layer with the Type tool starts editing it, and 朝晖影像 then lays the text out itself instead of showing the pixels Photoshop saved. 朝晖影像 0.7.0 read the alignment and size of each run of text only from Photoshop's default styles, and ignored part of the text position that recent Photoshop versions store. Both are fixed in 0.8.2 ([issue 3795](https://github.com/huan1992929/gdd-ai-image/issues/3795), [pull request 3819](https://github.com/huan1992929/gdd-ai-image/pull/3819)).
 
 ## Still stuck?
 

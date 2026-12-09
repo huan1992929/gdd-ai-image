@@ -30,9 +30,9 @@ jobs:
     uses: storytold/craft-common-actions/.github/workflows/windows-arm64.yml@main
     with:
       app-name: gdd-ai-image
-      app-dir: gdd AI image
-      app-title: gdd AI image
-      install-relative-path: Programs/gdd AI image
+      app-dir: 朝晖影像
+      app-title: 朝晖影像
+      install-relative-path: Programs/朝晖影像
       install-scope: perUser
       main-binary: gdd-ai-image.exe
       cli-binary: gdd-ai-image-cli.exe

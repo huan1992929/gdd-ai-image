@@ -1,6 +1,6 @@
-//! Sandboxed WebAssembly plug-ins for gdd AI image.
+//! Sandboxed WebAssembly plug-ins for 朝晖影像.
 //!
-//! A plug-in is a WebAssembly module that implements the gdd AI image plug-in ABI (v1, documented
+//! A plug-in is a WebAssembly module that implements the 朝晖影像 plug-in ABI (v1, documented
 //! in `docs/plugins.md`). It runs in [`wasmi`], a pure-Rust interpreter, with:
 //!
 //! - **no host imports**: no WASI, file system, network, clock or randomness. A module that

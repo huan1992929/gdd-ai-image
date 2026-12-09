@@ -175,7 +175,7 @@ pub(super) fn rules(ctx: &egui::Context) -> Vec<SettingRule> {
     ] {
         tweak(&mut rules, path, |r| r.hidden());
     }
-    // The web build has no Agents page (`custom_rows::AGENTS_PAGE`): it shows the settings gdd AI image had before the
+    // The web build has no Agents page (`custom_rows::AGENTS_PAGE`): it shows the settings 朝晖影像 had before the
     // ArtCraft Launcher's switch.
     if cfg!(target_arch = "wasm32") {
         for key in ["connectAgents", "readRoot", "writeRoot", "whenAppClosed"] {

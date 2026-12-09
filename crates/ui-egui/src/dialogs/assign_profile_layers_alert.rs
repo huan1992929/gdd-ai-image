@@ -14,7 +14,7 @@ use crate::PhotocraftApp;
 /// Its "Don't show again", under `Preferences::dialogs`.
 pub const PREF: &str = "edit.assignProfile.layers";
 
-/// gdd AI image's own wording of the reference application's warning.
+/// 朝晖影像's own wording of the reference application's warning.
 const QUESTION: &str = "Giving the document another profile can change how its layers look. Assign a profile anyway?";
 
 /// The tag of the open question.

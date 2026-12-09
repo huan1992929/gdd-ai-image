@@ -1,4 +1,4 @@
-//! Geometry primitives shared by every gdd AI image crate.
+//! Geometry primitives shared by every 朝晖影像 crate.
 //!
 //! Document space is integer pixels with the origin at the canvas top-left.
 //! Layers may extend beyond the canvas (negative coordinates are valid).

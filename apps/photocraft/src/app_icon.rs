@@ -38,7 +38,7 @@ fn icon_png(flavor: crate::build_flavor::BuildFlavor, macos: bool) -> &'static [
 }
 
 /// Whether the window gets [`window_icon`] at runtime: everywhere except inside a macOS app
-/// bundle. There the Dock shows the bundle's `gdd AI image.icns` (`CFBundleIconFile`), which macOS
+/// bundle. There the Dock shows the bundle's `朝晖影像.icns` (`CFBundleIconFile`), which macOS
 /// renders in its own style (Liquid Glass and its tinted and dark variants); a runtime PNG
 /// replaced it with a flat picture (#5849). `exe` is the running executable.
 pub fn sets_runtime_icon(exe: Option<&std::path::Path>) -> bool {
@@ -123,7 +123,7 @@ mod tests {
     fn only_a_macos_app_bundle_skips_the_runtime_icon() {
         use std::path::Path;
         assert!(in_app_bundle(Path::new("/Applications/gdd AI image.app/Contents/MacOS/photocraft")));
-        assert!(in_app_bundle(Path::new("/Users/a/Downloads/gdd AI image Beta.APP/Contents/MacOS/photocraft")));
+        assert!(in_app_bundle(Path::new("/Users/a/Downloads/朝晖影像 Beta.APP/Contents/MacOS/photocraft")));
         assert!(!in_app_bundle(Path::new("/Users/a/src/photocraft/target/release/photocraft")));
         assert!(!in_app_bundle(Path::new("/opt/Contents/MacOS/photocraft")), "not inside a .app");
         assert!(!in_app_bundle(Path::new("/.app/Contents/MacOS/photocraft")), "a bare `.app` is no bundle name");
@@ -160,8 +160,8 @@ mod tests {
         let png = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/com.gdd.aiimage.png");
         let icon = eframe::icon_data::from_png_bytes(png).unwrap();
         assert_eq!(icon.width, 256);
-        assert_eq!(icon.rgba[(10 * 256 + 10) * 4 + 3], 255, "the placeholder icon is a solid square");
-        assert_eq!(icon.rgba[(128 * 256 + 2) * 4 + 3], 255, "the tile is full bleed");
+        assert_eq!(icon.rgba[(10 * 256 + 10) * 4 + 3], 0, "the rounded corner stays clear");
+        assert_eq!(icon.rgba[(20 * 256 + 20) * 4 + 3], 255, "the mark fills the tile inside the corner");
     }
 
     /// The `.ico` build.rs embeds: every size Windows asks for, each a valid PNG or BMP image.

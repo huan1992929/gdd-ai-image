@@ -1,6 +1,6 @@
 {
   "id": "photocraft",
-  "name": "gdd AI image",
+  "name": "朝晖影像",
   "upgradeCode": "C513858C-D1C2-48A5-8B67-897CBF362DAD",
   "sources": [
     "photocraft.wxs"
@@ -154,7 +154,7 @@
       "-1",
       "Software\\Classes\\Applications\\gdd-ai-image.exe",
       "FriendlyAppName",
-      "gdd AI image"
+      "朝晖影像"
     ],
     [
       "-1",
@@ -296,7 +296,7 @@
     ],
     [
       "-1",
-      "Software\\gdd AI image",
+      "Software\\朝晖影像",
       "InstallDir",
       "[INSTALLFOLDER]"
     ]

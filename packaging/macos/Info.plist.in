@@ -37,9 +37,9 @@
     <string>nb</string>
   </array>
   <key>CFBundleDisplayName</key>
-  <string>gdd AI image</string>
+  <string>朝晖影像</string>
   <key>CFBundleName</key>
-  <string>gdd AI image</string>
+  <string>朝晖影像</string>
   <key>CFBundleExecutable</key>
   <string>gdd-ai-image</string>
   <key>CFBundleIdentifier</key>
@@ -75,21 +75,21 @@
   <key>NSHumanReadableCopyright</key>
   <string>Copyright © the PhotoCraft authors. MIT OR Apache-2.0.</string>
 
-  <!-- gdd AI image's own format. -->
+  <!-- 朝晖影像's own format. -->
   <key>UTExportedTypeDeclarations</key>
   <array>
     <dict>
       <key>UTTypeIdentifier</key>
       <string>com.gdd.aiimage.document</string>
       <key>UTTypeDescription</key>
-      <string>gdd AI image Document</string>
+      <string>朝晖影像 Document</string>
       <key>UTTypeConformsTo</key>
       <array>
         <string>public.data</string>
         <string>public.image</string>
       </array>
       <key>UTTypeIconFile</key>
-      <string>gdd AI image</string>
+      <string>gdd-ai-image</string>
       <key>UTTypeTagSpecification</key>
       <dict>
         <key>public.filename-extension</key>
@@ -185,13 +185,13 @@
   <array>
     <dict>
       <key>CFBundleTypeName</key>
-      <string>gdd AI image Document</string>
+      <string>朝晖影像 Document</string>
       <key>CFBundleTypeRole</key>
       <string>Editor</string>
       <key>LSHandlerRank</key>
       <string>Owner</string>
       <key>CFBundleTypeIconFile</key>
-      <string>gdd AI image</string>
+      <string>gdd-ai-image</string>
       <key>LSItemContentTypes</key>
       <array><string>com.gdd.aiimage.document</string></array>
     </dict>

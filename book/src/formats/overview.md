@@ -1,6 +1,6 @@
 # Format overview
 
-External bytes enter gdd AI image through four main paths:
+External bytes enter 朝晖影像 through four main paths:
 
 - `craft-psd` parses and writes PSD and PSB structures.
 - `photocraft-codecs` decodes and encodes flat raster formats.

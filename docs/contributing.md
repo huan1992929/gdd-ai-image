@@ -75,7 +75,7 @@ xtask/                       cargo xtask layers | wasm | ci | stats | corpus | t
 Priorities: important infrastructure first, then low-hanging parity, then the long tail.
 
 0. **Read `ROADMAP.md`, then `docs/gaps.md`.** `docs/target-app-parity.md` says, dimension by
-   dimension, where gdd AI image is lacking; `docs/gaps.md` ranks the work. `docs/parity-checklist.md`
+   dimension, where 朝晖影像 is lacking; `docs/gaps.md` ranks the work. `docs/parity-checklist.md`
    (menu wiring) is not a measure of behaviour. When your work moves a number or closes a gap,
    update the parity doc and gap entry it belongs to, with the date, and bump their status line
    and revision history.

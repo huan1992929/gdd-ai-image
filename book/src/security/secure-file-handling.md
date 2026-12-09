@@ -1,6 +1,6 @@
 # Secure file handling
 
-gdd AI image reads and writes documents in the desktop app, CLI, headless RPC server, and MCP server.
+朝晖影像 reads and writes documents in the desktop app, CLI, headless RPC server, and MCP server.
 Remote automation paths are untrusted names resolved beneath explicitly granted roots.
 
 ## Implemented

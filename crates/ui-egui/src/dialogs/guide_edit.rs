@@ -1,4 +1,4 @@
-//! A guide dialog's draft. Rendering and command validation stay in gdd AI image; the
+//! A guide dialog's draft. Rendering and command validation stay in 朝晖影像; the
 //! [`edit_session`](crate::edit_session) module owns proposal validity, stale-context rejection
 //! and the single-use/no-op commit decision.
 use craft::ui::dialog::DialogId;

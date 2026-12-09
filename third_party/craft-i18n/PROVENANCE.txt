@@ -1,0 +1,16 @@
+Interface catalogs vendored for this fork so a normal build embeds translations
+without a separate craft-i18n checkout.
+
+Source: https://github.com/storytold/craft-i18n
+Commit: e56d26244bbac099bfd42e23fb12f78a4be418a7 (the pin in craft-i18n.rev)
+Licence: MIT OR Apache-2.0 (LICENSE-MIT and LICENSE-APACHE in this directory)
+Copyright: 2026 ArtCraft Team and the craft-i18n contributors
+Translator credits: ATTRIBUTION.md
+
+Copied files are locales/<code>/photocraft.tsv and locales/<code>/common.tsv for the
+languages registered in crates/ui-egui/src/i18n.rs. Other apps' catalogs in that
+repository are not included.
+
+Simplified Chinese rows whose English key says 朝晖影像 were added in
+locales/zh-hans/photocraft.tsv for strings this fork reworded. Those rows use the
+same licence. The product name is kept as 朝晖影像.

@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Regenerate every app icon from assets/app-icon/gdd-ai-image.svg (the canonical master).
+# The committed PNG, ICO and ICNS files are cropped from the supplied 朝晖影像 artwork.
+# This script can rebuild sizes from assets/app-icon/gdd-ai-image.svg, which is only a
+# simplified drawing of that mark. Running it replaces the supplied rasters.
 #
 # Needs: resvg (brew install resvg / cargo install resvg). On macOS, iconutil also writes the
 # .icns. The outputs are committed, so packaging never needs these tools.

@@ -1,6 +1,6 @@
 {
-  "title": "gdd AI image placeholder icons",
+  "title": "朝晖影像 nightly icons",
   "author": "gdd-ai-image fork",
   "license": "MIT OR Apache-2.0",
-  "method": "Solid green square with a white letter G, drawn with the bundled Inter Bold font. Not the upstream app icon."
+  "method": "The same supplied mountain mark as the stable icon (ink blue, teal, white frame, warm light at the lower right, no sun and no wordmark), darkened. Raster files are cropped from the owner's JPEG; the SVG is only a simplified drawing."
 }

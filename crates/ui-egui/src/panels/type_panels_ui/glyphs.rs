@@ -1,4 +1,4 @@
-//! The Glyphs panel body: the framework's `GlyphsPanel` over gdd AI image's text engine.
+//! The Glyphs panel body: the framework's `GlyphsPanel` over 朝晖影像's text engine.
 
 use std::hash::{Hash, Hasher};
 

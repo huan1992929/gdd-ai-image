@@ -1,6 +1,6 @@
 # Rendering
 
-gdd AI image has two compositors with distinct roles:
+朝晖影像 has two compositors with distinct roles:
 
 - `photocraft-compose` is the CPU compositor and correctness oracle used by export and tests.
 - `photocraft-gpu` plans and executes supported canvas composition through wgpu.

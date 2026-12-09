@@ -1,4 +1,4 @@
-//! The gdd AI image engine's vector-area commands: alignment, layer comps, layer CSS and XMP, notes,
+//! The 朝晖影像 engine's vector-area commands: alignment, layer comps, layer CSS and XMP, notes,
 //! path editing, rasterized layer styles, smart-object SVG, traps and the type area, caret, mask
 //! and style commands.
 //!

@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=gdd AI image
+Name=朝晖影像
 GenericName=Image Editor
 Comment=Edit photos and layered PSD documents
 Exec=gdd-ai-image %F

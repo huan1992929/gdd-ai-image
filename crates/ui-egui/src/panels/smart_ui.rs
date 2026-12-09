@@ -11,7 +11,7 @@ use serde_json::{Value, json};
 use crate::PhotocraftApp;
 
 /// The display name of a smart filter (its command's label without the ellipsis). A Photoshop
-/// filter gdd AI image doesn't implement shows its own name and is marked as kept as is.
+/// filter 朝晖影像 doesn't implement shows its own name and is marked as kept as is.
 pub(crate) fn filter_label(f: &photocraft_doc::SmartFilter) -> String {
     let command = f.command.as_str();
     if command == photocraft_engine::smart_cmds::UNSUPPORTED_FILTER {

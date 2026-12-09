@@ -300,7 +300,7 @@ mod tests {
             .run(
                 "type.create",
                 json!({
-                    "text": "gdd AI image Text",
+                    "text": "朝晖影像 Text",
                     "size": 32,
                     "x": 100,
                     "y": 100,

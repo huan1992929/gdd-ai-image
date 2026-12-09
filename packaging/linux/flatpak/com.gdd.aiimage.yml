@@ -1,4 +1,4 @@
-# Flatpak manifest for gdd AI image, ready for a Flathub submission.
+# Flatpak manifest for 朝晖影像, ready for a Flathub submission.
 #
 # Flatpak builds run offline, so the crate sources must be vendored first. From the repo root:
 #

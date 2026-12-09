@@ -183,7 +183,7 @@ fn appearance_choices_validate_and_legacy_theme_still_selects() {
     }
 }
 
-/// Names gdd AI image saved before theme ids, in any spelling `ui.set` took, read as ids: in the
+/// Names 朝晖影像 saved before theme ids, in any spelling `ui.set` took, read as ids: in the
 /// slots and the favorites. Old clients still read the single theme: the id the appearance mode
 /// shows.
 #[test]
@@ -1266,4 +1266,26 @@ fn workflow_presets_sharing_a_name_are_refused() {
     let mut prefs = Preferences::default();
     prefs.set("rawDefaults.workflowPresets", distinct).unwrap();
     assert_eq!(prefs.raw_defaults.workflow_presets.len(), 2);
+}
+
+/// This fork starts in Simplified Chinese. A saved Automatic choice is kept only after the
+/// first-launch migration; English and Chinese both round-trip through the preference file.
+#[test]
+fn shipped_interface_language_is_simplified_chinese_and_a_choice_round_trips() {
+    assert_eq!(interface_language_for(false), "zh-hans");
+    assert_eq!(interface_language_for(true), "auto");
+    assert_eq!(fork_startup_language("auto", false), "zh-hans");
+    assert_eq!(fork_startup_language("AUTO", false), "zh-hans");
+    assert_eq!(fork_startup_language("auto", true), "auto");
+    assert_eq!(fork_startup_language("en", false), "en");
+    assert_eq!(fork_startup_language("zh-hans", true), "zh-hans");
+    let mut session = crate::session();
+    session.execute("prefs.set", json!({"path": "interface.language", "value": "zh-hans"})).unwrap();
+    let mut restored = crate::session();
+    restored.load_prefs_json(&session.prefs_to_json()).unwrap();
+    assert_eq!(restored.prefs().interface.language, "zh-hans");
+    session.execute("prefs.set", json!({"path": "interface.language", "value": "en"})).unwrap();
+    let mut restored = crate::session();
+    restored.load_prefs_json(&session.prefs_to_json()).unwrap();
+    assert_eq!(restored.prefs().interface.language, "en");
 }

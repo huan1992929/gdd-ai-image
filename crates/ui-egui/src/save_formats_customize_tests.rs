@@ -1,4 +1,4 @@
-//! The real gdd AI image dialog and engine preference command, exercised with built-in format names.
+//! The real 朝晖影像 dialog and engine preference command, exercised with built-in format names.
 
 use egui::accesskit::Role;
 use egui::{Key, Pos2};

@@ -1,6 +1,6 @@
-# gdd AI image
+# 朝晖影像
 
-gdd AI image is a modified version of [PhotoCraft](https://github.com/storytold/photocraft), an open-source native image editor by the ArtCraft / storytold team.
+朝晖影像 is a modified version of [PhotoCraft](https://github.com/storytold/photocraft), an open-source native image editor by the ArtCraft / storytold team.
 
 This fork changes the user-facing name, icons, installer identity, and update target. The image-editing engine is the upstream code. Internal Rust crate names stay `photocraft-*` so the build still matches the upstream layout.
 

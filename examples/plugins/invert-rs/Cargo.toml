@@ -1,12 +1,12 @@
 [package]
 name = "photocraft-plugin-invert"
-description = "Example gdd AI image WebAssembly filter plug-in: Invert"
+description = "Example 朝晖影像 WebAssembly filter plug-in: Invert"
 version = "1.0.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 publish = false
 
-# Not a member of the gdd AI image workspace: it builds for wasm32-unknown-unknown only.
+# Not a member of the 朝晖影像 workspace: it builds for wasm32-unknown-unknown only.
 [workspace]
 
 [lib]

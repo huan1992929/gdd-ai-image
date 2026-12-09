@@ -83,13 +83,13 @@ pub const SHELL_COMMANDS: &[(&str, &str, &[&str], Option<&str>)] = &[
     ("window.previousDocument", "Previous Document", &[], Some("Ctrl+Shift+Tab")),
     ("edit.search", "Search…", &["Edit"], Some("Cmd+F")),
     ("help.discord", "Project page", &[], None),
-    ("help.website", "gdd AI image", &["Help"], None),
+    ("help.website", "朝晖影像", &["Help"], None),
     ("help.artcraftWebsite", "Project page", &[], None),
     ("help.github", "Source code", &["Help"], None),
     ("help.reportIssue", "Report an Issue…", &["Help"], None),
     ("help.checkForUpdates", "Check for Updates…", &["Help"], None),
     ("help.systemInfo", "System Info…", &["Help"], None),
-    ("help.about", "About gdd AI image", &["Help"], None),
+    ("help.about", "About 朝晖影像", &["Help"], None),
 ];
 
 /// The tools, in toolbar order: shortcut id (`tools.select.<tool>`), Photoshop's name for it

@@ -19,7 +19,7 @@ use crate::preset_bridge::{ActionRecovery, SaveWarning};
 type Inbox = Arc<Mutex<Vec<(String, Vec<u8>)>>>;
 type PlaceInbox = photocraft_ui_egui::PlaceInbox;
 
-/// Everything File › Open reads: gdd AI image, Photoshop, OpenRaster, Krita and Affinity documents, flat images, and
+/// Everything File › Open reads: 朝晖影像, Photoshop, OpenRaster, Krita and Affinity documents, flat images, and
 /// Photoshop brushes (.abr), gradients (.grd), layer styles (.asl) and swatches (.aco, .act, .ase), which go to the preset libraries.
 const OPEN_EXTS: &[&str] = &[
     "pcraft", "pdn", "ora", "xcf", "xcfgz", "gz", "kra", "krz", "psd", "psb", "psdt", "png", "jpg", "jpeg", "tif", "tiff", "tx", "webp", "gif", "bmp", "tga",
@@ -145,7 +145,7 @@ pub fn start() {
         if let Some(el) = document.get_element_by_id("photocraft_loading") {
             match result {
                 Ok(()) => el.remove(),
-                Err(e) => el.set_inner_html(&format!("<p>gdd AI image failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
+                Err(e) => el.set_inner_html(&format!("<p>朝晖影像 failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
             }
         }
     });
@@ -625,6 +625,7 @@ fn load_initial_preferences(presets: &crate::preset_bridge::Bridge, legacy_defin
 
     let stored = stored_preferences();
     let mut prefs: Value = stored.as_deref().and_then(|text| serde_json::from_str(text).ok()).filter(Value::is_object).unwrap_or_else(|| json!({}));
+    let language_changed = apply_fork_language_default(&mut prefs);
     if let Some(keys) = presets.committed_action_keys().or_else(|| (!legacy_definitions_loaded).then(ActionKeys::default)) {
         // An authoritative empty map also replaces old rows. When storage could not be read,
         // the old localStorage rows cannot be matched with a known definition generation.
@@ -637,8 +638,33 @@ fn load_initial_preferences(presets: &crate::preset_bridge::Bridge, legacy_defin
         Some(prefs.to_string())
     } else {
         presets.load_action_keys(0, ActionKeys::from_legacy(&prefs));
-        stored
+        if language_changed { Some(prefs.to_string()) } else { stored }
     }
+}
+
+/// First visit in the browser, and a saved Automatic choice from before Chinese was the default,
+/// opens in Simplified Chinese. The marker keeps a later Automatic choice.
+fn apply_fork_language_default(prefs: &mut serde_json::Value) -> bool {
+    use serde_json::json;
+    const MARKER: &str = "gdd.languageDefaulted";
+    let initialized = local_storage().and_then(|storage| storage.get_item(MARKER).ok()).flatten().is_some();
+    let lang = prefs.get("interface").and_then(|v| v.get("language")).and_then(|v| v.as_str()).unwrap_or("auto");
+    let next = photocraft_engine::prefs::fork_startup_language(lang, initialized);
+    let changed = next != lang;
+    if changed {
+        if !prefs.get("interface").is_some_and(serde_json::Value::is_object) {
+            prefs["interface"] = json!({});
+        }
+        if let Some(interface) = prefs.get_mut("interface").and_then(|v| v.as_object_mut()) {
+            interface.insert("language".into(), json!(next));
+        }
+    }
+    if !initialized {
+        if let Some(storage) = local_storage() {
+            let _ = storage.set_item(MARKER, "1");
+        }
+    }
+    changed
 }
 
 fn save_local_preferences(text: &str) -> Result<(), String> {

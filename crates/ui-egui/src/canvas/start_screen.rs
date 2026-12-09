@@ -1,4 +1,4 @@
-//! The Home screen: the framework start page with gdd AI image's recent files, links and drop hint, and the Home rule
+//! The Home screen: the framework start page with 朝晖影像's recent files, links and drop hint, and the Home rule
 //! the options bar's button, the rail's Home link and `window.home` share.
 
 use craft::behavior::IconId;

@@ -1,4 +1,4 @@
-//! Render the full gdd AI image UI offscreen (no window, no focus stealing) and save a PNG.
+//! Render the full 朝晖影像 UI offscreen (no window, no focus stealing) and save a PNG.
 //!
 //! ```sh
 //! cargo run --release -p photocraft-ui-egui --example snapshot -- \
@@ -107,10 +107,18 @@ fn main() {
         .with_size(egui::vec2(w, h))
         .with_pixels_per_point(scale)
         .with_max_steps(64)
+        // Chinese is drawn before the on-demand CJK loader has a face. A box for that
+        // first pass lets the loader register a system font on the next one.
+        .allow_missing_glyphs()
         .with_render_options(render_options)
         .wgpu()
         .build_eframe(move |cc| {
+            // kittest panics on a missing glyph. Chinese labels appear before the on-demand
+            // CJK loader has registered a system face, so allow a box for that first pass.
             PhotocraftApp::setup_context(&cc.egui_ctx, Default::default());
+            // kittest panics on a missing glyph. Chinese labels appear before the on-demand
+            // CJK loader has registered a system face, so allow a box for that first pass.
+            cc.egui_ctx.set_missing_glyph_policy(egui::MissingGlyphPolicy::Tofu);
             let mut services = services;
             services.is_wayland = wayland_notice;
             services.xwayland_command = wayland_notice.then(|| "WAYLAND_DISPLAY= photocraft".into());
@@ -153,7 +161,12 @@ fn main() {
             }
         };
     }
-    harness.run_steps(4);
+    #[cfg(target_os = "linux")]
+    {
+        let _ = photocraft_ui_egui::cjk_fonts::wait_for_fontconfig_cjk_scan();
+    }
+    harness.ctx.set_missing_glyph_policy(egui::MissingGlyphPolicy::Tofu);
+    harness.run_steps(12);
     let ctx = harness.ctx.clone();
     let timing = std::env::var_os("SNAPSHOT_TIMING").is_some();
     let reruns = std::env::var_os("SNAPSHOT_RERUNS").is_some();

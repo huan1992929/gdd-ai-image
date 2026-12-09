@@ -8,13 +8,13 @@ PhotoCraft is dual-licensed under the MIT License or the Apache License, Version
 
 ## Main changes
 
-- User-facing name is **gdd AI image**. The window title, About window, menus, startup failure dialog, installer, Start menu shortcut, and file-type descriptions use that name.
+- User-facing name is **朝晖影像**. The window title, About window, menus, startup failure dialog, installer, Start menu shortcut, and file-type descriptions use that name.
 - Executable filenames are `gdd-ai-image` and `gdd-ai-image-cli`. Cargo package names stay `photocraft` and `photocraft-cli`.
 - Application id is `com.gdd.aiimage` (desktop file, Flatpak id, and the OS window id).
 - Windows Installer UpgradeCode is `C513858C-D1C2-48A5-8B67-897CBF362DAD`. The main component GUID is `611E4727-E3EC-43B2-BEB1-6DD18EB053AD`. These are new so an install cannot replace or be replaced by official PhotoCraft.
-- The upstream icon and `docs/brand/` were removed. The icon is a solid green square with the letter G.
+- The upstream icon and `docs/brand/` were removed. The app icon is the supplied 朝晖影像 mark: ink-blue and teal mountains in a white frame, with warm light at the lower right. The wordmark under the artwork is not part of the icon. There is no sun disc and no rays. Raster sizes are in `assets/app-icon/`.
 - Help, About, and the home screen no longer open getartcraft.com or the ArtCraft Discord. They open <https://github.com/huan1992929/gdd-ai-image>.
 - Update checks use `huan1992929/gdd-ai-image` releases instead of `storytold/photocraft`, so this build cannot install an official PhotoCraft update.
 - GitHub Actions no longer request the original authors' signing certificates or notify their release services. Workflow **Windows installer** builds an unsigned Windows x64 MSI and portable zip, and the same for Windows ARM64.
 
-Interface translations live in the upstream `craft-i18n` catalogs, which are not copied into this repository. English is the lookup key. Where a catalog still has a translation for the old product name, the new English key is shown instead, including in Simplified Chinese and Traditional Chinese.
+Interface translations are the upstream `craft-i18n` catalogs at `craft-i18n.rev` (`e56d26244bbac099bfd42e23fb12f78a4be418a7`), copied into `third_party/craft-i18n/` so a normal build embeds them without `CRAFT_I18N_DIR`. Only `locales/<code>/photocraft.tsv` and `common.tsv` for the languages this app registers are included, plus `LICENSE-MIT`, `LICENSE-APACHE` and `ATTRIBUTION.md`. The catalogs are MIT OR Apache-2.0, copyright 2026 ArtCraft Team and the craft-i18n contributors. English remains the lookup key. This fork adds Simplified Chinese rows for strings whose English key now says 朝晖影像. A new install starts in Simplified Chinese. Preferences › Interface › Language switches between the embedded languages, including 简体中文 and English, without a restart, and the choice is saved.

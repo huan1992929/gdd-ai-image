@@ -8,7 +8,7 @@ use serde_json::{Value, json};
 use crate::EngineError;
 
 const COMMAND: &str = "file.scripts.imageProcessor";
-const NO_SOURCE: &str = "There were no source files that could be opened by gdd AI image.";
+const NO_SOURCE: &str = "There were no source files that could be opened by 朝晖影像.";
 
 fn settings(input: &Path, output: &Path, per_format: bool) -> Value {
     let mut params = json!({"input": input, "output": output});

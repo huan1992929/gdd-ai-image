@@ -1,11 +1,11 @@
-# Releasing gdd AI image
+# Releasing 朝晖影像
 
 Every push to the `release` branch runs `.github/workflows/release.yml`. The workflow builds
 signed installers for macOS, Windows, Linux and the web, plus a FreeBSD tarball, then creates
-or updates a **draft** GitHub Release named `gdd AI image v<version>`. Nobody sees a draft until a
+or updates a **draft** GitHub Release named `朝晖影像 v<version>`. Nobody sees a draft until a
 maintainer publishes it.
 
-User-facing names say **gdd AI image**. Files, binaries and ids stay lowercase (`photocraft-<version>-<platform>-<arch>.<ext>`, `com.gdd.aiimage`).
+User-facing names say **朝晖影像**. Files, binaries and ids stay lowercase (`photocraft-<version>-<platform>-<arch>.<ext>`, `com.gdd.aiimage`).
 
 ## In-app update checks
 
@@ -53,7 +53,7 @@ changes are required: publishing a newer stable GitHub Release makes it discover
    Main CI changes do not need a separate blanket review gate. This procedure does not repair
    the stable workflow's existing mutable dependencies, builds or caches.
 3. **Wait for the draft.** After about 30 to 45 minutes (notarization is the slow part), the
-   Releases page has a draft `gdd AI image v0.2.0`, tagged `v0.2.0` on the pushed commit, with
+   Releases page has a draft `朝晖影像 v0.2.0`, tagged `v0.2.0` on the pushed commit, with
    every artifact and `SHA256SUMS.txt`. The notes are generated from the merged PRs.
 4. **Check it.** Download an installer or two and look at the job summaries. Any
    `::warning::` there means a signing secret was missing and that artifact is unsigned.
@@ -126,7 +126,7 @@ are recorded in this procedure.
 | Web | `photocraft-web-<v>.zip` (static site; see [`packaging/web/README.md`](../packaging/web/README.md)) | `ubuntu-latest` |
 
 Every binary reports its version, the commit and the build date: `photocraft --version`,
-`photocraft-cli --version`, and *Help › About gdd AI image*. CI sets `PHOTOCRAFT_BUILD_SHA` and
+`photocraft-cli --version`, and *Help › About 朝晖影像*. CI sets `PHOTOCRAFT_BUILD_SHA` and
 `PHOTOCRAFT_BUILD_DATE`, and `crates/engine-core/src/build_info.rs` reads them at compile time. A plain
 `cargo build` doesn't set them and reports `0.2.0 (dev build)`; from a git checkout the desktop and CLI
 build scripts add the commit, `0.2.0 (dev build, 3f2a9c1d0)` (a source tarball stays `(dev build)`).
@@ -146,7 +146,7 @@ in `ci.yml`. Build option: `docs/development.md` › Fonts.
 
 - `Info.plist` is generated from `Info.plist.in`. The bundle id is `com.gdd.aiimage`.
   The plist sets `LSMinimumSystemVersion` 11.0, `NSHighResolutionCapable`, and document types:
-  `.pcraft` (Owner), plus PSD/PSB and the image formats gdd AI image reads (Alternate, so it never
+  `.pcraft` (Owner), plus PSD/PSB and the image formats 朝晖影像 reads (Alternate, so it never
   takes over Preview's defaults). The icon is `assets/app-icon/gdd-ai-image.icns`.
 - **Signing** goes inside-out with the hardened runtime and a secure timestamp. The executable
   is signed first, then the bundle. There's no `--deep` on the final signature. The
@@ -156,7 +156,7 @@ in `ci.yml`. Build option: `docs/development.md` › Fonts.
   to drag onto). The DMG is signed, notarized and stapled too. The script checks the results
   with `codesign --verify --strict`, `stapler validate` and `spctl -a -vvv`.
   Its Finder window (background, icon size and positions) comes from
-  [`packaging/macos/dmg/`](../packaging/macos/dmg/README.md), and its volume is named `gdd AI image`
+  [`packaging/macos/dmg/`](../packaging/macos/dmg/README.md), and its volume is named `朝晖影像`
   without the version, which the window's background needs; the DMG file name keeps the version.
 - **CLI:** `gdd AI image.app/Contents/MacOS/photocraft-cli` is bundled and signed so generated
   droplet scripts can run without installing the separate CLI download. The scripts prefer
@@ -197,10 +197,10 @@ goes in `CARGO_TARGET_<TRIPLE>_RUSTFLAGS`, so host build scripts aren't affected
   (`assets/app-icon/gdd-ai-image.ico`) and VERSIONINFO with the `winresource` crate
   (build dependency `0.1`). They only do this when targeting Windows. Elsewhere each
   script is a no-op, even if `PHOTOCRAFT_REQUIRE_WINRES` is set, and the web build
-  doesn't touch that crate. Both set ProductName to gdd AI image, CompanyName to
+  doesn't touch that crate. Both set ProductName to 朝晖影像, CompanyName to
   Learning Machines LLC and the same copyright line. The GUI description is
-  "gdd AI image image editor" (`photocraft.exe`). The CLI description is
-  "gdd AI image command-line interface", with OriginalFilename `photocraft-cli.exe`
+  "朝晖影像 image editor" (`photocraft.exe`). The CLI description is
+  "朝晖影像 command-line interface", with OriginalFilename `photocraft-cli.exe`
   and InternalName `photocraft-cli`. Version strings are the Cargo package version,
   so a pre-release tag is kept; the numeric file and product versions are
   winresource's `major.minor.patch.0`. A missing resource compiler warns, so an
@@ -210,11 +210,11 @@ goes in `CARGO_TARGET_<TRIPLE>_RUSTFLAGS`, so host build scripts aren't affected
 - Release builds use the GUI subsystem, so Start Menu launches don't open a console window.
   The CLI stays console subsystem 3 so its output reaches the terminal.
 - `photocraft.wxs` (WiX v5) is a dual-scope package (Microsoft "Single Package Authoring"):
-  it installs per-user by default, without a UAC prompt, into `%LOCALAPPDATA%\Programs\ArtCraft\gdd AI image`
+  it installs per-user by default, without a UAC prompt, into `%LOCALAPPDATA%\Programs\ArtCraft\朝晖影像`
   (Windows Installer redirects the ProgramFiles folder in a per-user install); the setup
   wizard's "Everyone on this computer" option, or `msiexec ... ALLUSERS=1`, installs per-machine into
-  `Program Files\ArtCraft\gdd AI image` (`Program Files (x86)` for the 32-bit build). It installs an advertised Start Menu shortcut associated with the
-  `PhotocraftExe` file component. gdd AI image
+  `Program Files\ArtCraft\朝晖影像` (`Program Files (x86)` for the 32-bit build). It installs an advertised Start Menu shortcut associated with the
+  `PhotocraftExe` file component. 朝晖影像
   becomes the default app for `.pcraft` and is listed under "Open with" for PSD/PSB and image
   files (in a per-user install those registrations and the `InstallDir` record live under
   HKCU instead of HKLM; the package's registry roots follow the context automatically). It also
@@ -226,9 +226,9 @@ goes in `CARGO_TARGET_<TRIPLE>_RUSTFLAGS`, so host build scripts aren't affected
 - Double-clicking the MSI opens a setup wizard (WixUI_InstallDir without the licence page; the scope page appears only for a new full-UI install, not for
   maintenance, uninstall or reduced and silent runs):
   a scope page ("Only for me" or "Everyone on this computer"), Welcome, the install folder
-  (remembered for upgrades in `HKLM` or `HKCU\Software\gdd AI image\InstallDir` according to context),
+  (remembered for upgrades in `HKLM` or `HKCU\Software\朝晖影像\InstallDir` according to context),
   Ready, a progress page, and a Finish page that says where to find the app, with a ticked "Launch
-  gdd AI image" box. The pages name the full version (`photocraft.en-us.wxl`). `package.ps1` draws
+  朝晖影像" box. The pages name the full version (`photocraft.en-us.wxl`). `package.ps1` draws
   the wizard's banner and side bitmaps from the app icon, so no WiX stock art ships. `msiexec /qn`
   installs a new product silently per-user unless `ALLUSERS=1` is passed. Maintenance keeps the
   existing installation context, and a major upgrade of an existing per-machine installation without
@@ -376,7 +376,7 @@ flatpak run --command=photocraft-cli com.gdd.aiimage mcp \
   --automation-write-root "$HOME/Documents/project"
 ```
 
-The automation roots restrict gdd AI image's file access; they do not grant Flatpak access to
+The automation roots restrict 朝晖影像's file access; they do not grant Flatpak access to
 other host directories. For a project elsewhere, also grant that directory with Flatpak's
 `--filesystem=/absolute/project` run option. Stdio MCP needs no network permission.
 
@@ -395,7 +395,7 @@ For example, read the Flatpak's MCP guide without opening the GUI:
 flatpak run --command=cat com.gdd.aiimage /app/share/doc/photocraft/mcp.md
 ```
 
-To read an AppImage's guides, run `./gdd AI image.AppImage --appimage-extract` in a directory
+To read an AppImage's guides, run `./朝晖影像.AppImage --appimage-extract` in a directory
 where you want its `squashfs-root` contents, using the downloaded file's actual name. Then
 open either guide in `squashfs-root/usr/share/doc/photocraft/`. Extraction is an explicit user
 action; launching the app does not extract documentation into the home directory. These two

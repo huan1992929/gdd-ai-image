@@ -3,12 +3,12 @@
   <?ifndef HasCraftFontLicences ?>
   <?define HasCraftFontLicences=0 ?>
   <?endif?>
-  <Package Name="gdd AI image" Manufacturer="Learning Machines LLC" Version="$(var.Version)" UpgradeCode="C513858C-D1C2-48A5-8B67-897CBF362DAD" Scope="perUserOrMachine" Compressed="yes" Language="1033">
+  <Package Name="朝晖影像" Manufacturer="Learning Machines LLC" Version="$(var.Version)" UpgradeCode="C513858C-D1C2-48A5-8B67-897CBF362DAD" Scope="perUserOrMachine" Compressed="yes" Language="1033">
     <SummaryInformation Description="Image editor" Manufacturer="Learning Machines LLC" />
     <?include $(sys.SOURCEFILEDIR)install-policy.wxi?>
     <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
          (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
-    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of gdd AI image is already installed." />
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of 朝晖影像 is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
     <!-- MSI caches this icon using its Id as the filename. Advertised shortcuts to an
@@ -20,13 +20,13 @@
     <Property Id="ARPHELPLINK" Value="https://github.com/huan1992929/gdd-ai-image/issues" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="INSTALLFOLDER" Name="gdd AI image" />
+      <Directory Id="INSTALLFOLDER" Name="朝晖影像" />
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
 
     <!-- An upgrade installs where the user put the previous version (written by AppComponent). -->
 
-    <Feature Id="Main" Title="gdd AI image" Level="1">
+    <Feature Id="Main" Title="朝晖影像" Level="1">
       <?if $(var.HasCraftFontLicences) = 1 ?>
       <ComponentGroupRef Id="CraftFontLicences" />
       <?endif?>
@@ -50,8 +50,8 @@
     <Property Id="AppVersion" Value="$(var.DisplayVersion)" />
 
     <!-- Finish page: say where to find the app, and offer to start it (ticked by default). -->
-    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="gdd AI image $(var.DisplayVersion) is installed. You can start it any time from the Start menu." />
-    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch gdd AI image" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="朝晖影像 $(var.DisplayVersion) is installed. You can start it any time from the Start menu." />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch 朝晖影像" />
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
     <Property Id="WixShellExecTarget" Value="[#AppExe]" />
     <!-- Runs in the wizard's own (unelevated) process, so the app starts as the user, not as admin. -->
@@ -67,11 +67,11 @@
     <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
       <Component Id="AppComponent" Guid="611E4727-E3EC-43B2-BEB1-6DD18EB053AD">
         <File Id="AppExe" Source="$(var.BinDir)\gdd-ai-image.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="gdd AI image" Description="Image editor" WorkingDirectory="INSTALLFOLDER" Advertise="yes" Icon="AppIcon.exe" IconIndex="0" />
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="朝晖影像" Description="Image editor" WorkingDirectory="INSTALLFOLDER" Advertise="yes" Icon="AppIcon.exe" IconIndex="0" />
         </File>
 
-        <!-- .pcraft: gdd AI image's own format; gdd AI image is its default app. -->
-        <ProgId Id="GddAiImage.Document" Description="gdd AI image Document" Icon="AppExe" IconIndex="0">
+        <!-- .pcraft: 朝晖影像's own format; 朝晖影像 is its default app. -->
+        <ProgId Id="GddAiImage.Document" Description="朝晖影像 Document" Icon="AppExe" IconIndex="0">
           <Extension Id="pcraft" ContentType="application/x-gdd-ai-image">
             <Verb Id="open" Command="Open" TargetFile="AppExe" Argument="&quot;%1&quot;" />
           </Extension>
@@ -103,7 +103,7 @@
         <RegistryValue Root="HKMU" Key="Software\Classes\.ico\OpenWithProgids" Name="GddAiImage.Image" Value="" Type="string" />
 
         <!-- "Open with" app list and the Run dialog (Win+R "photocraft"). -->
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-ai-image.exe" Name="FriendlyAppName" Value="gdd AI image" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-ai-image.exe" Name="FriendlyAppName" Value="朝晖影像" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-ai-image.exe\shell\open\command" Value="&quot;[#AppExe]&quot; &quot;%1&quot;" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-ai-image.exe\SupportedTypes" Name=".pcraft" Value="" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-ai-image.exe\SupportedTypes" Name=".psd" Value="" Type="string" />
@@ -127,7 +127,7 @@
         <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-ai-image.exe\SupportedTypes" Name=".qoi" Value="" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-ai-image.exe\SupportedTypes" Name=".ico" Value="" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\gdd-ai-image.exe" Value="[#AppExe]" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\gdd AI image" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\朝晖影像" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
       </Component>
 
       <Component Id="AppCli">

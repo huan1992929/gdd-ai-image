@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Stage the gdd AI image Nightly-only handoff for the Arch packager.
+# Stage the 朝晖影像 Nightly-only handoff for the Arch packager.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
