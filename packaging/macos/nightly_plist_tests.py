@@ -41,8 +41,8 @@ class NightlyMetadata(unittest.TestCase):
         for key in POLICY.ASSOCIATIONS:
             self.assertNotIn(key, rendered)
         self.assertNotEqual(rendered["CFBundleIdentifier"], stable["CFBundleIdentifier"])
-        self.assertEqual(rendered["CFBundleIdentifier"], "com.gdd.aiimage.nightly")
-        self.assertEqual(rendered["CFBundleExecutable"], "gdd-ai-image")
+        self.assertEqual(rendered["CFBundleIdentifier"], "com.antao.image.nightly")
+        self.assertEqual(rendered["CFBundleExecutable"], "antao-image")
         self.assertEqual(rendered["AppVersion"], VERSION)
         self.assertEqual(rendered["AppBuildCommit"], COMMIT)
         self.assertTrue(VERSION.startswith(rendered["CFBundleVersion"] + "-nightly."))

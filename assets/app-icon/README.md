@@ -1,7 +1,3 @@
-# GDD 影像 app icon
+# 安道影像应用图标
 
-The application icon uses the mark of 浙江工业大学工程设计集团有限公司. The mark's geometry and brown are taken from the group's [profile artwork](https://www.gooood.cn/company/zhejiang-university-of-technology-engineering-design-group) and match the form in the [group's selection announcement](https://www.azut.cn/news/shownews.php?id=80). The dedicated label **影像** is set below it in Noto Sans CJK SC Medium from [release Sans2.004](https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004), under the SIL Open Font License 1.1. Only the four product-label glyphs are used across the two apps. The SVG uses outlined lettering and needs no installed font.
-
-`gdd-ai-image.svg` is the master for the PNG, ICO and ICNS renders. Windows uses the 16–256 px ICO. Nightly uses the same app mark.
-
-The design group retains rights to its mark. Distribution with the GDD applications is authorized under the terms described in [NOTICE](../../NOTICE).
+为安道影像创作的应用图标，不是安道公司的官方商标。源文件 `antao-image.svg`，同一图形用于 Windows ICO、macOS ICNS 和 Linux hicolor PNG；不依赖字体。

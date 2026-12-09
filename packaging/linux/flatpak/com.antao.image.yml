@@ -1,22 +1,22 @@
-# Flatpak manifest for 朝晖影像, ready for a Flathub submission.
+# Flatpak manifest for 安道影像, ready for a Flathub submission.
 #
 # Flatpak builds run offline, so the crate sources must be vendored first. From the repo root:
 #
 #   curl -fsSLO https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/master/cargo/flatpak-cargo-generator.py
 #   python3 flatpak-cargo-generator.py Cargo.lock -o packaging/linux/flatpak/cargo-sources.json
-#   flatpak-builder --user --install --force-clean build-flatpak packaging/linux/flatpak/com.gdd.aiimage.yml
-#   flatpak run com.gdd.aiimage
+#   flatpak-builder --user --install --force-clean build-flatpak packaging/linux/flatpak/com.antao.image.yml
+#   flatpak run com.antao.image
 #
 # For Flathub, replace the `dir` source with a `git` source pinned to a release tag and commit.
-# The single-file .flatpak attached to each release comes from com.gdd.aiimage.bundle.yml,
+# The single-file .flatpak attached to each release comes from com.antao.image.bundle.yml,
 # which repackages the prebuilt release binaries. Keep runtime-version and finish-args identical.
-id: com.gdd.aiimage
+id: com.antao.image
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
-command: gdd-ai-image
+command: antao-image
 finish-args:
   # The shared updater inspects and updates this installation via flatpak-spawn --host.
   - --talk-name=org.freedesktop.Flatpak
@@ -104,20 +104,20 @@ modules:
         CRAFT_I18N_REQUIRED: '1'
     build-commands:
       - cargo --offline build --release --locked -p photocraft -p photocraft-cli --features heif
-      - install -Dm755 target/release/gdd-ai-image /app/bin/gdd-ai-image
-      - install -Dm755 target/release/gdd-ai-image-cli /app/bin/gdd-ai-image-cli
+      - install -Dm755 target/release/antao-image /app/bin/antao-image
+      - install -Dm755 target/release/antao-image-cli /app/bin/antao-image-cli
       - install -Dm644 docs/mcp.md /app/share/doc/photocraft/mcp.md
       - install -Dm644 docs/control-protocol.md /app/share/doc/photocraft/control-protocol.md
       - install -Dm644 NOTICE /app/share/doc/photocraft/NOTICE
       - install -Dm644 ATTRIBUTION.md /app/share/doc/photocraft/ATTRIBUTION.md
-      - install -Dm644 packaging/linux/com.gdd.aiimage.desktop /app/share/applications/com.gdd.aiimage.desktop
-      - install -Dm644 packaging/linux/com.gdd.aiimage.mime.xml /app/share/mime/packages/com.gdd.aiimage.xml
+      - install -Dm644 packaging/linux/com.antao.image.desktop /app/share/applications/com.antao.image.desktop
+      - install -Dm644 packaging/linux/com.antao.image.mime.xml /app/share/mime/packages/com.antao.image.xml
       - mkdir -p /app/share/icons && cp -R assets/app-icon/hicolor /app/share/icons/
       - >-
         version=$(awk '/^\[/{p=($0=="[workspace.package]");next} p&&$1=="version"{gsub(/[" ]/,"",$3);print $3;exit}' Cargo.toml);
         install -d /app/share/metainfo;
         sed -e "s/@VERSION@/$version/" -e "s/@DATE@/$(date -u +%Y-%m-%d)/"
-        packaging/linux/com.gdd.aiimage.metainfo.xml.in > /app/share/metainfo/com.gdd.aiimage.metainfo.xml
+        packaging/linux/com.antao.image.metainfo.xml.in > /app/share/metainfo/com.antao.image.metainfo.xml
     sources:
       - type: dir
         path: ../../..

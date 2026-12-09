@@ -153,7 +153,7 @@ fn recover_after_panic(app: &mut PhotocraftApp, ctx: &egui::Context) {
             if app.gpu_panic_attempts == 1 {
                 crate::notices::error(
                     app,
-                    tl!("GDD 影像 could not save your unsaved work for recovery after a graphics error; save it yourself.").to_string(),
+                    tl!("安道影像 could not save your unsaved work for recovery after a graphics error; save it yourself.").to_string(),
                 );
             }
             if app.gpu_panic_attempts >= PANIC_RECOVERY_ATTEMPTS {
@@ -254,7 +254,7 @@ pub fn system_info(app: &PhotocraftApp) -> Vec<String> {
 
 /// Help › System Info's on-screen text: version, platform and the graphics state.
 pub fn system_info_ui(app: &PhotocraftApp) -> Vec<String> {
-    let mut v = vec![format!("GDD 影像 {}", photocraft_engine::build_info::long_version()), {
+    let mut v = vec![format!("安道影像 {}", photocraft_engine::build_info::long_version()), {
         let template = "Platform: {os} {arch}";
         crate::i18n::fmt(tl!(template), &[("os", std::env::consts::OS), ("arch", std::env::consts::ARCH)])
     }];
@@ -283,7 +283,7 @@ struct GpuFallback;
 fn prompt(app: &PhotocraftApp, reason: &str) -> StandardPrompt {
     let mut prompt = StandardPrompt::custom(tl!("GPU acceleration could not continue. Your documents are unchanged.").to_string())
         .title(tl!("Switched to CPU rendering").to_string())
-        .paragraph(tl!("GDD 影像 is using the CPU image compositor. The window may still use your graphics adapter.").to_string())
+        .paragraph(tl!("安道影像 is using the CPU image compositor. The window may still use your graphics adapter.").to_string())
         .details(tl!("Details").to_string(), reason.to_owned())
         .button(PromptChoice::Proceed, tl!("Keep Using CPU").to_string())
         .escape(PromptChoice::Proceed)
@@ -377,7 +377,7 @@ fn choose_recovery(app: &mut PhotocraftApp, retry: bool) -> Result<(), String> {
         crate::notices::post(
             app,
             "GPU retry scheduled",
-            vec!["Save your work and restart GDD 影像 to retry GPU acceleration. CPU rendering remains active for this session.".into()],
+            vec!["Save your work and restart 安道影像 to retry GPU acceleration. CPU rendering remains active for this session.".into()],
             craft::theme::variant::Tone::Neutral,
             None,
         );

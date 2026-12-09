@@ -1,4 +1,4 @@
-name: 朝晖影像 release-ref nightly signer
+name: 安道影像 release-ref nightly signer
 
 # Enabled for supervised manual dispatch on the dedicated nightly-signer branch, which only ever
 # fast-forwards to reviewed main commits (never the stable release branch).

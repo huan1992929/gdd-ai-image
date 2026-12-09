@@ -1,8 +1,8 @@
 #!/bin/sh
-# 朝晖影像 AppImage entry point (packaging/linux/AppRun; installed by package.sh).
+# 安道影像 AppImage entry point (packaging/linux/AppRun; installed by package.sh).
 #
 # On Wayland the compositor resolves a window's dock icon by taking the window's
-# app_id (com.gdd.aiimage) and looking up an installed .desktop file.
+# app_id (com.antao.image) and looking up an installed .desktop file.
 # An AppImage installs nothing, so every AppImage run would otherwise show the
 # generic "Wayland" icon (#593). Best-effort desktop integration: on first run
 # (and whenever the AppImage's path changes) install the .desktop entry and the
@@ -12,17 +12,17 @@
 set -u
 
 APPDIR="$(dirname "$(readlink -f "$0")")"
-DESK_ID=com.gdd.aiimage
+DESK_ID=com.antao.image
 
 # Select the bundled headless binary before desktop integration. In particular,
 # an MCP launch must leave stdio untouched and must not install a GUI launcher.
 if [ "${1:-}" = --cli ]; then
   shift
-  exec "$APPDIR/usr/bin/gdd-ai-image-cli" "$@"
+  exec "$APPDIR/usr/bin/antao-image-cli" "$@"
 fi
 # Type 2 runtimes preserve a symlink's original name in ARGV0.
 case "${ARGV0:-}" in
-  gdd-ai-image-cli | */gdd-ai-image-cli) exec "$APPDIR/usr/bin/gdd-ai-image-cli" "$@" ;;
+  antao-image-cli | */antao-image-cli) exec "$APPDIR/usr/bin/antao-image-cli" "$@" ;;
 esac
 
 # A damaged snapshot is not evidence that an absent user key was newly added.
@@ -72,7 +72,7 @@ integrate() {
   # If another integrator already registered a .desktop whose Exec points at this
   # AppImage, do not write a second launcher (#3623); remove our own if one is left
   # over, and still install the hicolor icons below. $DESKTOPINTEGRATION is not that
-  # signal: 朝晖影像 sets X-AppImage-Integrate=false, so AppImageLauncher skips the
+  # signal: 安道影像 sets X-AppImage-Integrate=false, so AppImageLauncher skips the
   # AppImage and still exports the variable on its binfmt bypass. Treating it as
   # "already integrated" left the menu with no entry (#5534).
   apps="$data/applications"
@@ -220,13 +220,13 @@ integrate() {
   done
 }
 
-# `朝晖影像.AppImage --cli <args>` runs the bundled gdd-ai-image-cli: MCP clients start
+# `安道影像.AppImage --cli <args>` runs the bundled antao-image-cli: MCP clients start
 # `--cli mcp` this way (the ArtCraft Launcher's app list), since the mount point that holds
 # the CLI changes with every run.
 if [ "${1:-}" = "--cli" ]; then
   shift
-  exec "$APPDIR/usr/bin/gdd-ai-image-cli" "$@"
+  exec "$APPDIR/usr/bin/antao-image-cli" "$@"
 fi
 
 integrate
-exec "$APPDIR/usr/bin/gdd-ai-image" "$@"
+exec "$APPDIR/usr/bin/antao-image" "$@"

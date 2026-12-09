@@ -3,12 +3,12 @@
   <?ifndef HasCraftFontLicences ?>
   <?define HasCraftFontLicences=0 ?>
   <?endif?>
-  <Package Name="GDD 影像" Manufacturer="Learning Machines LLC" Version="$(var.Version)" UpgradeCode="7007E8C0-2DF8-4D77-81DE-07B5973DE5B2" Scope="perUserOrMachine" Compressed="yes" Language="1033" Codepage="936">
+  <Package Name="安道影像" Manufacturer="安道影像" Version="$(var.Version)" UpgradeCode="37199D3D-19B2-4E7E-B03B-4F50676B0D43" Scope="perUserOrMachine" Compressed="yes" Language="1033" Codepage="936">
     <SummaryInformation Codepage="936" Description="Image editor" Manufacturer="Learning Machines LLC" />
     <?include $(sys.SOURCEFILEDIR)install-policy.wxi?>
     <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
          (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
-    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of GDD 影像 is already installed." />
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of 安道影像 is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
     <!-- MSI caches this icon using its Id as the filename. Advertised shortcuts to an
@@ -16,17 +16,17 @@
     <Icon Id="AppIcon.exe" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon.exe" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/huan1992929/gdd-ai-image" />
-    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/huan1992929/gdd-ai-image/releases" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/huan1992929/gdd-ai-image/actions/workflows/windows-installer.yml?query=branch%3Aantao-brand" />
     <Property Id="ARPHELPLINK" Value="https://github.com/huan1992929/gdd-ai-image/issues" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="INSTALLFOLDER" Name="GDD 影像" />
+      <Directory Id="INSTALLFOLDER" Name="安道影像" />
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
 
     <!-- An upgrade installs where the user put the previous version (written by AppComponent). -->
 
-    <Feature Id="Main" Title="GDD 影像" Level="1">
+    <Feature Id="Main" Title="安道影像" Level="1">
       <?if $(var.HasCraftFontLicences) = 1 ?>
       <ComponentGroupRef Id="CraftFontLicences" />
       <?endif?>
@@ -50,8 +50,8 @@
     <Property Id="AppVersion" Value="$(var.DisplayVersion)" />
 
     <!-- Finish page: say where to find the app, and offer to start it (ticked by default). -->
-    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="GDD 影像 $(var.DisplayVersion) is installed. You can start it any time from the Start menu." />
-    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch GDD 影像" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="安道影像 $(var.DisplayVersion) is installed. You can start it any time from the Start menu." />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch 安道影像" />
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
     <Property Id="WixShellExecTarget" Value="[#AppExe]" />
     <!-- Runs in the wizard's own (unelevated) process, so the app starts as the user, not as admin. -->
@@ -65,73 +65,71 @@
     </ComponentGroup>
     <?endif?>
     <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
-      <Component Id="AppComponent" Guid="632B2C74-933A-40CF-954A-E413F894BE4A">
-        <File Id="AppExe" Source="$(var.BinDir)\gdd-image.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="GDD 影像" Description="Image editor" WorkingDirectory="INSTALLFOLDER" Advertise="yes" Icon="AppIcon.exe" IconIndex="0" />
+      <Component Id="AppComponent" Guid="C278B2D7-ED8F-4213-A0A3-FC64B997DD42">
+        <File Id="AppExe" Source="$(var.BinDir)\antao-image.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="安道影像" Description="Image editor" WorkingDirectory="INSTALLFOLDER" Advertise="yes" Icon="AppIcon.exe" IconIndex="0" />
         </File>
 
-        <!-- .pcraft: GDD 影像's own format; GDD 影像 is its default app. -->
-        <ProgId Id="GddImage.Document" Description="GDD 影像 Document" Icon="AppExe" IconIndex="0">
-          <Extension Id="pcraft" ContentType="application/x-gdd-ai-image">
-            <Verb Id="open" Command="Open" TargetFile="AppExe" Argument="&quot;%1&quot;" />
-          </Extension>
-        </ProgId>
+        <!-- .pcraft is shared by multiple editions. Register this app for Open with, not as the default. -->
+        <ProgId Id="AntaoImage.Document" Description="安道影像 Document" Icon="AppExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AntaoImage.Document\shell\open\command" Value="&quot;[#AppExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.pcraft\OpenWithProgids" Name="AntaoImage.Document" Value="" Type="string" />
         <!-- PSD/PSB and images: offered under "Open with", never forced as the default. -->
-        <ProgId Id="GddImage.Psd" Description="PSD Document" Icon="AppExe" IconIndex="0" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\GddImage.Psd\shell\open\command" Value="&quot;[#AppExe]&quot; &quot;%1&quot;" Type="string" />
-        <ProgId Id="GddImage.Image" Description="Image" Icon="AppExe" IconIndex="0" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\GddImage.Image\shell\open\command" Value="&quot;[#AppExe]&quot; &quot;%1&quot;" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.psd\OpenWithProgids" Name="GddImage.Psd" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.psb\OpenWithProgids" Name="GddImage.Psd" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.pdn\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.ora\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.kra\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.krz\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.png\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.jpg\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.jpeg\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.tif\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.tiff\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.webp\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.gif\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.bmp\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.tga\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.exr\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.hdr\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.avif\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.qoi\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\.ico\OpenWithProgids" Name="GddImage.Image" Value="" Type="string" />
+        <ProgId Id="AntaoImage.Psd" Description="PSD Document" Icon="AppExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AntaoImage.Psd\shell\open\command" Value="&quot;[#AppExe]&quot; &quot;%1&quot;" Type="string" />
+        <ProgId Id="AntaoImage.Image" Description="Image" Icon="AppExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AntaoImage.Image\shell\open\command" Value="&quot;[#AppExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.psd\OpenWithProgids" Name="AntaoImage.Psd" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.psb\OpenWithProgids" Name="AntaoImage.Psd" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.pdn\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.ora\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.kra\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.krz\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.png\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.jpg\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.jpeg\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.tif\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.tiff\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.webp\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.gif\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.bmp\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.tga\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.exr\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.hdr\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.avif\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.qoi\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.ico\OpenWithProgids" Name="AntaoImage.Image" Value="" Type="string" />
 
         <!-- "Open with" app list and the Run dialog (Win+R "photocraft"). -->
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe" Name="FriendlyAppName" Value="GDD 影像" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\shell\open\command" Value="&quot;[#AppExe]&quot; &quot;%1&quot;" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".pcraft" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".psd" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".psb" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".pdn" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".ora" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".kra" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".krz" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".png" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".jpg" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".jpeg" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".tif" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".tiff" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".webp" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".gif" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".bmp" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".tga" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".exr" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".hdr" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".avif" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".qoi" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\gdd-image.exe\SupportedTypes" Name=".ico" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\gdd-image.exe" Value="[#AppExe]" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\GDD 影像" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe" Name="FriendlyAppName" Value="安道影像" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\shell\open\command" Value="&quot;[#AppExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".pcraft" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".psd" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".psb" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".pdn" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".ora" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".kra" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".krz" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".png" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".jpg" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".jpeg" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".tif" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".tiff" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".webp" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".gif" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".bmp" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".tga" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".exr" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".hdr" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".avif" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".qoi" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\antao-image.exe\SupportedTypes" Name=".ico" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\antao-image.exe" Value="[#AppExe]" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\安道影像" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
       </Component>
 
       <Component Id="AppCli">
-        <File Id="AppCliExe" Source="$(var.BinDir)\gdd-image-cli.exe" KeyPath="yes" />
+        <File Id="AppCliExe" Source="$(var.BinDir)\antao-image-cli.exe" KeyPath="yes" />
       </Component>
     </ComponentGroup>
   </Fragment>

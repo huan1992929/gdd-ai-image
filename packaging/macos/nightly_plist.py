@@ -17,7 +17,7 @@ from nightly_paths import OwnedBuildRoot
 
 MAX_TEMPLATE_BYTES = 256 * 1024
 
-IDENTIFIER = "com.gdd.aiimage.nightly"
+IDENTIFIER = "com.antao.image.nightly"
 ASSOCIATIONS = ("CFBundleDocumentTypes", "CFBundleURLTypes", "UTExportedTypeDeclarations", "UTImportedTypeDeclarations")
 VERSION = re.compile(r"([0-9]+\.[0-9]+\.[0-9]+)-nightly\.([0-9]{8})\.[0-9]+\.[0-9]+\.g([0-9a-f]{12})\Z")
 
@@ -33,11 +33,11 @@ def render(template: bytes, version: str, commit: str) -> bytes:
     for key in ASSOCIATIONS:
         data.pop(key, None)
     data.update(
-        CFBundleDisplayName="朝晖影像 Nightly",
-        CFBundleName="朝晖影像 Nightly",
+        CFBundleDisplayName="安道影像 Nightly",
+        CFBundleName="安道影像 Nightly",
         CFBundleIdentifier=IDENTIFIER,
-        CFBundleExecutable="gdd-ai-image",
-        CFBundleIconFile="gdd-ai-image-nightly",
+        CFBundleExecutable="antao-image",
+        CFBundleIconFile="antao-image-nightly",
         CFBundleShortVersionString=match[1],
         CFBundleVersion=match[1],
         AppVersion=version,

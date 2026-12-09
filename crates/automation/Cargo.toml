@@ -1,6 +1,6 @@
 [package]
 name = "photocraft-automation"
-description = "MCP server (rmcp) over the GDD 影像 engine, plus a bridge to a running GUI"
+description = "MCP server (rmcp) over the 安道影像 engine, plus a bridge to a running GUI"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

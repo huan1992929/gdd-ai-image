@@ -29,7 +29,7 @@ class ArchivePolicy(unittest.TestCase):
         self.stage = self.root / "stage"
         self.stage.mkdir()
         self.output = self.root / "nightly.tar.gz"
-        self.required = {"photocraft", "gdd-ai-image-nightly.png", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "ATTRIBUTION.md"}
+        self.required = {"photocraft", "antao-image-nightly.png", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "ATTRIBUTION.md"}
         for name in self.required:
             (self.stage / name).write_bytes(b"generated fixture: " + name.encode())
         (self.stage / "photocraft").chmod(0o755)
@@ -70,7 +70,7 @@ class ArchivePolicy(unittest.TestCase):
                 bad.unlink()
 
     def test_symlink_refuses_before_output(self):
-        icon = self.stage / "gdd-ai-image-nightly.png"
+        icon = self.stage / "antao-image-nightly.png"
         icon.unlink()
         icon.symlink_to(self.stage / "README.md")
         with self.assertRaisesRegex(ValueError, "regular file|symlinks or aliases"):
@@ -78,7 +78,7 @@ class ArchivePolicy(unittest.TestCase):
         self.assertFalse(self.output.exists())
 
     def test_directory_refuses_before_output(self):
-        icon = self.stage / "gdd-ai-image-nightly.png"
+        icon = self.stage / "antao-image-nightly.png"
         icon.unlink()
         icon.mkdir()
         with self.assertRaisesRegex(ValueError, "regular file"):

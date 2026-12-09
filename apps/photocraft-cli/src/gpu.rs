@@ -1,4 +1,4 @@
-//! GPU acceleration policy and options for gdd-ai-image-cli.
+//! GPU acceleration policy and options for antao-image-cli.
 
 use photocraft_automation::Headless;
 use photocraft_io::BandRenderer;

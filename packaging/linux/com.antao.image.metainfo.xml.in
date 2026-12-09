@@ -2,17 +2,17 @@
 <!-- AppStream metadata (software centres, Flathub). Template: package.sh and the Flatpak
      manifest substitute @VERSION@ and @DATE@ from Cargo.toml and the build date. -->
 <component type="desktop-application">
-  <id>com.gdd.aiimage</id>
+  <id>com.antao.image</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT OR Apache-2.0</project_license>
-  <name>GDD 影像</name>
+  <name>安道影像</name>
   <summary>Edit photos and layered PSD documents</summary>
-  <developer id="com.gdd">
+  <developer id="com.antao">
     <name>Learning Machines LLC</name>
   </developer>
   <description>
     <p>
-      GDD 影像 is an open-source, native image editor with the familiar menus,
+      安道影像 is an open-source, native image editor with the familiar menus,
       shortcuts, panels and tools professionals expect: layers, masks, adjustment
       layers, layer styles, type and brushes.
     </p>
@@ -23,8 +23,8 @@
       <li>Every action is a command, scriptable from a CLI, a JSON control channel and an MCP server</li>
     </ul>
   </description>
-  <launchable type="desktop-id">com.gdd.aiimage.desktop</launchable>
-  <icon type="stock">com.gdd.aiimage</icon>
+  <launchable type="desktop-id">com.antao.image.desktop</launchable>
+  <icon type="stock">com.antao.image</icon>
   <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
   <url type="homepage">https://github.com/huan1992929/gdd-ai-image</url>
   <url type="bugtracker">https://github.com/huan1992929/gdd-ai-image/issues</url>
@@ -53,8 +53,8 @@
     <control>tablet</control>
   </supports>
   <provides>
-    <binary>gdd-ai-image</binary>
-    <mediatype>application/x-gdd-ai-image</mediatype>
+    <binary>antao-image</binary>
+    <mediatype>application/x-antao-image</mediatype>
     <mediatype>image/x-paintnet</mediatype>
     <mediatype>image/openraster</mediatype>
     <mediatype>application/x-krita</mediatype>

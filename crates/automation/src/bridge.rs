@@ -220,7 +220,7 @@ impl BridgeClient {
             Ok(challenge) => challenge,
             Err(AutomationError::App(e)) => {
                 return Ok(Err(AutomationError::Bridge(format!(
-                    "{} refused challenge authentication ({e}): it is not GDD 影像, or a GDD 影像 too old to support it (update the app); the control token was not sent",
+                    "{} refused challenge authentication ({e}): it is not 安道影像, or a 安道影像 too old to support it (update the app); the control token was not sent",
                     self.addr
                 ))));
             }
@@ -231,7 +231,7 @@ impl BridgeClient {
             (Some(nonce), Some(proof)) if proof_matches(&self.token, ProofRole::Server, &client_nonce, nonce, proof) => nonce,
             _ => {
                 return Ok(Err(AutomationError::Bridge(format!(
-                    "{} did not prove it holds this control token: the token does not match the app's, or the listener is not that GDD 影像 app; the control token was not sent",
+                    "{} did not prove it holds this control token: the token does not match the app's, or the listener is not that 安道影像 app; the control token was not sent",
                     self.addr
                 ))));
             }

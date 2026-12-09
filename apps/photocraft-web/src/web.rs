@@ -19,7 +19,7 @@ use crate::preset_bridge::{ActionRecovery, SaveWarning};
 type Inbox = Arc<Mutex<Vec<(String, Vec<u8>)>>>;
 type PlaceInbox = photocraft_ui_egui::PlaceInbox;
 
-/// Everything File › Open reads: 朝晖影像, Photoshop, OpenRaster, Krita and Affinity documents, flat images, and
+/// Everything File › Open reads: 安道影像, Photoshop, OpenRaster, Krita and Affinity documents, flat images, and
 /// Photoshop brushes (.abr), gradients (.grd), layer styles (.asl) and swatches (.aco, .act, .ase), which go to the preset libraries.
 const OPEN_EXTS: &[&str] = &[
     "pcraft", "pdn", "ora", "xcf", "xcfgz", "gz", "kra", "krz", "psd", "psb", "psdt", "png", "jpg", "jpeg", "tif", "tiff", "tx", "webp", "gif", "bmp", "tga",
@@ -145,7 +145,7 @@ pub fn start() {
         if let Some(el) = document.get_element_by_id("photocraft_loading") {
             match result {
                 Ok(()) => el.remove(),
-                Err(e) => el.set_inner_html(&format!("<p>GDD 影像 failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
+                Err(e) => el.set_inner_html(&format!("<p>安道影像 failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
             }
         }
     });
@@ -646,7 +646,7 @@ fn load_initial_preferences(presets: &crate::preset_bridge::Bridge, legacy_defin
 /// opens in Simplified Chinese. The marker keeps a later Automatic choice.
 fn apply_fork_language_default(prefs: &mut serde_json::Value) -> bool {
     use serde_json::json;
-    const MARKER: &str = "gdd.languageDefaulted";
+    const MARKER: &str = "antao.languageDefaulted";
     let initialized = local_storage().and_then(|storage| storage.get_item(MARKER).ok()).flatten().is_some();
     let lang = prefs.get("interface").and_then(|v| v.get("language")).and_then(|v| v.as_str()).unwrap_or("auto");
     let next = photocraft_engine::prefs::fork_startup_language(lang, initialized);

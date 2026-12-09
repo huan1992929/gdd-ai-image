@@ -27,8 +27,8 @@ fn main() {
             std::process::exit(1);
         }
     };
-    println!("cargo:rerun-if-changed=../../assets/app-icon/gdd-ai-image.ico");
-    println!("cargo:rerun-if-changed=../../assets/app-icon/gdd-ai-image-nightly.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/antao-image.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/antao-image-nightly.ico");
     println!("cargo:rerun-if-env-changed=PHOTOCRAFT_REQUIRE_WINRES");
     println!("cargo:rerun-if-changed=git_checkout.rs");
     git_checkout::emit();
@@ -61,12 +61,12 @@ fn main() {
     }
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "GDD 影像 Nightly" } else { "GDD 影像" })
+        .set("ProductName", if nightly { "安道影像 Nightly" } else { "安道影像" })
         .set("FileDescription", if nightly { "Nightly image editor" } else { "Image editor" })
-        .set("CompanyName", "Learning Machines LLC")
+        .set("CompanyName", "安道影像")
         .set("LegalCopyright", "Copyright (c) the PhotoCraft authors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "gdd-image.exe")
-        .set("InternalName", "gdd-ai-image");
+        .set("OriginalFilename", "antao-image.exe")
+        .set("InternalName", "antao-image");
     if nightly {
         // Launcher verifies the PE ProductVersion against the exact feed identity, not FileVersion.
         res.set("ProductVersion", &built_version);

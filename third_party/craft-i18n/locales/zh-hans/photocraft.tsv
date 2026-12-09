@@ -2629,28 +2629,28 @@ cameraRaw	Tint	色偏
 	↑↓ navigate   {key} run   esc close	↑↓ 导航   {key} 运行   esc 关闭
 	↑↓ navigate   ↵ run   esc close	↑↓ 导航   ↵ 运行   esc 关闭
 
-# Fork rows for GDD 影像 (huan1992929/gdd-ai-image).
+# Fork rows for 安道影像 (huan1992929/gdd-ai-image).
 # English keys below replace PhotoCraft with the fork's product name.
 # The translation keeps that name and only changes the surrounding words.
 # Same licence as the catalogs above: MIT OR Apache-2.0.
-	About GDD 影像	关于 GDD 影像
-	All shortcuts reset to GDD 影像 defaults.	所有快捷键已重置为 GDD 影像 默认值。
-	Default GDD 影像 Size	默认 GDD 影像 大小
-	Nothing to paste: GDD 影像 can't read the system clipboard here	没有可粘贴的内容：GDD 影像 在此无法读取系统剪贴板
-	Or set Preferences › Performance › Linux display server to X11: GDD 影像 then always starts under XWayland.	或将 首选项 › 性能 › Linux 显示服务器 设为 X11：GDD 影像 将始终在 XWayland 下启动。
-	GDD 影像	GDD 影像
-	GDD 影像 can't reach the system clipboard in this session. On Wayland, a Flatpak sandbox hides the protocol that images from other apps are read through.	GDD 影像 在此会话中无法访问系统剪贴板。在 Wayland 上，Flatpak 沙盒会隐藏读取其他应用图像所用的协议。
-	GDD 影像 Defaults	GDD 影像 默认值
-	GDD 影像 found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from GDD 影像's. Import it?	GDD 影像 在这台电脑上找到了你在其他图像编辑器中的键盘快捷键集 {set}：其中 {n} 个快捷键与 GDD 影像 不同。要导入吗？
-	GDD 影像 is using the CPU image compositor. The window may still use your graphics adapter.	GDD 影像 正在使用 CPU 合成图像。窗口仍可能使用您的显卡。
-	GDD 影像 Manages Colors	由 GDD 影像 管理颜色
-	GDD 影像 on GitHub	GDD 影像 的 GitHub 页面
-	GDD 影像 Website	GDD 影像 网站
-	GDD 影像 website	GDD 影像 网站
-	GDD 影像 — an open-source, native image editor written in Rust.	GDD 影像 — 用 Rust 编写的开源原生图像编辑器。
-	GDD 影像 — Screen Color Picker	GDD 影像 — 屏幕取色器
-	These settings aren't available in GDD 影像 yet.	GDD 影像 暂不支持这些设置。
-	To drop files, start GDD 影像 under XWayland: `{command}`	要拖放文件，请在 XWayland 下启动 GDD 影像：`{command}`
-	To paste from other apps, start GDD 影像 under XWayland: `{command}`	要从其他应用粘贴，请在 XWayland 下启动 GDD 影像：`{command}`
-	{n} commands are not in GDD 影像.	{n} 个命令在 GDD 影像 中不存在。
-@plural	{n} step has no GDD 影像 equivalent yet|{n} steps have no GDD 影像 equivalent yet	{n} 个步骤在 GDD 影像 中尚无对应功能
+	About 安道影像	关于 安道影像
+	All shortcuts reset to 安道影像 defaults.	所有快捷键已重置为 安道影像 默认值。
+	Default 安道影像 Size	默认 安道影像 大小
+	Nothing to paste: 安道影像 can't read the system clipboard here	没有可粘贴的内容：安道影像 在此无法读取系统剪贴板
+	Or set Preferences › Performance › Linux display server to X11: 安道影像 then always starts under XWayland.	或将 首选项 › 性能 › Linux 显示服务器 设为 X11：安道影像 将始终在 XWayland 下启动。
+	安道影像	安道影像
+	安道影像 can't reach the system clipboard in this session. On Wayland, a Flatpak sandbox hides the protocol that images from other apps are read through.	安道影像 在此会话中无法访问系统剪贴板。在 Wayland 上，Flatpak 沙盒会隐藏读取其他应用图像所用的协议。
+	安道影像 Defaults	安道影像 默认值
+	安道影像 found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from 安道影像's. Import it?	安道影像 在这台电脑上找到了你在其他图像编辑器中的键盘快捷键集 {set}：其中 {n} 个快捷键与 安道影像 不同。要导入吗？
+	安道影像 is using the CPU image compositor. The window may still use your graphics adapter.	安道影像 正在使用 CPU 合成图像。窗口仍可能使用您的显卡。
+	安道影像 Manages Colors	由 安道影像 管理颜色
+	安道影像 on GitHub	安道影像 的 GitHub 页面
+	安道影像 Website	安道影像 网站
+	安道影像 website	安道影像 网站
+	安道影像 — an open-source, native image editor written in Rust.	安道影像 — 用 Rust 编写的开源原生图像编辑器。
+	安道影像 — Screen Color Picker	安道影像 — 屏幕取色器
+	These settings aren't available in 安道影像 yet.	安道影像 暂不支持这些设置。
+	To drop files, start 安道影像 under XWayland: `{command}`	要拖放文件，请在 XWayland 下启动 安道影像：`{command}`
+	To paste from other apps, start 安道影像 under XWayland: `{command}`	要从其他应用粘贴，请在 XWayland 下启动 安道影像：`{command}`
+	{n} commands are not in 安道影像.	{n} 个命令在 安道影像 中不存在。
+@plural	{n} step has no 安道影像 equivalent yet|{n} steps have no 安道影像 equivalent yet	{n} 个步骤在 安道影像 中尚无对应功能

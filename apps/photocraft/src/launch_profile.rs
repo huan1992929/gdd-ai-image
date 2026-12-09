@@ -6,8 +6,8 @@ use std::path::PathBuf;
 
 pub use craft_nightly::Profile;
 
-const APP_ID: &str = "gdd-ai-image";
-const STABLE_DIR_NAMES: &[&str] = &["gdd-ai-image"];
+const APP_ID: &str = "antao-image";
+const STABLE_DIR_NAMES: &[&str] = &["antao-image"];
 const FORBIDDEN_ENV_VARS: &[&str] = &["PHOTOCRAFT_CONFIG_DIR"];
 pub(crate) const FOLDER_ONLY_ENTRIES: &[&str] = &["Recovery", "AgentFiles", "Presets", "logs"];
 const LEADING_FLAGS: &[&str] = &["--safe-gpu"];
@@ -27,35 +27,35 @@ pub fn profile_spec() -> craft_nightly::AppProfileSpec {
 }
 
 /// App-specific stable installation and platform state paths that were fenced by the prior
-/// 朝晖影像 validator, in addition to the shared config/data/cache directory names.
+/// 安道影像 validator, in addition to the shared config/data/cache directory names.
 fn extra_install_roots(env: impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf> {
     let absolute = |key: &str| env(key).map(PathBuf::from).filter(|path| path.is_absolute());
     let mut roots = Vec::new();
     #[cfg(windows)]
     {
         if let Some(local) = absolute("LOCALAPPDATA") {
-            roots.push(local.join("Programs/GDD 影像"));
+            roots.push(local.join("Programs/安道影像"));
         }
         for key in ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"] {
             if let Some(base) = absolute(key) {
-                roots.push(base.join("GDD 影像"));
+                roots.push(base.join("安道影像"));
             }
         }
     }
     #[cfg(all(unix, not(target_os = "macos")))]
     {
-        roots.extend(["/usr/bin/gdd-ai-image", "/usr/local/bin/gdd-ai-image", "/opt/gdd-ai-image"].map(PathBuf::from));
+        roots.extend(["/usr/bin/antao-image", "/usr/local/bin/antao-image", "/opt/antao-image"].map(PathBuf::from));
         if let Some(home) = absolute("HOME") {
-            roots.push(home.join(".var/app/com.gdd.aiimage"));
+            roots.push(home.join(".var/app/com.antao.image"));
         }
     }
     #[cfg(target_os = "macos")]
     {
-        roots.push(PathBuf::from("/Applications/gdd AI image.app"));
+        roots.push(PathBuf::from("/Applications/安道影像.app"));
         if let Some(home) = absolute("HOME") {
-            roots.push(home.join("Applications/gdd AI image.app"));
-            roots.push(home.join("Library/Preferences/com.gdd.aiimage.plist"));
-            roots.push(home.join("Library/Saved Application State/com.gdd.aiimage.savedState"));
+            roots.push(home.join("Applications/安道影像.app"));
+            roots.push(home.join("Library/Preferences/com.antao.image.plist"));
+            roots.push(home.join("Library/Saved Application State/com.antao.image.savedState"));
         }
     }
     roots
@@ -64,10 +64,10 @@ fn extra_install_roots(env: impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf> {
 pub fn profile_spec_with_extra(extra_forbidden_roots: Vec<PathBuf>) -> craft_nightly::AppProfileSpec {
     craft_nightly::AppProfileSpec {
         app_id: APP_ID,
-        display_name: "GDD 影像",
+        display_name: "安道影像",
         stable_dir_names: STABLE_DIR_NAMES,
-        stable_package_id: "com.gdd.aiimage",
-        nightly_package_id: "com.gdd.aiimage.nightly",
+        stable_package_id: "com.antao.image",
+        nightly_package_id: "com.antao.image.nightly",
         profile_root_env: None,
         forbidden_env_vars: FORBIDDEN_ENV_VARS,
         portable_markers: &photocraft_automation::app_dirs::PORTABLE_MARKERS,
@@ -106,19 +106,19 @@ mod tests {
         let roots = extra_install_roots(|_| Some(base.clone().into_os_string()));
         #[cfg(windows)]
         {
-            assert!(roots.contains(&base.join("Programs/GDD 影像")));
-            assert!(roots.contains(&base.join("GDD 影像")));
+            assert!(roots.contains(&base.join("Programs/安道影像")));
+            assert!(roots.contains(&base.join("安道影像")));
         }
         #[cfg(all(unix, not(target_os = "macos")))]
         {
-            assert!(roots.contains(&PathBuf::from("/opt/gdd-ai-image")));
-            assert!(roots.contains(&base.join(".var/app/com.gdd.aiimage")));
+            assert!(roots.contains(&PathBuf::from("/opt/antao-image")));
+            assert!(roots.contains(&base.join(".var/app/com.antao.image")));
         }
         #[cfg(target_os = "macos")]
         {
-            assert!(roots.contains(&PathBuf::from("/Applications/gdd AI image.app")));
-            assert!(roots.contains(&base.join("Library/Preferences/com.gdd.aiimage.plist")));
-            assert!(roots.contains(&base.join("Library/Saved Application State/com.gdd.aiimage.savedState")));
+            assert!(roots.contains(&PathBuf::from("/Applications/安道影像.app")));
+            assert!(roots.contains(&base.join("Library/Preferences/com.antao.image.plist")));
+            assert!(roots.contains(&base.join("Library/Saved Application State/com.antao.image.savedState")));
         }
     }
 
@@ -213,8 +213,8 @@ mod tests {
     fn photocraft_spec_preserves_required_fencing_configuration() {
         let agent = PathBuf::from(absolute()).join("stable-agent");
         let spec = profile_spec_with_extra(vec![agent.clone()]);
-        assert_eq!(spec.app_id, "gdd-ai-image");
-        assert_eq!(spec.stable_dir_names, &["gdd-ai-image"]);
+        assert_eq!(spec.app_id, "antao-image");
+        assert_eq!(spec.stable_dir_names, &["antao-image"]);
         assert_eq!(spec.forbidden_env_vars, &["PHOTOCRAFT_CONFIG_DIR"]);
         assert_eq!(spec.portable_markers, &photocraft_automation::app_dirs::PORTABLE_MARKERS);
         assert_eq!(spec.folder_only_entries, &["Recovery", "AgentFiles", "Presets", "logs"]);

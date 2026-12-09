@@ -24,7 +24,7 @@ type Shortcuts = BTreeMap<String, String>;
 type Alternates = BTreeMap<String, Vec<String>>;
 
 /// The set Reset Actions… restores.
-pub const BASICS_SET: &str = "GDD 影像 Basics";
+pub const BASICS_SET: &str = "安道影像 Basics";
 
 /// What the undo of the last Clear All, Reset or Replace restores beside the list.
 #[derive(Clone, Debug, PartialEq)]
@@ -152,7 +152,7 @@ pub(super) fn reset(s: &mut Session, p: &Value) -> Result<Value> {
         Some("replace") => false,
         _ => return Err(bad(CMD, "`mode` must be append or replace")),
     };
-    // Appended beside a set of that name, the defaults get a set of their own (`朝晖影像 Basics 2`).
+    // Appended beside a set of that name, the defaults get a set of their own (`安道影像 Basics 2`).
     let set = if append { crate::preset_import_cmds::UniqueNames::new_exact(s.actions().list.sets()).unique(BASICS_SET) } else { BASICS_SET.to_owned() };
     let defaults = basics(&set);
     let merged = publish_library(s, CMD, (!append).then(Shortcuts::new), |list| list.reset(defaults, append, |_, _| {}))?;

@@ -1,5 +1,5 @@
 //! #15527: the Home screen uses the framework's Home layout, with Home in a left rail beside the content
-//! and the 朝晖影像 title above the page. The rail does not offer website or repository links.
+//! and the 安道影像 title above the page. The rail does not offer website or repository links.
 use crate::PhotocraftApp;
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
@@ -30,7 +30,7 @@ fn rect(h: &H, label: &str) -> egui::Rect {
 fn home_and_the_links_sit_in_a_rail_left_of_the_content_at_desktop_width() {
     let h = harness();
     let hint = rect(&h, DROP_HINT);
-    let title = rect(&h, "GDD 影像");
+    let title = rect(&h, "安道影像");
     let home = rect(&h, "Home");
     assert!(home.right() <= hint.left(), "Home {home:?} must be in the rail left of the drop hint {hint:?}");
     assert!(home.right() <= title.left(), "Home {home:?} must be left of the title {title:?}");

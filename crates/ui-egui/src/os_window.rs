@@ -1,10 +1,10 @@
-//! The app id every 朝晖影像 OS window carries: the main window (`main.rs`), the runtime's
+//! The app id every 安道影像 OS window carries: the main window (`main.rs`), the runtime's
 //! windows (`InstallSpec::app_id`) and the extra windows built with [`builder`], so docks show
-//! the 朝晖影像 icon on them and Wayland compositors' window rules can match them (Hyprland's
+//! the 安道影像 icon on them and Wayland compositors' window rules can match them (Hyprland's
 //! `class:`, #6697). Without one the app id is empty.
 
 /// Matches the `.desktop` file and hicolor icon name, so Wayland docks pick up the icon.
-pub const APP_ID: &str = "com.gdd.aiimage";
+pub const APP_ID: &str = "com.antao.image";
 
 /// Immutable startup identity. The desktop selects it before any UI/runtime service is created.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -33,7 +33,7 @@ pub fn identity() -> LaunchIdentity {
 pub const fn id_for(identity: LaunchIdentity) -> &'static str {
     match identity {
         LaunchIdentity::Stable => APP_ID,
-        LaunchIdentity::NightlyV1 => "com.gdd.aiimage.nightly-v1",
+        LaunchIdentity::NightlyV1 => "com.antao.image.nightly-v1",
     }
 }
 
@@ -43,8 +43,8 @@ pub fn app_id() -> &'static str {
 
 pub const fn name_for(identity: LaunchIdentity) -> &'static str {
     match identity {
-        LaunchIdentity::Stable => "GDD 影像",
-        LaunchIdentity::NightlyV1 => "GDD 影像 Nightly",
+        LaunchIdentity::Stable => "安道影像",
+        LaunchIdentity::NightlyV1 => "安道影像 Nightly",
     }
 }
 
@@ -65,7 +65,7 @@ pub fn builder() -> egui::ViewportBuilder {
 mod tests {
     #[test]
     fn extra_windows_carry_the_app_id() {
-        assert_eq!(super::builder().app_id.as_deref(), Some("com.gdd.aiimage"));
+        assert_eq!(super::builder().app_id.as_deref(), Some("com.antao.image"));
     }
 }
 

@@ -2,9 +2,9 @@
 <!-- shared-mime-info definitions for types the system database may not have.
      Installed to /usr/share/mime/packages/ (update-mime-database runs on install). -->
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
-  <mime-type type="application/x-gdd-ai-image">
-    <comment>GDD 影像 document</comment>
-    <icon name="com.gdd.aiimage"/>
+  <mime-type type="application/x-antao-image">
+    <comment>安道影像 document</comment>
+    <icon name="com.antao.image"/>
     <glob pattern="*.pcraft"/>
   </mime-type>
   <mime-type type="image/x-psb">

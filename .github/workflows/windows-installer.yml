@@ -9,6 +9,7 @@ on:
     branches:
       - main
       - gdd-brand
+      - antao-brand
 
 permissions:
   contents: read
@@ -66,12 +67,23 @@ jobs:
           CRAFT_FONTS_REQUIRED: "1"
         run: ./packaging/windows/package.ps1 -Arch ${{ matrix.arch }}
 
+      - name: Verify output contains both packages
+        shell: pwsh
+        run: |
+          $stem = 'antao-image-*-windows-${{ matrix.arch }}'
+          $msis = @(Get-ChildItem dist/release -File -Filter "$stem.msi")
+          $zips = @(Get-ChildItem dist/release -File -Filter "$stem-portable.zip")
+          if ($msis.Count -ne 1 -or $zips.Count -ne 1 -or $msis[0].Length -le 0 -or $zips[0].Length -le 0) {
+            throw 'Expected one non-empty architecture-specific MSI and one portable ZIP'
+          }
+          @($msis[0], $zips[0]) | Select-Object Name, Length
+
       - name: Upload installer and portable zip
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: gdd-image-windows-${{ matrix.arch }}
+          name: antao-image-windows-${{ matrix.arch }}
           path: |
-            dist/release/*.msi
-            dist/release/*-portable.zip
+            dist/release/antao-image-*-windows-${{ matrix.arch }}.msi
+            dist/release/antao-image-*-windows-${{ matrix.arch }}-portable.zip
           if-no-files-found: error
           retention-days: 14

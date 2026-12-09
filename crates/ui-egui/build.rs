@@ -9,7 +9,7 @@
 //! A missing or malformed file gives empty tables (or no names) and a warning.
 //!
 //! - `CRAFT_I18N_DIR`, a craft-i18n checkout (storytold/craft-i18n, at the SHA in
-//!   `craft-i18n.rev`): `craft_i18n.rs` holds `CRAFT_I18N`, one (locale, shared catalog, 朝晖影像
+//!   `craft-i18n.rev`): `craft_i18n.rs` holds `CRAFT_I18N`, one (locale, shared catalog, 安道影像
 //!   catalog) entry per locale that has a `photocraft.tsv`, embedded raw. Unset, or not a checkout
 //!   (a warning), it is empty and the interface is English only; with `CRAFT_I18N_REQUIRED=1` (CI
 //!   and releases) that is an error instead. Recipe: craft-i18n's `docs/integration.md`.
@@ -38,7 +38,7 @@ fn main() {
 const APP_CATALOG: &str = "photocraft.tsv";
 
 /// `CRAFT_I18N` from `CRAFT_I18N_DIR`, or from the catalogs vendored in this fork when that
-/// variable is unset. A normal build of 朝晖影像 therefore embeds Simplified Chinese.
+/// variable is unset. A normal build of 安道影像 therefore embeds Simplified Chinese.
 fn craft_i18n() -> String {
     println!("cargo::rerun-if-env-changed=CRAFT_I18N_DIR");
     println!("cargo::rerun-if-env-changed=CRAFT_I18N_REQUIRED");
@@ -64,7 +64,7 @@ fn craft_i18n() -> String {
             Vec::new()
         }
     };
-    let mut o = String::from("/// (locale, shared catalog, GDD 影像's catalog), one entry per locale; `\"\"` for a missing file.\n");
+    let mut o = String::from("/// (locale, shared catalog, 安道影像's catalog), one entry per locale; `\"\"` for a missing file.\n");
     o.push_str("pub static CRAFT_I18N: &craft_i18n::Embedded = &[\n");
     for (code, shared, app) in entries {
         // `{:?}` escapes the path (Windows backslashes) as a Rust string literal.
@@ -75,10 +75,10 @@ fn craft_i18n() -> String {
     o
 }
 
-/// One embedded locale: its code, its `common.tsv` if it has one, and its 朝晖影像 catalog.
+/// One embedded locale: its code, its `common.tsv` if it has one, and its 安道影像 catalog.
 type Locale = (String, Option<std::path::PathBuf>, std::path::PathBuf);
 
-/// Every locale under `dir` with 朝晖影像's catalog, by code. An error when `dir` isn't a
+/// Every locale under `dir` with 安道影像's catalog, by code. An error when `dir` isn't a
 /// craft-i18n `locales/` directory.
 fn locales(dir: &std::path::Path) -> Result<Vec<Locale>, String> {
     // Build scripts run in the crate's directory and `include_str!` resolves against the

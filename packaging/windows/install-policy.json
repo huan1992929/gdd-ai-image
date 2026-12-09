@@ -1,11 +1,11 @@
 {
   "id": "photocraft",
-  "name": "GDD 影像",
-  "upgradeCode": "7007E8C0-2DF8-4D77-81DE-07B5973DE5B2",
+  "name": "安道影像",
+  "upgradeCode": "37199D3D-19B2-4E7E-B03B-4F50676B0D43",
   "sources": [
     "photocraft.wxs"
   ],
-  "icon": "assets/app-icon/gdd-ai-image.ico",
+  "icon": "assets/app-icon/antao-image.ico",
   "localization": [
     "photocraft.en-us.wxl"
   ],
@@ -14,289 +14,301 @@
     "Util"
   ],
   "payloads": [
-    "gdd-image-cli.exe",
-    "gdd-image.exe"
+    "antao-image-cli.exe",
+    "antao-image.exe"
   ],
   "registry": [
     [
       "-1",
-      "Software\\Classes\\GddImage.Psd\\shell\\open\\command",
+      "Software\\Classes\\AntaoImage.Document\\shell\\open\\command",
       "",
       "\"[#AppExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\GddImage.Image\\shell\\open\\command",
+      "Software\\Classes\\.pcraft\\OpenWithProgids",
+      "AntaoImage.Document",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\AntaoImage.Psd\\shell\\open\\command",
+      "",
+      "\"[#AppExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\AntaoImage.Image\\shell\\open\\command",
       "",
       "\"[#AppExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.psd\\OpenWithProgids",
-      "GddImage.Psd",
+      "AntaoImage.Psd",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.psb\\OpenWithProgids",
-      "GddImage.Psd",
+      "AntaoImage.Psd",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.pdn\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.ora\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.kra\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.krz\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.png\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.jpg\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.jpeg\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.tif\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.tiff\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.webp\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.gif\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.bmp\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.tga\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.exr\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.hdr\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.avif\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.qoi\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.ico\\OpenWithProgids",
-      "GddImage.Image",
+      "AntaoImage.Image",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe",
+      "Software\\Classes\\Applications\\antao-image.exe",
       "FriendlyAppName",
-      "GDD 影像"
+      "安道影像"
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\shell\\open\\command",
+      "Software\\Classes\\Applications\\antao-image.exe\\shell\\open\\command",
       "",
       "\"[#AppExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".pcraft",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".psd",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".psb",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".pdn",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".ora",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".kra",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".krz",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".png",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".jpg",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".jpeg",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".tif",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".tiff",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".webp",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".gif",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".bmp",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".tga",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".exr",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".hdr",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".avif",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".qoi",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-image.exe\\SupportedTypes",
       ".ico",
       ""
     ],
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\gdd-image.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\antao-image.exe",
       "",
       "[#AppExe]"
     ],
     [
       "-1",
-      "Software\\GDD 影像",
+      "Software\\安道影像",
       "InstallDir",
       "[INSTALLFOLDER]"
     ]

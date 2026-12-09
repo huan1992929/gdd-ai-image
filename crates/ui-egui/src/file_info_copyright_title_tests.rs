@@ -58,23 +58,23 @@ fn undo_and_redo_take_the_prefix_with_them() {
 fn the_main_window_title_has_the_prefix() {
     let window = crate::panels::window_title;
     let mut app = app();
-    assert_eq!(window(&app), "oracle \u{2014} GDD 影像");
+    assert_eq!(window(&app), "oracle \u{2014} 安道影像");
     status(&mut app, "copyrighted");
-    assert_eq!(window(&app), "*\u{a9} oracle \u{2014} GDD 影像");
+    assert_eq!(window(&app), "*\u{a9} oracle \u{2014} 安道影像");
     assert_eq!(crate::panels::title_bar::title_text(&app), "\u{a9} oracle  \u{2022}", "the app-drawn title bar has it too");
     // With the file name hidden the prefix stays, before the app name that stands in for it.
     app.session.prefs.edit(|p| p.interface.show_file_name_in_title = false);
-    assert_eq!(window(&app), "*\u{a9} GDD 影像");
-    assert_eq!(crate::panels::title_bar::title_text(&app), "\u{a9} GDD 影像  \u{2022}");
+    assert_eq!(window(&app), "*\u{a9} 安道影像");
+    assert_eq!(crate::panels::title_bar::title_text(&app), "\u{a9} 安道影像  \u{2022}");
     for s in ["publicDomain", "unknown"] {
         status(&mut app, s);
-        assert_eq!(window(&app), "*GDD 影像", "{s}");
-        assert_eq!(crate::panels::title_bar::title_text(&app), "GDD 影像  \u{2022}", "{s}");
+        assert_eq!(window(&app), "*安道影像", "{s}");
+        assert_eq!(crate::panels::title_bar::title_text(&app), "安道影像  \u{2022}", "{s}");
     }
     app.session.prefs.edit(|p| p.interface.show_file_name_in_title = true);
     for s in ["publicDomain", "copyrighted", "unknown"] {
         status(&mut app, s);
-        let want = if s == "copyrighted" { "*\u{a9} oracle \u{2014} GDD 影像" } else { "*oracle \u{2014} GDD 影像" };
+        let want = if s == "copyrighted" { "*\u{a9} oracle \u{2014} 安道影像" } else { "*oracle \u{2014} 安道影像" };
         assert_eq!(window(&app), want, "{s}");
     }
     // An XMP packet with Marked False, or none at all: no prefix.
@@ -82,7 +82,7 @@ fn the_main_window_title_has_the_prefix() {
     for packet in [Some(xmp), None] {
         let mut app = self::app();
         std::sync::Arc::make_mut(app.session.active_mut().unwrap().doc_mut()).metadata.xmp = packet.map(Into::into);
-        assert_eq!(window(&app), "oracle \u{2014} GDD 影像", "{packet:?}");
+        assert_eq!(window(&app), "oracle \u{2014} 安道影像", "{packet:?}");
     }
 }
 
@@ -93,15 +93,15 @@ fn undo_and_redo_take_the_main_window_title_prefix_with_them() {
     status(&mut app, "copyrighted");
     assert!(window(&app).contains("\u{a9} oracle"), "{}", window(&app));
     assert!(app.session.undo());
-    assert_eq!(window(&app).trim_start_matches('*'), "oracle \u{2014} GDD 影像");
+    assert_eq!(window(&app).trim_start_matches('*'), "oracle \u{2014} 安道影像");
     assert!(app.session.redo());
-    assert_eq!(window(&app).trim_start_matches('*'), "\u{a9} oracle \u{2014} GDD 影像");
+    assert_eq!(window(&app).trim_start_matches('*'), "\u{a9} oracle \u{2014} 安道影像");
     // The same with the file name hidden.
     app.session.prefs.edit(|p| p.interface.show_file_name_in_title = false);
     assert!(app.session.undo());
-    assert_eq!(window(&app).trim_start_matches('*'), "GDD 影像");
+    assert_eq!(window(&app).trim_start_matches('*'), "安道影像");
     assert!(app.session.redo());
-    assert_eq!(window(&app).trim_start_matches('*'), "\u{a9} GDD 影像");
+    assert_eq!(window(&app).trim_start_matches('*'), "\u{a9} 安道影像");
 }
 
 #[test]

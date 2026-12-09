@@ -1,6 +1,6 @@
 [package]
 name = "photocraft-cli"
-description = "Headless GDD 影像: convert, inspect, run commands, batch, MCP server"
+description = "Headless 安道影像: convert, inspect, run commands, batch, MCP server"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -22,7 +22,7 @@ name = "photocraft_cli"
 path = "src/lib.rs"
 
 [[bin]]
-name = "gdd-ai-image-cli"
+name = "antao-image-cli"
 path = "src/main.rs"
 
 [[example]]

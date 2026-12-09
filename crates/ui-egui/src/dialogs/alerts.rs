@@ -21,7 +21,7 @@ pub(crate) struct AlertOnce {
 struct ResetWarningDialogs;
 
 /// The title every alert of the app carries.
-const TITLE: &str = "GDD 影像";
+const TITLE: &str = "安道影像";
 
 /// Shows `alert` on the host. One alert is open at a time, and the same message opened again while it
 /// is up adds nothing: the open alert's id comes back.
@@ -37,7 +37,7 @@ pub fn show(app: &mut PhotocraftApp, alert: Alert<'static>) -> DialogId {
     host.open(dialog)
 }
 
-/// An alert titled "朝晖影像" with `message` and OK; see [`show`] for the one-per-message rule.
+/// An alert titled "安道影像" with `message` and OK; see [`show`] for the one-per-message rule.
 pub fn alert(app: &mut PhotocraftApp, message: impl Into<String>) -> DialogId {
     show(app, Alert::new(TITLE, message.into()))
 }

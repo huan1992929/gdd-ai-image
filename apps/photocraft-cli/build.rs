@@ -1,5 +1,5 @@
 //! Records the checkout's git commit for `--version` (`git_checkout.rs`, every target), and on
-//! Windows only embeds the app icon and version info (VERSIONINFO) into `gdd-ai-image-cli.exe`.
+//! Windows only embeds the app icon and version info (VERSIONINFO) into `antao-image-cli.exe`.
 //!
 //! On every other target the Windows part does nothing, even when `PHOTOCRAFT_REQUIRE_WINRES` is set. A
 //! missing resource compiler is a warning, so a cross-compile from macOS or Linux still links,
@@ -12,7 +12,7 @@ mod git_checkout;
 /// Embeds the Windows resources and delay-loads the print-only system DLLs (#8272).
 fn main() -> std::io::Result<()> {
     println!("cargo:rerun-if-changed=build.rs");
-    println!("cargo:rerun-if-changed=../../assets/app-icon/gdd-ai-image.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/antao-image.ico");
     println!("cargo:rerun-if-env-changed=PHOTOCRAFT_REQUIRE_WINRES");
     println!("cargo:rerun-if-changed=../photocraft/git_checkout.rs");
     git_checkout::emit();
@@ -33,21 +33,21 @@ fn main() -> std::io::Result<()> {
     // FileVersion / ProductVersion strings and the numeric FILEVERSION / PRODUCTVERSION are left
     // to `WindowsResource::new`, which reads the Cargo package version. A pre-release such as
     // `1.2.3-rc.1` stays in the strings; the numeric fields are `1.2.3.0`.
-    res.set_icon("../../assets/app-icon/gdd-ai-image.ico")
-        .set("ProductName", "GDD 影像")
-        .set("FileDescription", "GDD 影像 command-line interface")
-        .set("CompanyName", "Learning Machines LLC")
+    res.set_icon("../../assets/app-icon/antao-image.ico")
+        .set("ProductName", "安道影像")
+        .set("FileDescription", "安道影像 command-line interface")
+        .set("CompanyName", "安道影像")
         .set("LegalCopyright", "Copyright (c) the PhotoCraft authors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "gdd-image-cli.exe")
-        .set("InternalName", "gdd-ai-image-cli");
+        .set("OriginalFilename", "antao-image-cli.exe")
+        .set("InternalName", "antao-image-cli");
     if let Err(err) = res.compile() {
         if std::env::var_os("PHOTOCRAFT_REQUIRE_WINRES").is_some() {
             return Err(std::io::Error::other(format!(
-                "embedding Windows resources into gdd-ai-image-cli.exe failed: {err}. \
+                "embedding Windows resources into antao-image-cli.exe failed: {err}. \
                  Install the Windows SDK resource compiler (rc.exe) or mingw-w64 windres and rebuild."
             )));
         }
-        println!("cargo:warning=gdd-ai-image-cli.exe built without icon/version resources: {err}");
+        println!("cargo:warning=antao-image-cli.exe built without icon/version resources: {err}");
     }
     Ok(())
 }

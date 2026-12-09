@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Build and package GDD 影像 for Linux (<arch> is x86_64, aarch64 or riscv64):
+# Build and package 安道影像 for Linux (<arch> is x86_64, aarch64 or riscv64):
 #
-#   $DIST/photocraft-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
-#   $DIST/photocraft-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
-#   $DIST/photocraft-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
-#   $DIST/photocraft-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
-#   $DIST/photocraft-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
+#   $DIST/antao-image-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
+#   $DIST/antao-image-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
+#   $DIST/antao-image-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
+#   $DIST/antao-image-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
+#   $DIST/antao-image-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
 #
 # Usage: packaging/linux/package.sh [--skip-build] [--formats "appimage deb rpm tar"] [--arch-tar-dir DIRECTORY]
 #
@@ -23,7 +23,7 @@ set -euo pipefail
 HERE="$ROOT/packaging/linux"
 # shellcheck source=verified-download.sh
 . "$HERE/verified-download.sh"
-APP_ID=com.gdd.aiimage
+APP_ID=com.antao.image
 
 SKIP_BUILD=0
 FORMATS="appimage deb rpm tar"
@@ -49,7 +49,7 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export PHOTOCRAFT_MAINTAINER="${PHOTOCRAFT_MAINTAINER:-GDD 影像 maintainers <photocraft@storyteller.ai>}"
+export PHOTOCRAFT_MAINTAINER="${PHOTOCRAFT_MAINTAINER:-安道影像 maintainers <photocraft@storyteller.ai>}"
 IS_NIGHTLY=0
 if [[ "${PHOTOCRAFT_BUILD_CHANNEL:-}" == nightly-v1 || "$VERSION" == *-nightly* ]]; then
   IS_NIGHTLY=1
@@ -57,16 +57,16 @@ if [[ "${PHOTOCRAFT_BUILD_CHANNEL:-}" == nightly-v1 || "$VERSION" == *-nightly* 
   export PHOTOCRAFT_VERSION="$VERSION"
   export PHOTOCRAFT_OVERRIDE_VERSION="$VERSION"
 fi
-BASENAME="photocraft-$VERSION-linux-$ARCH"
+BASENAME="antao-image-$VERSION-linux-$ARCH"
 
 if [[ -n "$ARCH_TAR_DIR" && "$IS_NIGHTLY" != 1 ]]; then
   echo "error: --arch-tar-dir is only for Nightly builds" >&2
   exit 2
 fi
 
-echo "==> GDD 影像 $VERSION for Linux $ARCH ($FORMATS, channel=${PHOTOCRAFT_BUILD_CHANNEL:-stable})"
+echo "==> 安道影像 $VERSION for Linux $ARCH ($FORMATS, channel=${PHOTOCRAFT_BUILD_CHANNEL:-stable})"
 
-# The man-and-completions example writes gdd-ai-image-cli's man pages and shell completions below. It
+# The man-and-completions example writes antao-image-cli's man pages and shell completions below. It
 # is built in its own cargo run: built with the binaries, its dev-dependencies' features would be
 # unified into them.
 if [[ "$SKIP_BUILD" = 0 ]]; then
@@ -84,12 +84,12 @@ STAGE="$WORK/root"
 rm -rf "$WORK"
 
 # ---- stage an FHS tree (shared by every format) -------------------------------------------------
-install -Dm755 "$BIN/gdd-ai-image" "$STAGE/usr/bin/gdd-ai-image"
-install -Dm755 "$BIN/gdd-ai-image-cli" "$STAGE/usr/bin/gdd-ai-image-cli"
-"${CROSS_COMPILE:-}strip" "$STAGE/usr/bin/gdd-ai-image" "$STAGE/usr/bin/gdd-ai-image-cli" 2>/dev/null || true
+install -Dm755 "$BIN/antao-image" "$STAGE/usr/bin/antao-image"
+install -Dm755 "$BIN/antao-image-cli" "$STAGE/usr/bin/antao-image-cli"
+"${CROSS_COMPILE:-}strip" "$STAGE/usr/bin/antao-image" "$STAGE/usr/bin/antao-image-cli" 2>/dev/null || true
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 if [[ "$IS_NIGHTLY" = 1 ]]; then
-  sed -e 's|^StartupWMClass=.*|StartupWMClass=com.gdd.aiimage.nightly-v1|' \
+  sed -e 's|^StartupWMClass=.*|StartupWMClass=com.antao.image.nightly-v1|' \
       "$STAGE/usr/share/applications/$APP_ID.desktop" >"$STAGE/usr/share/applications/$APP_ID.desktop.tmp"
   mv "$STAGE/usr/share/applications/$APP_ID.desktop.tmp" "$STAGE/usr/share/applications/$APP_ID.desktop"
 fi
@@ -99,20 +99,20 @@ sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$PHOTOCRAFT_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 mkdir -p "$STAGE/usr/share/icons"
 cp -R "$ROOT/assets/app-icon/hicolor" "$STAGE/usr/share/icons/"
-mkdir -p "$STAGE/usr/share/doc/photocraft"
-copy_docs "$STAGE/usr/share/doc/photocraft"
-install -Dm644 "$ROOT/docs/mcp.md" "$STAGE/usr/share/doc/photocraft/mcp.md"
-install -Dm644 "$ROOT/docs/control-protocol.md" "$STAGE/usr/share/doc/photocraft/control-protocol.md"
-# gdd-ai-image-cli's man pages and shell completions, from its clap definition, written by the
+mkdir -p "$STAGE/usr/share/doc/antao-image"
+copy_docs "$STAGE/usr/share/doc/antao-image"
+install -Dm644 "$ROOT/docs/mcp.md" "$STAGE/usr/share/doc/antao-image/mcp.md"
+install -Dm644 "$ROOT/docs/control-protocol.md" "$STAGE/usr/share/doc/antao-image/control-protocol.md"
+# antao-image-cli's man pages and shell completions, from its clap definition, written by the
 # example built above. A cross build runs it through $EMULATOR, like the --version check at the
 # end, and leaves them out without one, as a --skip-build run whose prebuilt binaries came without
 # the example does. zsh reads site-functions on Fedora and openSUSE; the deb also links the
 # completion into Debian's vendor-completions (nfpm.yaml).
 CLI_DOCS="$BIN/examples/man-and-completions"
 if [[ -n "${CROSS_TARGET:-}" ]] && [[ -z "${EMULATOR:-}" ]]; then
-  warn "no EMULATOR to run the $CROSS_TARGET build, so gdd-ai-image-cli's man pages and completions are left out"
+  warn "no EMULATOR to run the $CROSS_TARGET build, so antao-image-cli's man pages and completions are left out"
 elif [[ ! -x "$CLI_DOCS" ]]; then
-  warn "$CLI_DOCS is not built, so gdd-ai-image-cli's man pages and completions are left out"
+  warn "$CLI_DOCS is not built, so antao-image-cli's man pages and completions are left out"
 else
   if [[ -n "${CROSS_TARGET:-}" ]]; then
     "$EMULATOR" "$CLI_DOCS" "$WORK/cli-docs"
@@ -120,9 +120,9 @@ else
     "$CLI_DOCS" "$WORK/cli-docs"
   fi
   install -Dm644 -t "$STAGE/usr/share/man/man1" "$WORK"/cli-docs/*.1
-  install -Dm644 "$WORK/cli-docs/gdd-ai-image-cli.bash" "$STAGE/usr/share/bash-completion/completions/gdd-ai-image-cli"
-  install -Dm644 "$WORK/cli-docs/_gdd-ai-image-cli" "$STAGE/usr/share/zsh/site-functions/_gdd-ai-image-cli"
-  install -Dm644 "$WORK/cli-docs/gdd-ai-image-cli.fish" "$STAGE/usr/share/fish/vendor_completions.d/gdd-ai-image-cli.fish"
+  install -Dm644 "$WORK/cli-docs/antao-image-cli.bash" "$STAGE/usr/share/bash-completion/completions/antao-image-cli"
+  install -Dm644 "$WORK/cli-docs/_antao-image-cli" "$STAGE/usr/share/zsh/site-functions/_antao-image-cli"
+  install -Dm644 "$WORK/cli-docs/antao-image-cli.fish" "$STAGE/usr/share/fish/vendor_completions.d/antao-image-cli.fish"
 fi
 
 if command -v desktop-file-validate >/dev/null; then
@@ -159,9 +159,9 @@ if has deb || has rpm; then
   export VERSION
   export NFPM_ARCH="$DEB_ARCH"
   NFPM_STAGE="$STAGE"
-  export NFPM_NAME="photocraft"
-  export NFPM_BIN="gdd-ai-image"
-  export NFPM_CLI="gdd-ai-image-cli"
+  export NFPM_NAME="antao-image"
+  export NFPM_BIN="antao-image"
+  export NFPM_CLI="antao-image-cli"
   if [[ "$IS_NIGHTLY" = 1 ]]; then
     NIGHTLY_DESK_ID="$APP_ID.nightly-v1"
     export NFPM_NAME="photocraft-nightly"
@@ -170,7 +170,7 @@ if has deb || has rpm; then
     NFPM_STAGE="$WORK/nfpm-root"
     rm -rf "$NFPM_STAGE"
     cp -R "$STAGE" "$NFPM_STAGE"
-    install -Dm755 "$NFPM_STAGE/usr/bin/gdd-ai-image" "$NFPM_STAGE/usr/lib/photocraft-nightly/photocraft"
+    install -Dm755 "$NFPM_STAGE/usr/bin/antao-image" "$NFPM_STAGE/usr/lib/photocraft-nightly/photocraft"
     cat >"$NFPM_STAGE/usr/bin/$NFPM_BIN" <<'WRAPPER'
 #!/bin/sh
 # Start the Nightly GUI the flavor's way: this channel's own launch profile, so an installed
@@ -186,8 +186,8 @@ exec /usr/lib/photocraft-nightly/photocraft \
   --launch-profile nightly-v1 --profile-root "$profile_base/photocraft-nightly" -- "$@"
 WRAPPER
     chmod 755 "$NFPM_STAGE/usr/bin/$NFPM_BIN"
-    rm -f "$NFPM_STAGE/usr/bin/gdd-ai-image"
-    install -m755 "$NFPM_STAGE/usr/bin/gdd-ai-image-cli" "$NFPM_STAGE/usr/lib/photocraft-nightly/gdd-ai-image-cli"
+    rm -f "$NFPM_STAGE/usr/bin/antao-image"
+    install -m755 "$NFPM_STAGE/usr/bin/antao-image-cli" "$NFPM_STAGE/usr/lib/photocraft-nightly/antao-image-cli"
     cat >"$NFPM_STAGE/usr/bin/$NFPM_CLI" <<'CLI_WRAPPER'
 #!/bin/sh
 # The Nightly CLI keeps its settings in the same channel folder as the GUI. An explicitly empty
@@ -198,55 +198,55 @@ if [ "${PHOTOCRAFT_CONFIG_DIR+x}" != x ]; then
   PHOTOCRAFT_CONFIG_DIR="$profile_base/photocraft-nightly"
   export PHOTOCRAFT_CONFIG_DIR
 fi
-exec /usr/lib/photocraft-nightly/gdd-ai-image-cli "$@"
+exec /usr/lib/photocraft-nightly/antao-image-cli "$@"
 CLI_WRAPPER
     chmod 755 "$NFPM_STAGE/usr/bin/$NFPM_CLI"
-    rm -f "$NFPM_STAGE/usr/bin/gdd-ai-image-cli"
-    mv "$NFPM_STAGE/usr/share/doc/photocraft" "$NFPM_STAGE/usr/share/doc/$NFPM_NAME"
-    sed -e "s#^Exec=gdd-ai-image\([[:space:]]\|$\)#Exec=$NFPM_BIN\1#" \
-        -e "s|^TryExec=gdd-ai-image$|TryExec=$NFPM_BIN|" \
+    rm -f "$NFPM_STAGE/usr/bin/antao-image-cli"
+    mv "$NFPM_STAGE/usr/share/doc/antao-image" "$NFPM_STAGE/usr/share/doc/$NFPM_NAME"
+    sed -e "s#^Exec=antao-image\([[:space:]]\|$\)#Exec=$NFPM_BIN\1#" \
+        -e "s|^TryExec=antao-image$|TryExec=$NFPM_BIN|" \
         -e "s|^Icon=$APP_ID$|Icon=$NIGHTLY_DESK_ID|" \
-        -e "s|^Name=GDD 影像$|Name=GDD 影像 Nightly|" \
+        -e "s|^Name=安道影像$|Name=安道影像 Nightly|" \
         -e '/^MimeType=/d' \
         "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop" >"$NFPM_STAGE/usr/share/applications/$NIGHTLY_DESK_ID.desktop"
     rm -f "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop"
     sed -e "s|<id>$APP_ID</id>|<id>$NIGHTLY_DESK_ID</id>|g" \
-        -e "s|<name>GDD 影像</name>|<name>GDD 影像 Nightly</name>|g" \
+        -e "s|<name>安道影像</name>|<name>安道影像 Nightly</name>|g" \
         -e "s|<launchable type=\"desktop-id\">$APP_ID.desktop</launchable>|<launchable type=\"desktop-id\">$NIGHTLY_DESK_ID.desktop</launchable>|g" \
         -e "s|<icon type=\"stock\">$APP_ID</icon>|<icon type=\"stock\">$NIGHTLY_DESK_ID</icon>|g" \
-        -e "s|<binary>gdd-ai-image</binary>|<binary>$NFPM_BIN</binary>|g" \
+        -e "s|<binary>antao-image</binary>|<binary>$NFPM_BIN</binary>|g" \
         "$NFPM_STAGE/usr/share/metainfo/$APP_ID.metainfo.xml" >"$NFPM_STAGE/usr/share/metainfo/$NIGHTLY_DESK_ID.metainfo.xml"
     rm -f "$NFPM_STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
     rm -rf "$NFPM_STAGE/usr/share/mime"
     rm -rf "$NFPM_STAGE/usr/share/icons/hicolor"
-    NIGHTLY_ICON="$ROOT/assets/app-icon/gdd-ai-image-nightly.png"
+    NIGHTLY_ICON="$ROOT/assets/app-icon/antao-image-nightly.png"
     [[ -f "$NIGHTLY_ICON" ]] || NIGHTLY_ICON="$ROOT/assets/app-icon/hicolor/256x256/apps/$APP_ID.png"
     install -Dm644 "$NIGHTLY_ICON" \
       "$NFPM_STAGE/usr/share/icons/hicolor/256x256/apps/$NIGHTLY_DESK_ID.png"
     if [[ -d "$NFPM_STAGE/usr/share/man/man1" ]]; then
-      for man_file in "$NFPM_STAGE/usr/share/man/man1"/gdd-ai-image-cli*.1; do
+      for man_file in "$NFPM_STAGE/usr/share/man/man1"/antao-image-cli*.1; do
         [[ -f "$man_file" ]] || continue
         man_base="$(basename "$man_file")"
-        sed -e 's/gdd-ai-image-cli/photocraft-nightly-cli/g' -e 's/PHOTOCRAFT-CLI/PHOTOCRAFT-NIGHTLY-CLI/g' \
+        sed -e 's/antao-image-cli/photocraft-nightly-cli/g' -e 's/PHOTOCRAFT-CLI/PHOTOCRAFT-NIGHTLY-CLI/g' \
           "$man_file" >"$man_file.tmp"
-        mv "$man_file.tmp" "$NFPM_STAGE/usr/share/man/man1/${NFPM_CLI}${man_base#gdd-ai-image-cli}"
+        mv "$man_file.tmp" "$NFPM_STAGE/usr/share/man/man1/${NFPM_CLI}${man_base#antao-image-cli}"
         rm -f "$man_file"
       done
     fi
-    if [[ -f "$NFPM_STAGE/usr/share/bash-completion/completions/gdd-ai-image-cli" ]]; then
-      sed -e 's/_gdd-ai-image-cli/_photocraft-nightly-cli/g' -e 's/gdd-ai-image-cli/photocraft-nightly-cli/g' \
-        "$NFPM_STAGE/usr/share/bash-completion/completions/gdd-ai-image-cli" >"$NFPM_STAGE/usr/share/bash-completion/completions/$NFPM_CLI"
-      rm -f "$NFPM_STAGE/usr/share/bash-completion/completions/gdd-ai-image-cli"
+    if [[ -f "$NFPM_STAGE/usr/share/bash-completion/completions/antao-image-cli" ]]; then
+      sed -e 's/_antao-image-cli/_photocraft-nightly-cli/g' -e 's/antao-image-cli/photocraft-nightly-cli/g' \
+        "$NFPM_STAGE/usr/share/bash-completion/completions/antao-image-cli" >"$NFPM_STAGE/usr/share/bash-completion/completions/$NFPM_CLI"
+      rm -f "$NFPM_STAGE/usr/share/bash-completion/completions/antao-image-cli"
     fi
-    if [[ -f "$NFPM_STAGE/usr/share/zsh/site-functions/_gdd-ai-image-cli" ]]; then
-      sed -e 's/_gdd-ai-image-cli/_photocraft-nightly-cli/g' -e 's/gdd-ai-image-cli/photocraft-nightly-cli/g' \
-        "$NFPM_STAGE/usr/share/zsh/site-functions/_gdd-ai-image-cli" >"$NFPM_STAGE/usr/share/zsh/site-functions/_$NFPM_CLI"
-      rm -f "$NFPM_STAGE/usr/share/zsh/site-functions/_gdd-ai-image-cli"
+    if [[ -f "$NFPM_STAGE/usr/share/zsh/site-functions/_antao-image-cli" ]]; then
+      sed -e 's/_antao-image-cli/_photocraft-nightly-cli/g' -e 's/antao-image-cli/photocraft-nightly-cli/g' \
+        "$NFPM_STAGE/usr/share/zsh/site-functions/_antao-image-cli" >"$NFPM_STAGE/usr/share/zsh/site-functions/_$NFPM_CLI"
+      rm -f "$NFPM_STAGE/usr/share/zsh/site-functions/_antao-image-cli"
     fi
-    if [[ -f "$NFPM_STAGE/usr/share/fish/vendor_completions.d/gdd-ai-image-cli.fish" ]]; then
-      sed -e 's/gdd-ai-image-cli/photocraft-nightly-cli/g' \
-        "$NFPM_STAGE/usr/share/fish/vendor_completions.d/gdd-ai-image-cli.fish" >"$NFPM_STAGE/usr/share/fish/vendor_completions.d/$NFPM_CLI.fish"
-      rm -f "$NFPM_STAGE/usr/share/fish/vendor_completions.d/gdd-ai-image-cli.fish"
+    if [[ -f "$NFPM_STAGE/usr/share/fish/vendor_completions.d/antao-image-cli.fish" ]]; then
+      sed -e 's/antao-image-cli/photocraft-nightly-cli/g' \
+        "$NFPM_STAGE/usr/share/fish/vendor_completions.d/antao-image-cli.fish" >"$NFPM_STAGE/usr/share/fish/vendor_completions.d/$NFPM_CLI.fish"
+      rm -f "$NFPM_STAGE/usr/share/fish/vendor_completions.d/antao-image-cli.fish"
     fi
   fi
   # nfpm expands env vars in fields like `version` and `arch`, but not in `contents[].src`.
@@ -266,10 +266,10 @@ fi
 
 # ---- AppImage -----------------------------------------------------------------------------------
 if has appimage; then
-  APPDIR="$WORK/gdd AI image.AppDir"
+  APPDIR="$WORK/安道影像.AppDir"
   cp -R "$STAGE" "$APPDIR"
   # Preserve the sctk-adwaita MIT notice in the packaged AppImage.
-  install -Dm644 "$ROOT/NOTICE" "$APPDIR/usr/share/doc/photocraft/NOTICE"
+  install -Dm644 "$ROOT/NOTICE" "$APPDIR/usr/share/doc/antao-image/NOTICE"
   if [[ "$IS_NIGHTLY" = 1 ]]; then
     APPIMAGE_ID="$APP_ID.nightly-v1"
     cat >"$APPDIR/AppRun" <<'APPRUN'
@@ -281,27 +281,27 @@ APPDIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 case "${1-}" in
   # The Launcher already named the profile (its version query does too); never pass it twice. A
   # plain version query answers without touching any profile.
-  --launch-profile | --version | -V) exec "$APPDIR/usr/bin/gdd-ai-image" "$@" ;;
+  --launch-profile | --version | -V) exec "$APPDIR/usr/bin/antao-image" "$@" ;;
 esac
 profile_base="${XDG_DATA_HOME:-${HOME:?HOME is required}/.local/share}"
-exec "$APPDIR/usr/bin/gdd-ai-image" \
+exec "$APPDIR/usr/bin/antao-image" \
   --launch-profile nightly-v1 --profile-root "$profile_base/photocraft-nightly" -- "$@"
 APPRUN
     chmod 755 "$APPDIR/AppRun"
     sed -e "s|^Icon=$APP_ID$|Icon=$APPIMAGE_ID|" \
-        -e "s|^Name=GDD 影像$|Name=GDD 影像 Nightly|" \
+        -e "s|^Name=安道影像$|Name=安道影像 Nightly|" \
         -e '/^MimeType=/d' \
         "$APPDIR/usr/share/applications/$APP_ID.desktop" >"$APPDIR/usr/share/applications/$APPIMAGE_ID.desktop"
     rm -f "$APPDIR/usr/share/applications/$APP_ID.desktop"
     cp "$APPDIR/usr/share/applications/$APPIMAGE_ID.desktop" "$APPDIR/$APPIMAGE_ID.desktop"
     sed -e "s|<id>$APP_ID</id>|<id>$APPIMAGE_ID</id>|g" \
-        -e "s|<name>GDD 影像</name>|<name>GDD 影像 Nightly</name>|g" \
+        -e "s|<name>安道影像</name>|<name>安道影像 Nightly</name>|g" \
         -e "s|<launchable type=\"desktop-id\">$APP_ID.desktop</launchable>|<launchable type=\"desktop-id\">$APPIMAGE_ID.desktop</launchable>|g" \
         -e "s|<icon type=\"stock\">$APP_ID</icon>|<icon type=\"stock\">$APPIMAGE_ID</icon>|g" \
         "$APPDIR/usr/share/metainfo/$APP_ID.metainfo.xml" >"$APPDIR/usr/share/metainfo/$APPIMAGE_ID.metainfo.xml"
     rm -f "$APPDIR/usr/share/metainfo/$APP_ID.metainfo.xml"
     rm -rf "$APPDIR/usr/share/icons/hicolor"
-    NIGHTLY_ICON="$ROOT/assets/app-icon/gdd-ai-image-nightly.png"
+    NIGHTLY_ICON="$ROOT/assets/app-icon/antao-image-nightly.png"
     [[ -f "$NIGHTLY_ICON" ]] || NIGHTLY_ICON="$ROOT/assets/app-icon/hicolor/256x256/apps/$APP_ID.png"
     install -Dm644 "$NIGHTLY_ICON" \
       "$APPDIR/usr/share/icons/hicolor/256x256/apps/$APPIMAGE_ID.png"
@@ -382,11 +382,11 @@ APPRUN
 fi
 
 if [[ -z "${CROSS_TARGET:-}" ]]; then
-  "$STAGE/usr/bin/gdd-ai-image-cli" --version
+  "$STAGE/usr/bin/antao-image-cli" --version
 elif [[ -n "${EMULATOR:-}" ]]; then
   # Set, so malloc_tuning::apply doesn't re-execute the CLI (#8743): under qemu-user that exec goes
   # to the host kernel, which can't run a $CROSS_ARCH binary, and glibc then hands it to /bin/sh.
-  MALLOC_TRIM_THRESHOLD_=131072 "$EMULATOR" "$STAGE/usr/bin/gdd-ai-image-cli" --version
+  MALLOC_TRIM_THRESHOLD_=131072 "$EMULATOR" "$STAGE/usr/bin/antao-image-cli" --version
 fi
 echo "==> done"
 ls -lh "$DIST"

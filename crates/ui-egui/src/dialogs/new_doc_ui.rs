@@ -56,7 +56,7 @@ pub(crate) fn open(app: &mut PhotocraftApp) -> DialogId {
             .profiles(profiles.clone())
             .unmanaged_profile(UNMANAGED)
             .custom_pixel_aspects(custom.clone())
-            .app_name("GDD 影像")
+            .app_name("安道影像")
             .remember(WINDOW);
         if let Some(size) = clipboard {
             dialog = dialog.clipboard(size);

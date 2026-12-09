@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Repackage a GDD 影像 Linux tarball as a single-file Flatpak bundle:
+# Repackage a 安道影像 Linux tarball as a single-file Flatpak bundle:
 #
 #   $DIST/photocraft-<version>-linux-<arch>.flatpak
 #
@@ -10,13 +10,13 @@
 # Needs flatpak, flatpak-builder and the SVG pixbuf loader (librsvg2-common) for the host's
 # `appstreamcli compose`; the freedesktop runtime and SDK named in the manifest are
 # installed per-user from Flathub. Unless --no-test, the bundle is then installed per-user and
-# `gdd-ai-image-cli --version` is run inside the sandbox as a smoke test.
-# Manifest: packaging/linux/flatpak/com.gdd.aiimage.bundle.yml.
+# `antao-image-cli --version` is run inside the sandbox as a smoke test.
+# Manifest: packaging/linux/flatpak/com.antao.image.bundle.yml.
 set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=com.gdd.aiimage
+APP_ID=com.antao.image
 FLATPAK_ID="$APP_ID"
 # The remote indexes both app IDs on the stable ref branch; IDs isolate installations.
 FLATPAK_BRANCH=stable
@@ -51,16 +51,16 @@ for tool in flatpak flatpak-builder; do
   command -v "$tool" >/dev/null || { echo "error: $tool not found (apt install flatpak flatpak-builder librsvg2-common)" >&2; exit 1; }
 done
 
-echo "==> GDD 影像 $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
+echo "==> 安道影像 $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
 
 WORK="$CARGO_TARGET_DIR/flatpak-bundle"
 rm -rf "$WORK"
 mkdir -p "$WORK/stage"
 tar -xzf "$TARBALL" -C "$WORK/stage" --strip-components=1
-[[ -x "$WORK/stage/bin/gdd-ai-image" ]] || { echo "error: $TARBALL has no bin/gdd-ai-image" >&2; exit 1; }
+[[ -x "$WORK/stage/bin/antao-image" ]] || { echo "error: $TARBALL has no bin/antao-image" >&2; exit 1; }
 if [[ "$FLATPAK_ID" != "$APP_ID" ]]; then
-  mv "$WORK/stage/bin/gdd-ai-image" "$WORK/stage/bin/gdd-ai-image-bin"
-  cat >"$WORK/stage/bin/gdd-ai-image" <<'WRAPPER'
+  mv "$WORK/stage/bin/antao-image" "$WORK/stage/bin/antao-image-bin"
+  cat >"$WORK/stage/bin/antao-image" <<'WRAPPER'
 #!/bin/sh
 # The bundled nightly starts the GUI with this channel's own launch profile. The sandbox's own
 # data folder belongs to the nightly app id, so the profile stays inside it.
@@ -70,31 +70,31 @@ case "${1-}" in
   # plain version query answers without touching any profile.
   --launch-profile | --version | -V) exec /app/libexec/photocraft-bin "$@" ;;
 esac
-profile_base="${XDG_DATA_HOME:-${HOME:?HOME is required}/.var/app/com.gdd.aiimage.nightly/data}"
+profile_base="${XDG_DATA_HOME:-${HOME:?HOME is required}/.var/app/com.antao.image.nightly/data}"
 exec /app/libexec/photocraft-bin \
   --launch-profile nightly-v1 --profile-root "$profile_base/photocraft-nightly" -- "$@"
 WRAPPER
-  chmod 755 "$WORK/stage/bin/gdd-ai-image"
+  chmod 755 "$WORK/stage/bin/antao-image"
   sed -e "s|^Icon=$APP_ID$|Icon=$FLATPAK_ID|" \
-      -e "s|^Name=GDD 影像$|Name=GDD 影像 Nightly|" \
-      -e 's|^StartupWMClass=.*|StartupWMClass=com.gdd.aiimage.nightly-v1|' \
+      -e "s|^Name=安道影像$|Name=安道影像 Nightly|" \
+      -e 's|^StartupWMClass=.*|StartupWMClass=com.antao.image.nightly-v1|' \
       -e '/^MimeType=/d' \
       "$WORK/stage/share/applications/$APP_ID.desktop" >"$WORK/stage/share/applications/$FLATPAK_ID.desktop"
   rm -f "$WORK/stage/share/applications/$APP_ID.desktop"
   sed -e "s|<id>$APP_ID</id>|<id>$FLATPAK_ID</id>|g" \
-      -e "s|<name>GDD 影像</name>|<name>GDD 影像 Nightly</name>|g" \
+      -e "s|<name>安道影像</name>|<name>安道影像 Nightly</name>|g" \
       -e "s|<launchable type=\"desktop-id\">$APP_ID.desktop</launchable>|<launchable type=\"desktop-id\">$FLATPAK_ID.desktop</launchable>|g" \
       -e "s|<icon type=\"stock\">$APP_ID</icon>|<icon type=\"stock\">$FLATPAK_ID</icon>|g" \
       "$WORK/stage/share/metainfo/$APP_ID.metainfo.xml" >"$WORK/stage/share/metainfo/$FLATPAK_ID.metainfo.xml"
   rm -f "$WORK/stage/share/metainfo/$APP_ID.metainfo.xml"
   mv "$WORK/stage/share/mime/packages/$APP_ID.xml" "$WORK/stage/share/mime/packages/$FLATPAK_ID.xml"
   rm -rf "$WORK/stage/share/icons/hicolor"
-  NIGHTLY_ICON="$ROOT/assets/app-icon/gdd-ai-image-nightly.png"
+  NIGHTLY_ICON="$ROOT/assets/app-icon/antao-image-nightly.png"
   [[ -f "$NIGHTLY_ICON" ]] || NIGHTLY_ICON="$ROOT/assets/app-icon/hicolor/256x256/apps/$APP_ID.png"
   install -Dm644 "$NIGHTLY_ICON" \
     "$WORK/stage/share/icons/hicolor/256x256/apps/$FLATPAK_ID.png"
   sed -e "s|ai\.storyteller\.photocraft|$FLATPAK_ID|g" \
-      -e 's|- install -Dm755 bin/gdd-ai-image /app/bin/gdd-ai-image|- install -Dm755 bin/gdd-ai-image-bin /app/libexec/photocraft-bin\n      - install -Dm755 bin/gdd-ai-image /app/bin/gdd-ai-image|' \
+      -e 's|- install -Dm755 bin/antao-image /app/bin/antao-image|- install -Dm755 bin/antao-image-bin /app/libexec/photocraft-bin\n      - install -Dm755 bin/antao-image /app/bin/antao-image|' \
       "$HERE/flatpak/$APP_ID.bundle.yml" >"$WORK/$FLATPAK_ID.yml"
 else
   cp "$HERE/flatpak/$APP_ID.bundle.yml" "$WORK/$FLATPAK_ID.yml"
@@ -119,7 +119,7 @@ fi
 if [[ "$TEST" = 1 ]]; then
   flatpak install --user -y --noninteractive --reinstall "$OUT"
   flatpak info --user "$FLATPAK_ID"
-  flatpak run --command=gdd-ai-image-cli "$FLATPAK_ID" --version
+  flatpak run --command=antao-image-cli "$FLATPAK_ID" --version
   flatpak run --command=sh "$FLATPAK_ID" -c 'ls /app/share/applications /app/share/metainfo /app/share/mime/packages /app/share/icons/hicolor/*/apps'
 fi
 echo "==> done"

@@ -43,7 +43,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let layers = args.layers as usize;
     let warm_runs = args.warm_runs as usize;
 
-    println!("# GDD 影像 CLI Headless Rendering Benchmark");
+    println!("# 安道影像 CLI Headless Rendering Benchmark");
     println!();
 
     const MAX_SYNTHETIC_PIXELS: u64 = 256 * 1024 * 1024;

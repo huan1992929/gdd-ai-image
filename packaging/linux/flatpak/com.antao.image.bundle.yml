@@ -9,13 +9,13 @@
 # Wayland, xkbcommon and Vulkan at runtime; the freedesktop runtime has all of them, and the
 # GPU driver comes from its org.freedesktop.Platform.GL extension.
 #
-# com.gdd.aiimage.yml (same directory) is the from-source manifest for Flathub. Keep
+# com.antao.image.yml (same directory) is the from-source manifest for Flathub. Keep
 # runtime-version and finish-args identical in both (packaging-lint checks this).
-id: com.gdd.aiimage
+id: com.antao.image
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
-command: gdd-ai-image
+command: antao-image
 finish-args:
   # The shared updater inspects and updates this installation via flatpak-spawn --host.
   - --talk-name=org.freedesktop.Flatpak
@@ -105,13 +105,13 @@ modules:
       env:
         CRAFT_I18N_DIR: /run/build/photocraft/craft-i18n
     build-commands:
-      - install -Dm755 bin/gdd-ai-image /app/bin/gdd-ai-image
-      - install -Dm755 bin/gdd-ai-image-cli /app/bin/gdd-ai-image-cli
-      - install -Dm644 share/applications/com.gdd.aiimage.desktop /app/share/applications/com.gdd.aiimage.desktop
+      - install -Dm755 bin/antao-image /app/bin/antao-image
+      - install -Dm755 bin/antao-image-cli /app/bin/antao-image-cli
+      - install -Dm644 share/applications/com.antao.image.desktop /app/share/applications/com.antao.image.desktop
       # .pcraft, .psb and .qoi; the runtime's shared-mime-info already knows PSD and the rest.
-      - install -Dm644 share/mime/packages/com.gdd.aiimage.xml /app/share/mime/packages/com.gdd.aiimage.xml
+      - install -Dm644 share/mime/packages/com.antao.image.xml /app/share/mime/packages/com.antao.image.xml
       # Already has the release's version and date substituted by package.sh.
-      - install -Dm644 share/metainfo/com.gdd.aiimage.metainfo.xml /app/share/metainfo/com.gdd.aiimage.metainfo.xml
+      - install -Dm644 share/metainfo/com.antao.image.metainfo.xml /app/share/metainfo/com.antao.image.metainfo.xml
       - mkdir -p /app/share/icons /app/share/doc && cp -R share/icons/hicolor /app/share/icons/ && cp -R share/doc/photocraft /app/share/doc/
     sources:
       - type: dir

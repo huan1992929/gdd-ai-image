@@ -15,11 +15,11 @@ function Get-NightlyArchiveSpec([string] $Version, [string] $Arch) {
   if ($Arch -ne 'x64') { throw 'nightly-v1 supports only Windows x86_64' }
   if (-not $Version -or $Version -cnotmatch '^\d+\.\d+\.\d+-nightly\.\d{8}\.\d+\.\d+\.g[0-9a-f]{12}\z') { throw 'invalid nightly artifact version' }
   return @{
-    Archive = "gdd-ai-image-$Version-windows-x86_64-nightly.zip"
-    UnsignedArchive = "gdd-ai-image-$Version-windows-x86_64-nightly.unsigned.zip"
-    Executables = @('gdd-ai-image.exe')
+    Archive = "antao-image-$Version-windows-x86_64-nightly.zip"
+    UnsignedArchive = "antao-image-$Version-windows-x86_64-nightly.unsigned.zip"
+    Executables = @('antao-image.exe')
     Channel = 'nightly-v1'
-    AppId = 'com.gdd.aiimage.nightly-v1'
+    AppId = 'com.antao.image.nightly-v1'
   }
 }
 
@@ -45,7 +45,7 @@ function Get-NightlySourceState([string] $RepositoryRoot) {
 }
 
 function Assert-NightlyFlavor([string] $ProductName, [string] $VersionOutput, [string] $ExpectedVersion) {
-  if ($ProductName -ne 'GDD 影像 Nightly' -or $VersionOutput -cne "GDD 影像 $ExpectedVersion (nightly-v1)") {
+  if ($ProductName -ne '安道影像 Nightly' -or $VersionOutput -cne "安道影像 $ExpectedVersion (nightly-v1)") {
     throw 'the executable is not the compiled nightly-v1 flavor'
   }
 }
@@ -93,7 +93,7 @@ try {
 $Source = Get-NightlySourceState $Root
 try { Assert-NightlySource $Version $env:PHOTOCRAFT_BUILD_SHA $env:PHOTOCRAFT_BUILD_DATE $Source.Head $Source.Status }
 catch { throw "source changed during the build: $_" }
-$Exe = Join-Path $TargetDir "$Target\release\gdd-ai-image.exe"
+$Exe = Join-Path $TargetDir "$Target\release\antao-image.exe"
 $pe = [System.IO.File]::ReadAllBytes($Exe)
 if ($pe.Length -lt 64) { throw 'truncated nightly PE executable' }
 $offset = [BitConverter]::ToInt32($pe, 0x3C)
@@ -105,14 +105,14 @@ $VersionInfo = (Get-Item -LiteralPath $Exe).VersionInfo
 $ProductName = $VersionInfo.ProductName
 if ($VersionInfo.ProductVersion -cne $Version) { throw 'nightly PE ProductVersion differs from the feed identity' }
 # Check the embedded build flavor before invoking even the side-effect-free version query.
-if ($ProductName -ne 'GDD 影像 Nightly') { throw 'nightly executable is missing the embedded build flavor' }
+if ($ProductName -ne '安道影像 Nightly') { throw 'nightly executable is missing the embedded build flavor' }
 $VersionOutput = (& $Exe --version | Out-String).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'nightly --version query failed' }
 Assert-NightlyFlavor $ProductName $VersionOutput $Version
 $Stage = Join-Path $TargetDir 'windows-package\nightly-v1-x86_64'
 if (Test-Path -LiteralPath $Stage) { Remove-Item -LiteralPath $Stage -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $Stage | Out-Null
-Copy-Item -LiteralPath $Exe -Destination (Join-Path $Stage 'gdd-ai-image.exe')
+Copy-Item -LiteralPath $Exe -Destination (Join-Path $Stage 'antao-image.exe')
 # Signing happens only in the separate trusted step, using sign.ps1 -Required.
 # The intermediate's filename cannot satisfy the feed-ready archive contract.
 Copy-NightlyNotices $Root $env:CRAFT_FONTS_DIR $Stage
@@ -126,7 +126,7 @@ Compress-Archive -Path (Join-Path $Stage '*') -DestinationPath $Zip
 $Archive = [System.IO.Compression.ZipFile]::OpenRead($Zip)
 try {
   $Names = @($Archive.Entries | ForEach-Object { $_.FullName })
-  if ('gdd-ai-image.exe' -notin $Names -or 'gdd-ai-image-cli.exe' -in $Names -or 'portable.txt' -in $Names) {
+  if ('antao-image.exe' -notin $Names -or 'antao-image-cli.exe' -in $Names -or 'portable.txt' -in $Names) {
     throw 'nightly ZIP payload violates the GUI-only profile contract'
   }
 } finally { $Archive.Dispose() }
