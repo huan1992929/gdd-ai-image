@@ -263,7 +263,7 @@ pub fn load(params: &mut CameraRaw, bytes: &[u8]) -> Result<LoadReport, String> 
 }
 
 /// The XMP toolkit [`save`] names on `x:xmpmeta`.
-const TOOLKIT: &str = "朝晖影像";
+const TOOLKIT: &str = "GDD 影像";
 
 /// Did [`save`] write this file? True when its `x:xmpmeta` names 朝晖影像 as the toolkit
 /// (`x:xmptk`). Lightroom, Bridge and Camera Raw put their own toolkit there when they write a
@@ -465,9 +465,9 @@ mod tests {
             &b""[..],
             b"<x:xmpmeta",
             b"<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"/>",
-            "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" xmptk=\"朝晖影像\"/>".as_bytes(),
-            "<x:xmpmeta xmlns:x=\"other:ns/\" x:xmptk=\"朝晖影像\"/>".as_bytes(),
-            "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"朝晖影像 2\"/>".as_bytes(),
+            "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" xmptk=\"GDD 影像\"/>".as_bytes(),
+            "<x:xmpmeta xmlns:x=\"other:ns/\" x:xmptk=\"GDD 影像\"/>".as_bytes(),
+            "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"GDD 影像 2\"/>".as_bytes(),
             b"\xff\xfe",
         ] {
             assert!(!is_photocraft_xmp(other), "{}", String::from_utf8_lossy(other));

@@ -120,7 +120,7 @@ fn automation_workspace_for_profile(
 }
 
 /// The app's name in its default agent folder, `Documents/ArtCraft/Agents/朝晖影像`.
-const AGENT_APP_NAME: &str = "朝晖影像";
+const AGENT_APP_NAME: &str = "GDD 影像";
 
 /// [`automation_workspace`] with `default` as the default agent folder (tests use a temporary one).
 fn automation_workspace_in(
@@ -235,7 +235,7 @@ fn at_least_min_size(mut builder: egui::ViewportBuilder) -> egui::ViewportBuilde
 fn attach_log_file(logger: Option<&'static logging::AppLogger>) {
     if let (Some(logger), Some(dir)) = (logger, services::config_dir()) {
         match logger.attach_dir(&dir.join("logs")) {
-            Ok(path) => log::info!("朝晖影像 {}, log file {}", photocraft_engine::build_info::long_version(), path.display()),
+            Ok(path) => log::info!("GDD 影像 {}, log file {}", photocraft_engine::build_info::long_version(), path.display()),
             // Standard error only by now (`attach_dir` gave up on the file); unlike `eprintln!`, never panics.
             Err(e) => log::warn!("no log file: {e}"),
         }
@@ -272,7 +272,7 @@ fn claim_single_instance(
     };
     match (single_instance::skip_reason(&context), services::config_dir()) {
         (Some(reason), _) => {
-            log::info!("running as a separate 朝晖影像: {reason}");
+            log::info!("running as a separate GDD 影像: {reason}");
             Continue(None)
         }
         (None, None) => Continue(None),
@@ -280,12 +280,12 @@ fn claim_single_instance(
             let paths: Vec<String> = files.iter().map(|f| single_instance::absolute(f)).collect();
             match single_instance::claim(&dir, &paths) {
                 single_instance::Launch::Forwarded => {
-                    log::info!("handed {} file(s) to the running 朝晖影像", paths.len());
+                    log::info!("handed {} file(s) to the running GDD 影像", paths.len());
                     Break(())
                 }
                 single_instance::Launch::Primary(primary) => Continue(Some(primary)),
                 single_instance::Launch::Standalone(reason) => {
-                    log::warn!("starting a separate 朝晖影像: {reason}");
+                    log::warn!("starting a separate GDD 影像: {reason}");
                     Continue(None)
                 }
             }
@@ -434,18 +434,18 @@ fn refusal_dialog(flavor: build_flavor::BuildFlavor, desktop_session: bool, maco
 }
 
 fn report_launch_profile_error(error: &str) {
-    eprintln!("朝晖影像 launch profile: {error}");
+    eprintln!("GDD 影像 launch profile: {error}");
     let desktop_session = cfg!(windows)
         || cfg!(target_os = "macos")
         || (cfg!(target_os = "linux") && ["DISPLAY", "WAYLAND_DISPLAY"].into_iter().any(|key| std::env::var_os(key).is_some_and(|v| !v.is_empty())));
     if refusal_dialog(build_flavor::COMPILED, desktop_session, cfg!(target_os = "macos")) {
         if let Err(error) = initialize_nightly_process_identity() {
-            eprintln!("朝晖影像 launch profile: {error}");
+            eprintln!("GDD 影像 launch profile: {error}");
             return;
         }
         #[cfg(any(windows, target_os = "linux", target_os = "macos"))]
         let _ = rfd::MessageDialog::new()
-            .set_title("朝晖影像 Nightly")
+            .set_title("GDD 影像 Nightly")
             .set_description(error)
             .set_level(rfd::MessageLevel::Error)
             .set_buttons(rfd::MessageButtons::Ok)
@@ -460,7 +460,7 @@ fn prepare_launch() -> Option<Vec<std::ffi::OsString>> {
     let argv: Vec<_> = std::env::args_os().skip(1).collect();
     if build_flavor::COMPILED == build_flavor::BuildFlavor::NightlyV1 && build_flavor::version_query(&argv) {
         use std::io::Write as _;
-        let _ = writeln!(std::io::stdout(), "朝晖影像 {}", build_flavor::version(build_flavor::COMPILED, env!("PHOTOCRAFT_BUILT_VERSION")));
+        let _ = writeln!(std::io::stdout(), "GDD 影像 {}", build_flavor::version(build_flavor::COMPILED, env!("PHOTOCRAFT_BUILT_VERSION")));
         return None;
     }
     let spec = launch_profile::profile_spec();
@@ -473,7 +473,7 @@ fn prepare_launch() -> Option<Vec<std::ffi::OsString>> {
     // --version`: answered before process identity, IPC or any window.
     if build_flavor::COMPILED == build_flavor::BuildFlavor::NightlyV1 && early.is_version_query() {
         use std::io::Write as _;
-        let _ = writeln!(std::io::stdout(), "朝晖影像 {}", build_flavor::version(build_flavor::COMPILED, env!("PHOTOCRAFT_BUILT_VERSION")));
+        let _ = writeln!(std::io::stdout(), "GDD 影像 {}", build_flavor::version(build_flavor::COMPILED, env!("PHOTOCRAFT_BUILT_VERSION")));
         return None;
     }
     if let Err(error) = initialize_nightly_process_identity() {
@@ -529,7 +529,7 @@ fn main() -> eframe::Result {
         && let Some(done) = craft_update::self_update::finish(&photocraft_ui_egui::UPDATE_APP, &std::env::args_os().skip(1).collect::<Vec<_>>())
     {
         if let Err(e) = done {
-            eprintln!("朝晖影像 update helper failed: {e}");
+            eprintln!("GDD 影像 update helper failed: {e}");
             std::process::exit(1);
         }
         return Ok(());
@@ -941,16 +941,16 @@ fn main() -> eframe::Result {
                 use photocraft_ui_egui::i18n;
                 let message = if previous_nightly_unclean {
                     i18n::t(
-                        "The previous 朝晖影像 Nightly session did not finish normally. You can report a problem from About. No diagnostics have been sent.",
+                        "The previous GDD 影像 Nightly session did not finish normally. You can report a problem from About. No diagnostics have been sent.",
                     )
                 } else {
                     i18n::t(
-                        "朝晖影像 Nightly could not record session health in its private profile. You can still edit, but abnormal-exit detection is unavailable.",
+                        "GDD 影像 Nightly could not record session health in its private profile. You can still edit, but abnormal-exit detection is unavailable.",
                     )
                 };
                 photocraft_ui_egui::notices::post(
                     &mut app,
-                    i18n::t("朝晖影像 Nightly"),
+                    i18n::t("GDD 影像 Nightly"),
                     vec![message.to_owned()],
                     craft::theme::variant::Tone::Neutral,
                     None,
@@ -1025,7 +1025,7 @@ fn main() -> eframe::Result {
     // file to attach (#7643). A terminal or automation launch can read standard error or the
     // exit status instead, so it keeps the silent exit.
     if let Err(error) = &result {
-        log::error!("朝晖影像 could not start: {error}");
+        log::error!("GDD 影像 could not start: {error}");
         if startup_report::needs_dialog(control_port.is_some()) {
             startup_report::show(&error.to_string(), &started_renderer, started_note.as_deref(), logger.and_then(logging::AppLogger::path).as_deref());
         }
@@ -1120,7 +1120,7 @@ mod tests {
             .with_fullscreen(true)
             .with_maximized(true);
         let opened = hook(saved);
-        assert_eq!(opened.fullscreen, Some(false), "Standard Screen Mode is where 朝晖影像 starts");
+        assert_eq!(opened.fullscreen, Some(false), "Standard Screen Mode is where GDD 影像 starts");
         assert_eq!(opened.maximized, Some(true), "the rest of the saved geometry is kept");
         assert_eq!(opened.inner_size, Some(egui::vec2(2560.0, 1392.0)));
     }
@@ -1310,7 +1310,7 @@ mod tests {
     fn nightly_agent_workspace_uses_its_private_profile_not_stable_documents() {
         let dir = temp_dir("nightly-agent-roots");
         let private = dir.join("nightly profile");
-        let stable = dir.join("redirected Documents/ArtCraft/Agents/朝晖影像");
+        let stable = dir.join("redirected Documents/ArtCraft/Agents/GDD 影像");
         std::fs::create_dir_all(&private).unwrap();
         std::fs::create_dir_all(&stable).unwrap();
         std::fs::write(stable.join("existing-document"), b"stable document bytes").unwrap();
@@ -1334,7 +1334,7 @@ mod tests {
     #[test]
     fn stable_agent_workspace_preserves_the_resolved_default_folder() {
         let dir = temp_dir("stable-agent-roots");
-        let stable = dir.join("redirected Documents/ArtCraft/Agents/朝晖影像");
+        let stable = dir.join("redirected Documents/ArtCraft/Agents/GDD 影像");
         let (ws, warning) = super::automation_workspace_for_profile(
             &flags(None, None),
             &craft::automation::agents::AgentSettings::default(),
@@ -1360,7 +1360,7 @@ mod tests {
     #[test]
     fn empty_folder_preferences_use_the_default_agent_folder() {
         let dir = temp_dir("automation-roots-default");
-        let default = dir.join("ArtCraft").join("Agents").join("朝晖影像");
+        let default = dir.join("ArtCraft").join("Agents").join("GDD 影像");
         let empty = craft::automation::agents::AgentSettings::default();
 
         let (ws, warning) = super::automation_workspace_in(&flags(None, None), &empty, Some(&default)).unwrap();
@@ -1389,7 +1389,7 @@ mod tests {
         // A default that can't be made is left out with a warning; the app still starts.
         let file = dir.join("file");
         std::fs::write(&file, b"x").unwrap();
-        let (ws, warning) = super::automation_workspace_in(&flags(None, None), &empty, Some(&file.join("朝晖影像"))).unwrap();
+        let (ws, warning) = super::automation_workspace_in(&flags(None, None), &empty, Some(&file.join("GDD 影像"))).unwrap();
         assert_eq!(warning, None, "a folder that couldn't be created is no folder at all");
         assert!(ws.read_folders().is_empty() && ws.write_folder().is_none());
         let _ = std::fs::remove_dir_all(&dir);

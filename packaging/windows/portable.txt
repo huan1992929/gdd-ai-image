@@ -1,9 +1,9 @@
-朝晖影像 portable mode
+GDD 影像 portable mode
 
-While this file sits next to gdd-ai-image.exe, 朝晖影像 keeps its preferences, brush presets,
-crash-recovery autosaves and startup state in the gdd-ai-image-data folder beside it, and writes
-nothing to %APPDATA% or %LOCALAPPDATA%. Copy the whole folder to move 朝晖影像 with its settings.
+While this file sits next to gdd-image.exe, GDD 影像 keeps its preferences, brush presets,
+crash-recovery autosaves and startup state in the gdd-image-data folder beside it, and writes
+nothing to %APPDATA% or %LOCALAPPDATA%. Copy the whole folder to move GDD 影像 with its settings.
 
 Delete this file to use the normal per-user folders instead: %APPDATA%\gdd-ai-image for settings
-and %LOCALAPPDATA%\gdd-ai-image\Recovery for crash-recovery autosaves. If gdd-ai-image-data can't be
-written (for example on a read-only drive), 朝晖影像 says so and uses those folders instead.
+and %LOCALAPPDATA%\gdd-ai-image\Recovery for crash-recovery autosaves. If gdd-image-data can't be
+written (for example on a read-only drive), GDD 影像 says so and uses those folders instead.

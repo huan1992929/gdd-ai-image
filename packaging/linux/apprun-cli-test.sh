@@ -9,7 +9,7 @@ trap 'rm -rf "$test_dir"' EXIT
 app_dir="$test_dir/gdd AI image test.AppDir"
 mkdir -p "$app_dir/usr/bin" "$app_dir/usr/share/applications"
 cp "$HERE/AppRun" "$app_dir/AppRun"
-printf '[Desktop Entry]\nType=Application\nName=朝晖影像\nExec=gdd-ai-image %%F\n' \
+printf '[Desktop Entry]\nType=Application\nName=GDD 影像\nExec=gdd-ai-image %%F\n' \
   >"$app_dir/usr/share/applications/com.gdd.aiimage.desktop"
 cat >"$app_dir/usr/bin/gdd-ai-image" <<'EOF'
 #!/bin/sh

@@ -29,7 +29,7 @@ fn header_follows_the_reference_comment_layout() {
     assert_eq!(
         head,
         [
-            "#Created by: 朝晖影像",
+            "#Created by: GDD 影像",
             "TITLE \"My Look\"",
             "",
             "#LUT size",

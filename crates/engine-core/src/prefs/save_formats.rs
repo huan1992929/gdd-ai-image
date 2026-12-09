@@ -18,7 +18,7 @@ pub const COMMAND: &str = "edit.customizeSaveFormats";
 pub const SAVE_FILTERS: &[(&str, &[&str])] = &[
     ("PSD Document", &["psd", "psb"]),
     ("PSB Large Document", &["psb"]),
-    ("朝晖影像", &["pcraft"]),
+    ("GDD 影像", &["pcraft"]),
     ("Amiga IFF", &["iff"]),
     ("BMP", &["bmp", "dib"]),
     ("Cineon", &["cin"]),

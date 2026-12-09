@@ -34,11 +34,11 @@ fn main() -> std::io::Result<()> {
     // to `WindowsResource::new`, which reads the Cargo package version. A pre-release such as
     // `1.2.3-rc.1` stays in the strings; the numeric fields are `1.2.3.0`.
     res.set_icon("../../assets/app-icon/gdd-ai-image.ico")
-        .set("ProductName", "朝晖影像")
-        .set("FileDescription", "朝晖影像 command-line interface")
+        .set("ProductName", "GDD 影像")
+        .set("FileDescription", "GDD 影像 command-line interface")
         .set("CompanyName", "Learning Machines LLC")
         .set("LegalCopyright", "Copyright (c) the PhotoCraft authors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "gdd-ai-image-cli.exe")
+        .set("OriginalFilename", "gdd-image-cli.exe")
         .set("InternalName", "gdd-ai-image-cli");
     if let Err(err) = res.compile() {
         if std::env::var_os("PHOTOCRAFT_REQUIRE_WINRES").is_some() {

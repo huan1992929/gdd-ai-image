@@ -1,6 +1,8 @@
-# 朝晖影像
+# GDD 影像
 
-朝晖影像 is a modified version of [PhotoCraft](https://github.com/storytold/photocraft), an open-source native image editor by the ArtCraft / storytold team.
+浙工大设计院品牌版在 `gdd-brand` 分支维护。
+
+GDD 影像 is a modified version of [PhotoCraft](https://github.com/storytold/photocraft), an open-source native image editor by the ArtCraft / storytold team.
 
 This fork changes the user-facing name, icons, installer identity, and update target. The image-editing engine is the upstream code. Internal Rust crate names stay `photocraft-*` so the build still matches the upstream layout.
 
@@ -29,7 +31,7 @@ cargo build -p photocraft -p photocraft-cli
 
 The package names stay `photocraft` and `photocraft-cli`. The programs they produce are `gdd-ai-image` and `gdd-ai-image-cli`.
 
-Windows installers (MSI and portable zip) are built with `packaging/windows/package.ps1`. GitHub Actions workflow **Windows installer** can build the x64 and ARM64 packages. Those builds are unsigned.
+The Windows package contains `gdd-image.exe` and `gdd-image-cli.exe`. Windows installers (MSI and portable zip) are built with `packaging/windows/package.ps1`. GitHub Actions workflow **Windows installer** can build the x64 and ARM64 packages. Those builds are unsigned.
 
 ## Upstream
 

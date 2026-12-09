@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory(prefix="photocraft-package-docs-") as temporary
         else:
             shutil.copy2(source, destination)
 
-    binary = "#!/usr/bin/env bash\nprintf '朝晖影像 packaging fixture\\n'\n"
+    binary = "#!/usr/bin/env bash\nprintf 'GDD 影像 packaging fixture\\n'\n"
     target = fixture / "target"
     for name in ("photocraft", "gdd-ai-image-cli"):
         path = target / "release" / name
@@ -101,7 +101,7 @@ for index, arg in enumerate(args[:-1]):
     if arg == "-p":
         path = Path("target/release") / args[index + 1]
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("#!/usr/bin/env bash\\nprintf '朝晖影像 packaging fixture\\\\n'\\n")
+        path.write_text("#!/usr/bin/env bash\\nprintf 'GDD 影像 packaging fixture\\\\n'\\n")
         path.chmod(0o755)
 ''')
     cargo.chmod(0o755)

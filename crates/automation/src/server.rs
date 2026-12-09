@@ -709,9 +709,9 @@ impl PhotocraftMcp {
     fn gui_unavailable(&self, name: &str) -> Result<CallToolResult, McpError> {
         let message = if matches!(&*self.backend, Backend::Live(_)) {
             format!(
-                "`{name}` needs the 朝晖影像 desktop app, and this MCP session is running headless. \
+                "`{name}` needs the GDD 影像 desktop app, and this MCP session is running headless. \
                  Save any headless work you want to keep before restarting. \
-                 Open 朝晖影像 with agent connections allowed, then restart this MCP session."
+                 Open GDD 影像 with agent connections allowed, then restart this MCP session."
             )
         } else {
             format!(
@@ -1248,7 +1248,7 @@ impl PhotocraftMcp {
             }
             if !same_target(pinned.as_ref(), self.target().as_ref()) {
                 failed += 1;
-                results.push(json!({"ok": false, "error": "朝晖影像 restarted (or the session changed) during the batch; this step and the ones after it did not run"}));
+                results.push(json!({"ok": false, "error": "GDD 影像 restarted (or the session changed) during the batch; this step and the ones after it did not run"}));
                 break;
             }
             let response = self.step(s.id, s.params.unwrap_or_else(|| json!({})), s.wait.unwrap_or(true), &mut waiter, (i, total)).await;

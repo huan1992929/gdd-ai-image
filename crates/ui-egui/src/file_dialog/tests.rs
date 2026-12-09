@@ -574,7 +574,7 @@ fn scripts_browse_extendscript_picks_report_the_error() {
 fn save_and_export_dialogs_start_beside_the_document() {
     let (mut app, files, _) = app();
     let ctx = app.ctx().clone();
-    let dir = std::env::temp_dir().join("朝晖影像 projects").join("图像");
+    let dir = std::env::temp_dir().join("GDD 影像 projects").join("图像");
     let source = dir.join("original.psd");
     app.session.active_mut().unwrap().path = Some(source.to_string_lossy().into_owned());
     for command in ["file.saveAs", "file.export.exportAs", "file.export.saveForWebLegacy"] {
@@ -1749,11 +1749,11 @@ fn psb_is_its_own_save_type() {
 #[test]
 fn save_types_list_the_document_formats_then_the_rest_by_name() {
     let names: Vec<&str> = filters::SAVE_FILTERS.iter().map(|(name, _)| *name).collect();
-    assert_eq!(names[..3], ["PSD Document", "PSB Large Document", "朝晖影像"]);
+    assert_eq!(names[..3], ["PSD Document", "PSB Large Document", "GDD 影像"]);
     let key = |name: &&str| name.to_ascii_lowercase();
     assert!(names[3..].is_sorted_by_key(key), "{:?}", &names[3..]);
     let names: Vec<&str> = filters::OPEN_FILTERS.iter().map(|(name, _)| *name).collect();
-    assert_eq!(names[..3], ["Photoshop", "Large Document Format", "朝晖影像"]);
+    assert_eq!(names[..3], ["Photoshop", "Large Document Format", "GDD 影像"]);
     let formats = names.iter().position(|name| *name == "Brushes").expect("the app's own resources");
     assert!(names[3..formats].is_sorted_by_key(key), "{:?}", &names[3..formats]);
 }
@@ -1764,7 +1764,7 @@ fn save_types_list_the_document_formats_then_the_rest_by_name() {
 fn psb_is_its_own_open_type_after_the_layered_format() {
     let types = open_filters(PickRequest::open("document"), &[]).filters;
     let names: Vec<&str> = types.iter().map(|t| t.name.as_str()).collect();
-    assert_eq!(names[1..4], ["Photoshop", "Large Document Format", "朝晖影像"]);
+    assert_eq!(names[1..4], ["Photoshop", "Large Document Format", "GDD 影像"]);
     assert_eq!(types[2], FileFilter::new("Large Document Format", &["psb"]));
     assert!(!types[1].extensions.iter().any(|e| e == "psb"), "{:?}", types[1]);
     assert!(types[0].extensions.iter().any(|e| e == "psb"), "All Formats lost .psb");

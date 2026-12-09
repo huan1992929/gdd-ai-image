@@ -24,7 +24,7 @@ type Shortcuts = BTreeMap<String, String>;
 type Alternates = BTreeMap<String, Vec<String>>;
 
 /// The set Reset Actions… restores.
-pub const BASICS_SET: &str = "朝晖影像 Basics";
+pub const BASICS_SET: &str = "GDD 影像 Basics";
 
 /// What the undo of the last Clear All, Reset or Replace restores beside the list.
 #[derive(Clone, Debug, PartialEq)]

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validate the staged Arch launcher without building or opening 朝晖影像.
+# Validate the staged Arch launcher without building or opening GDD 影像.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"

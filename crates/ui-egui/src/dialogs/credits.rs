@@ -86,7 +86,7 @@ fn about_info_for(identity: crate::os_window::LaunchIdentity, version: String, c
     let nightly = identity == crate::os_window::LaunchIdentity::NightlyV1;
     let version = if nightly { nightly_about_version(&version, commit) } else { version };
     // No website, repository, or issue links. The name, version, and credits stay.
-    AboutInfo::new(crate::os_window::name_for(identity), tl!("朝晖影像 — an open-source, native image editor written in Rust."), version)
+    AboutInfo::new(crate::os_window::name_for(identity), tl!("GDD 影像 — an open-source, native image editor written in Rust."), version)
         .built_with("egui · wgpu · photocraft-engine")
 }
 
@@ -127,7 +127,7 @@ mod nightly_about_tests {
     #[test]
     fn stable_about_preserves_its_name_version_and_existing_links() {
         let info = about_info_for(LaunchIdentity::Stable, "0.23.1 (dev build)".into(), None);
-        let expected = AboutInfo::new("朝晖影像", "", "0.23.1 (dev build)".to_owned());
+        let expected = AboutInfo::new("GDD 影像", "", "0.23.1 (dev build)".to_owned());
         assert_eq!(info.app_name, expected.app_name);
         assert_eq!(info.version, expected.version);
         assert!(info.links.is_empty(), "About does not offer a website or repository");
@@ -139,7 +139,7 @@ mod nightly_about_tests {
         let commit = "0123456789abcdef0123456789abcdef01234567";
         let version = "0.23.1-nightly.20261121.17.1.g0123456789ab";
         let info = about_info_for(LaunchIdentity::NightlyV1, version.into(), Some(commit));
-        let expected = AboutInfo::new("朝晖影像 Nightly", "", nightly_about_version(version, Some(commit)));
+        let expected = AboutInfo::new("GDD 影像 Nightly", "", nightly_about_version(version, Some(commit)));
         assert_eq!(info.app_name, expected.app_name);
         assert_eq!(info.version, expected.version);
         assert!(info.links.is_empty(), "About does not offer an issue tracker");

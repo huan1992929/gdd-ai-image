@@ -318,14 +318,14 @@ mod tests {
         let mut gray = doc();
         gray.mode = photocraft_doc::ColorMode::Grayscale;
         gray.icc_profile = Some(photocraft_engine::color_cmds::working_profile(gray.mode).to_bytes());
-        assert_eq!(profile_name(&gray), "Dot Gain 20%-compatible (gamma 1.732, 朝晖影像)");
+        assert_eq!(profile_name(&gray), "Dot Gain 20%-compatible (gamma 1.732, GDD 影像)");
 
         let mut custom = (*photocraft_engine::color_cmds::working_profile(photocraft_doc::ColorMode::Cmyk)).clone();
-        custom.description = "朝晖影像 Studio CMYK".into();
+        custom.description = "GDD 影像 Studio CMYK".into();
         let mut custom_doc = doc();
         custom_doc.mode = photocraft_doc::ColorMode::Cmyk;
         custom_doc.icc_profile = Some(custom.with_encoded_bytes().to_bytes());
-        assert_eq!(profile_name(&custom_doc), "朝晖影像 Studio CMYK");
+        assert_eq!(profile_name(&custom_doc), "GDD 影像 Studio CMYK");
 
         let mut malformed = doc();
         malformed.icc_profile = Some(std::sync::Arc::new(vec![1, 2, 3]));

@@ -18,9 +18,9 @@ fn simplified_chinese_translates_menus_and_english_keeps_the_source() {
     assert_eq!(tr(zh, "Layer"), "图层");
     assert_eq!(tr(zh, "Preferences"), "首选项");
     assert_eq!(tr(Lang::EN, "File"), "File");
-    let about = tr(zh, "About 朝晖影像");
-    assert!(about.contains("朝晖影像"), "{about}");
-    assert_ne!(about, "About 朝晖影像");
+    let about = tr(zh, "About GDD 影像");
+    assert!(about.contains("GDD 影像"), "{about}");
+    assert_ne!(about, "About GDD 影像");
 }
 
 #[test]
@@ -469,7 +469,7 @@ fn bundled_catalogs_are_consistent() {
         for line in app.lines().filter(|l| l.starts_with("@id\t")) {
             let id = line.split('\t').nth(1).unwrap_or_default();
             if id != "language.name" && !(crate::menus::is_live(id) || crate::menu_catalog::CATALOG.iter().any(|m| m.3 == id)) {
-                println!("{code}: @id row for a command 朝晖影像 doesn't have: {id:?}");
+                println!("{code}: @id row for a command GDD 影像 doesn't have: {id:?}");
             }
         }
     }

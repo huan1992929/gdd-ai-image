@@ -13,8 +13,8 @@
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
-    id: "gdd-ai-image",
-    name: "朝晖影像",
+    id: "gdd-image",
+    name: "GDD 影像",
     tagline: "Image editing",
     repo: "huan1992929/gdd-ai-image",
     former_ids: &[],

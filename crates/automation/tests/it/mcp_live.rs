@@ -66,7 +66,7 @@ fn assert_gui_unavailable(result: &CallToolResult, tool: &str) {
     let message = text(result);
     assert!(message.contains(tool) && message.contains("running headless"), "{message}");
     assert!(message.contains("Save any headless work you want to keep before restarting"), "{message}");
-    assert!(message.contains("Open 朝晖影像 with agent connections allowed") && message.contains("restart this MCP session"), "{message}");
+    assert!(message.contains("Open GDD 影像 with agent connections allowed") && message.contains("restart this MCP session"), "{message}");
     assert!(!message.contains("--control") && !message.contains("--bridge"), "{message}");
 }
 
@@ -169,7 +169,7 @@ fn shown(p: &Path) -> Value {
 #[tokio::test(flavor = "multi_thread")]
 async fn agent_folders_names_the_default_agent_folder_of_a_headless_session() {
     let dir = settings_dir("folders-headless");
-    let default = dir.join("Agents").join("朝晖影像");
+    let default = dir.join("Agents").join("GDD 影像");
     prefs(&dir, json!({"connectAgents": true, "whenAppClosed": "headless"}));
     let mut config = live(&dir, None);
     config.default_folder = Some(default.clone());
@@ -204,7 +204,7 @@ async fn agent_folders_names_the_default_agent_folder_of_a_headless_session() {
 #[tokio::test(flavor = "multi_thread")]
 async fn agent_folders_names_the_open_windows_folders() {
     let dir = settings_dir("folders-window");
-    let default = dir.join("Agents").join("朝晖影像");
+    let default = dir.join("Agents").join("GDD 影像");
     let own = dir.join("in");
     prefs(&dir, json!({"connectAgents": true, "whenAppClosed": "error", "readRoot": own.to_string_lossy()}));
     let app = fake_app(&dir, "window");
@@ -362,11 +362,11 @@ async fn a_launch_that_never_listens_times_out_with_advice() {
     c.launch = Some(Box::new(|| Err("no such file".into())));
     let client2 = connect(PhotocraftMcp::live(c)).await;
     let r = call(&client2, "ui_inspect", json!({})).await;
-    assert!(text(&r).contains("couldn't start 朝晖影像: no such file"), "{}", text(&r));
+    assert!(text(&r).contains("couldn't start GDD 影像: no such file"), "{}", text(&r));
     // No launcher (Flatpak, the app not installed beside the CLI): ask the user.
     let client3 = connect(PhotocraftMcp::live(live(&dir, Some(WhenAppClosed::Launch)))).await;
     let r = call(&client3, "ui_inspect", json!({})).await;
-    assert!(text(&r).contains("open 朝晖影像"), "{}", text(&r));
+    assert!(text(&r).contains("open GDD 影像"), "{}", text(&r));
     for c in [client, client2, client3] {
         c.cancel().await.unwrap();
     }

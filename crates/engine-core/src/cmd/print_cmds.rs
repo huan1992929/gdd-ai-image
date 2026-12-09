@@ -1767,7 +1767,7 @@ pub fn paths_to_ai_with(doc: &Document, which: &str, saved: Option<&str>, active
         }
     }
     let mut s = String::new();
-    s.push_str("%!PS-Adobe-2.0 EPSF-1.2\n%%Creator: 朝晖影像\n");
+    s.push_str("%!PS-Adobe-2.0 EPSF-1.2\n%%Creator: GDD 影像\n");
     s.push_str(&format!("%%Title: ({})\n", ps_comment_text(&doc.name).replace([')', '('], "_")));
     s.push_str(&format!(
         "%%BoundingBox: 0 0 {} {}\n%%HiResBoundingBox: 0 0 {w:.4} {h:.4}\n%AI3_Cropmarks: 0 0 {w:.4} {h:.4}\n",

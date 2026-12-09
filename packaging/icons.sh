@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# The committed PNG, ICO and ICNS files are cropped from the supplied 朝晖影像 artwork.
-# This script can rebuild sizes from assets/app-icon/gdd-ai-image.svg, which is only a
-# simplified drawing of that mark. Running it replaces the supplied rasters.
+# Regenerate the app icons from the GDD vector master.
 #
 # Needs: resvg (brew install resvg / cargo install resvg). On macOS, iconutil also writes the
 # .icns. The outputs are committed, so packaging never needs these tools.
@@ -16,12 +14,8 @@ trap 'rm -rf "$TMP"' EXIT
 
 command -v resvg >/dev/null || { echo "error: resvg not found (brew install resvg)" >&2; exit 1; }
 
-# The artwork is a full-bleed 512-unit tile (rx=112). macOS icons pad it to Apple's 824/1024 body
-# grid (transparent margin). Windows and Linux use the whole tile, so their corners are as round
-# as the other Craft apps' (#4478).
-grep -q 'viewBox="0 0 512 512"' "$SVG" || { echo "error: expected viewBox=\"0 0 512 512\" in $SVG" >&2; exit 1; }
-MAC="$TMP/mac.svg"
-sed 's/viewBox="0 0 512 512"/viewBox="-62 -62 636 636"/' "$SVG" >"$MAC"
+# The GDD vector master includes its own transparent margin.
+MAC="$SVG"
 
 render() { resvg -w "$2" -h "$2" "$1" "$3" </dev/null; }
 
@@ -34,7 +28,7 @@ for s in 16 24 32 48 64 128 256 512; do
 done
 mkdir -p "$DIR/hicolor/scalable/apps"
 # The lighter trace (gdd-ai-image-small.svg) keeps the scalable theme icon cheap to render.
-cp "$DIR/gdd-ai-image-small.svg" "$DIR/hicolor/scalable/apps/ai.storyteller.gdd-ai-image.svg"
+cp "$DIR/gdd-ai-image-small.svg" "$DIR/hicolor/scalable/apps/com.gdd.aiimage.svg"
 
 # Windows .ico.
 ICO_PNGS=()

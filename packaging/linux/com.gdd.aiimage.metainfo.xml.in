@@ -5,14 +5,14 @@
   <id>com.gdd.aiimage</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT OR Apache-2.0</project_license>
-  <name>朝晖影像</name>
+  <name>GDD 影像</name>
   <summary>Edit photos and layered PSD documents</summary>
   <developer id="com.gdd">
     <name>Learning Machines LLC</name>
   </developer>
   <description>
     <p>
-      朝晖影像 is an open-source, native image editor with the familiar menus,
+      GDD 影像 is an open-source, native image editor with the familiar menus,
       shortcuts, panels and tools professionals expect: layers, masks, adjustment
       layers, layer styles, type and brushes.
     </p>

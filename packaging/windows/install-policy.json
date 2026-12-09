@@ -1,7 +1,7 @@
 {
   "id": "photocraft",
-  "name": "朝晖影像",
-  "upgradeCode": "C513858C-D1C2-48A5-8B67-897CBF362DAD",
+  "name": "GDD 影像",
+  "upgradeCode": "7007E8C0-2DF8-4D77-81DE-07B5973DE5B2",
   "sources": [
     "photocraft.wxs"
   ],
@@ -14,289 +14,289 @@
     "Util"
   ],
   "payloads": [
-    "gdd-ai-image-cli.exe",
-    "gdd-ai-image.exe"
+    "gdd-image-cli.exe",
+    "gdd-image.exe"
   ],
   "registry": [
     [
       "-1",
-      "Software\\Classes\\GddAiImage.Psd\\shell\\open\\command",
+      "Software\\Classes\\GddImage.Psd\\shell\\open\\command",
       "",
       "\"[#AppExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\GddAiImage.Image\\shell\\open\\command",
+      "Software\\Classes\\GddImage.Image\\shell\\open\\command",
       "",
       "\"[#AppExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.psd\\OpenWithProgids",
-      "GddAiImage.Psd",
+      "GddImage.Psd",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.psb\\OpenWithProgids",
-      "GddAiImage.Psd",
+      "GddImage.Psd",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.pdn\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.ora\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.kra\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.krz\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.png\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.jpg\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.jpeg\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.tif\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.tiff\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.webp\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.gif\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.bmp\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.tga\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.exr\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.hdr\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.avif\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.qoi\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.ico\\OpenWithProgids",
-      "GddAiImage.Image",
+      "GddImage.Image",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe",
+      "Software\\Classes\\Applications\\gdd-image.exe",
       "FriendlyAppName",
-      "朝晖影像"
+      "GDD 影像"
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\shell\\open\\command",
+      "Software\\Classes\\Applications\\gdd-image.exe\\shell\\open\\command",
       "",
       "\"[#AppExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".pcraft",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".psd",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".psb",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".pdn",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".ora",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".kra",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".krz",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".png",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".jpg",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".jpeg",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".tif",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".tiff",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".webp",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".gif",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".bmp",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".tga",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".exr",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".hdr",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".avif",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".qoi",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-image.exe\\SupportedTypes",
       ".ico",
       ""
     ],
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\gdd-ai-image.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\gdd-image.exe",
       "",
       "[#AppExe]"
     ],
     [
       "-1",
-      "Software\\朝晖影像",
+      "Software\\GDD 影像",
       "InstallDir",
       "[INSTALLFOLDER]"
     ]

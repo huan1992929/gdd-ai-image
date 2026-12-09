@@ -196,7 +196,7 @@ impl Plugin {
         if !bytes.starts_with(b"\0asm") {
             let msg = "not a WebAssembly binary (missing \\0asm header)";
             return Err(Error::Module(match format_hint(bytes) {
-                Some(hint) => format!("{msg}; this file looks like {hint} - 朝晖影像 plug-ins are WebAssembly modules (.wasm)"),
+                Some(hint) => format!("{msg}; this file looks like {hint} - GDD 影像 plug-ins are WebAssembly modules (.wasm)"),
                 None => msg.to_string(),
             }));
         }

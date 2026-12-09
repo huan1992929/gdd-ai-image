@@ -37,11 +37,11 @@ fn no_marker_uses_the_platform_dir() {
     assert!(!exe.join(PORTABLE_DATA_DIR).exists(), "no portable folder without a marker");
     // The convention per platform.
     if cfg!(target_os = "macos") {
-        assert_eq!(dir, root.join("home/Library/Application Support/gdd-ai-image"));
+        assert_eq!(dir, root.join("home/Library/Application Support/gdd-image"));
     } else if cfg!(windows) {
-        assert_eq!(dir, root.join("appdata").join("gdd-ai-image"));
+        assert_eq!(dir, root.join("appdata").join("gdd-image"));
     } else {
-        assert_eq!(dir, root.join("home/.config/gdd-ai-image"));
+        assert_eq!(dir, root.join("home/.config/gdd-image"));
     }
     let _ = std::fs::remove_dir_all(&root);
 }
@@ -50,7 +50,7 @@ fn no_marker_uses_the_platform_dir() {
 fn either_marker_keeps_everything_beside_the_exe() {
     for marker in PORTABLE_MARKERS {
         let root = temp("portable");
-        let exe = root.join("朝晖影像");
+        let exe = root.join("GDD 影像");
         std::fs::create_dir_all(&exe).unwrap();
         std::fs::write(exe.join(marker), b"").unwrap();
         let d = resolve(fake_home(&root), Some(&exe));
@@ -116,11 +116,11 @@ fn override_wins_over_portable() {
 #[test]
 fn autosaves_stay_out_of_the_roaming_profile() {
     let root = temp("recovery-local");
-    let settings = root.join("appdata").join("gdd-ai-image");
+    let settings = root.join("appdata").join("gdd-image");
     let local = root.join("local");
     let env = env_of(&[("LOCALAPPDATA", &local)]);
     let platform = DataDir { dir: Some(settings.clone()), mode: Mode::Platform, warning: None };
-    let expected = if cfg!(windows) { local.join("gdd-ai-image").join("Recovery") } else { settings.join("Recovery") };
+    let expected = if cfg!(windows) { local.join("gdd-image").join("Recovery") } else { settings.join("Recovery") };
     assert_eq!(resolve_recovery(&platform, &env), Some(expected));
     for mode in [Mode::Override, Mode::Portable] {
         let d = DataDir { dir: Some(settings.clone()), mode, warning: None };
@@ -141,14 +141,14 @@ fn autosaves_stay_out_of_the_roaming_profile() {
 #[test]
 fn autosaves_go_to_the_xdg_state_folder() {
     let root = temp("recovery-xdg");
-    let settings = root.join("home").join(".config").join("gdd-ai-image");
+    let settings = root.join("home").join(".config").join("gdd-image");
     let home = root.join("home");
     let state = root.join("state");
     let platform = DataDir { dir: Some(settings.clone()), mode: Mode::Platform, warning: None };
     let xdg = !cfg!(windows) && !cfg!(target_os = "macos");
     let expect = |xdg_path: PathBuf| Some(if xdg { xdg_path } else { settings.join("Recovery") });
-    assert_eq!(resolve_recovery(&platform, env_of(&[("XDG_STATE_HOME", &state), ("HOME", &home)])), expect(state.join("gdd-ai-image").join("Recovery")));
-    let default = home.join(".local").join("state").join("gdd-ai-image").join("Recovery");
+    assert_eq!(resolve_recovery(&platform, env_of(&[("XDG_STATE_HOME", &state), ("HOME", &home)])), expect(state.join("gdd-image").join("Recovery")));
+    let default = home.join(".local").join("state").join("gdd-image").join("Recovery");
     assert_eq!(resolve_recovery(&platform, env_of(&[("HOME", &home)])), expect(default.clone()));
     let relative = PathBuf::from("relative/state");
     assert_eq!(resolve_recovery(&platform, env_of(&[("XDG_STATE_HOME", &relative), ("HOME", &home)])), expect(default.clone()));
@@ -174,7 +174,7 @@ fn autosave(dir: &Path, key: &str) {
 fn autosaves_from_the_old_folder_move_to_the_new_one() {
     let root = temp("recovery-move");
     let legacy = root.join("roaming").join("Recovery");
-    let dir = root.join("local").join("gdd-ai-image").join("Recovery");
+    let dir = root.join("local").join("gdd-image").join("Recovery");
     autosave(&legacy, "a");
     assert_eq!(adopt_legacy_recovery(&legacy, &dir), dir);
     assert!(!legacy.exists(), "the old folder is gone");
