@@ -1,6 +1,6 @@
 # Fuzzing and regression testing
 
-gdd AI image already has `cargo-fuzz` workspaces next to its primary untrusted-format crates:
+朝晖影像 already has `cargo-fuzz` workspaces next to its primary untrusted-format crates:
 
 | Crate | Targets |
 |---|---|

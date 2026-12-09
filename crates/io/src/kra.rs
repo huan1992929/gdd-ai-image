@@ -1,5 +1,5 @@
 //! Krita import. `craft-kra` owns the archive, XML and tile formats; this module maps its
-//! neutral document representation into gdd AI image's layer model.
+//! neutral document representation into 朝晖影像's layer model.
 
 #[cfg(test)]
 mod tests;

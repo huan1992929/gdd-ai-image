@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 default-run = "gdd-ai-image"
-description = "gdd AI image: an open-source, native image editor"
+description = "朝晖影像: an open-source, native image editor"
 build = "build.rs"
 
 [features]

@@ -9,7 +9,7 @@
 //! A missing or malformed file gives empty tables (or no names) and a warning.
 //!
 //! - `CRAFT_I18N_DIR`, a craft-i18n checkout (storytold/craft-i18n, at the SHA in
-//!   `craft-i18n.rev`): `craft_i18n.rs` holds `CRAFT_I18N`, one (locale, shared catalog, gdd AI image
+//!   `craft-i18n.rev`): `craft_i18n.rs` holds `CRAFT_I18N`, one (locale, shared catalog, 朝晖影像
 //!   catalog) entry per locale that has a `photocraft.tsv`, embedded raw. Unset, or not a checkout
 //!   (a warning), it is empty and the interface is English only; with `CRAFT_I18N_REQUIRED=1` (CI
 //!   and releases) that is an error instead. Recipe: craft-i18n's `docs/integration.md`.
@@ -37,29 +37,34 @@ fn main() {
 /// The catalog this app reads in each locale: `locales/<locale>/photocraft.tsv`.
 const APP_CATALOG: &str = "photocraft.tsv";
 
-/// `CRAFT_I18N` from `CRAFT_I18N_DIR`: the `Embedded` list the craft-i18n crate reads.
+/// `CRAFT_I18N` from `CRAFT_I18N_DIR`, or from the catalogs vendored in this fork when that
+/// variable is unset. A normal build of 朝晖影像 therefore embeds Simplified Chinese.
 fn craft_i18n() -> String {
     println!("cargo::rerun-if-env-changed=CRAFT_I18N_DIR");
     println!("cargo::rerun-if-env-changed=CRAFT_I18N_REQUIRED");
     let required = std::env::var("CRAFT_I18N_REQUIRED").is_ok_and(|v| v.trim() == "1");
-    let entries = match std::env::var_os("CRAFT_I18N_DIR").filter(|d| !d.is_empty()) {
+    let vendored = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../third_party/craft-i18n");
+    let chosen = std::env::var_os("CRAFT_I18N_DIR").filter(|d| !d.is_empty()).map(std::path::PathBuf::from).or_else(|| {
+        vendored.join("locales").is_dir().then_some(vendored)
+    });
+    let entries = match chosen {
         // Not canonicalized: on Windows that gives `\\?\C:\…`, which `include_str!` can't read.
-        Some(dir) => match locales(&std::path::PathBuf::from(dir).join("locales")) {
+        Some(dir) => match locales(&dir.join("locales")) {
             Ok(entries) => entries,
             Err(e) => {
                 let level = if required { "error" } else { "warning" };
-                println!("cargo::{level}=CRAFT_I18N_DIR: {e}; the interface is English only");
+                println!("cargo::{level}=interface catalogs at {}: {e}; the interface is English only", dir.display());
                 Vec::new()
             }
         },
         None => {
             if required {
-                println!("cargo::error=CRAFT_I18N_REQUIRED=1 but CRAFT_I18N_DIR is unset: a release must embed the translations");
+                println!("cargo::error=CRAFT_I18N_REQUIRED=1 but CRAFT_I18N_DIR is unset and the vendored catalogs are missing");
             }
             Vec::new()
         }
     };
-    let mut o = String::from("/// (locale, shared catalog, gdd AI image's catalog), one entry per locale; `\"\"` for a missing file.\n");
+    let mut o = String::from("/// (locale, shared catalog, 朝晖影像's catalog), one entry per locale; `\"\"` for a missing file.\n");
     o.push_str("pub static CRAFT_I18N: &craft_i18n::Embedded = &[\n");
     for (code, shared, app) in entries {
         // `{:?}` escapes the path (Windows backslashes) as a Rust string literal.
@@ -70,10 +75,10 @@ fn craft_i18n() -> String {
     o
 }
 
-/// One embedded locale: its code, its `common.tsv` if it has one, and its gdd AI image catalog.
+/// One embedded locale: its code, its `common.tsv` if it has one, and its 朝晖影像 catalog.
 type Locale = (String, Option<std::path::PathBuf>, std::path::PathBuf);
 
-/// Every locale under `dir` with gdd AI image's catalog, by code. An error when `dir` isn't a
+/// Every locale under `dir` with 朝晖影像's catalog, by code. An error when `dir` isn't a
 /// craft-i18n `locales/` directory.
 fn locales(dir: &std::path::Path) -> Result<Vec<Locale>, String> {
     // Build scripts run in the crate's directory and `include_str!` resolves against the

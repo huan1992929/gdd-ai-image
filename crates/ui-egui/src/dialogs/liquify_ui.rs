@@ -637,7 +637,7 @@ impl RasterSource for BackdropView {
     }
 }
 
-/// What gdd AI image gives the Liquify workspace to show: the warped proxy, the freeze mask, the
+/// What 朝晖影像 gives the Liquify workspace to show: the warped proxy, the freeze mask, the
 /// displaced mesh, the backdrop and the layer names.
 pub struct PcLiquifySource {
     picture: PictureView,

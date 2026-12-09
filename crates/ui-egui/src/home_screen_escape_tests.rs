@@ -12,11 +12,14 @@ type AppHarness = Harness<'static, Box<PhotocraftApp>>;
 
 fn home(documents: &[&str]) -> AppHarness {
     let mut session = photocraft_engine::Session::new();
-    session.edit_prefs(|prefs| prefs.general.auto_show_home_screen = true);
+    session.edit_prefs(|prefs| {
+        prefs.general.auto_show_home_screen = true;
+        prefs.interface.language = "en".into();
+    });
     for name in documents {
         session.execute("file.new", json!({"name": name, "width": 8, "height": 8})).unwrap();
     }
-    let mut harness = Harness::builder().with_size(egui::vec2(1200.0, 800.0)).build_eframe(move |cc| {
+    let mut harness = Harness::builder().with_size(egui::vec2(1200.0, 800.0)).allow_missing_glyphs().build_eframe(move |cc| {
         let desktop = Desktop::detect(Backend::X11);
         let frame = decide(Os::Windows, Runtime::Native, Backend::X11, &desktop, WindowKind::Main, TitleBarPref::Integrated, None);
         PhotocraftApp::setup_window(&cc.egui_ctx, Default::default(), frame, None);
@@ -40,7 +43,7 @@ fn escape(harness: &mut AppHarness) {
 fn escape_returns_to_the_active_document_without_deselecting() {
     let mut harness = home(&["First", "Second"]);
     harness.state_mut().run("select.all", json!({})).unwrap();
-    harness.get_by_label("Learn").focus();
+    harness.get_by_label("Home").focus();
     harness.run_steps(2);
     escape(&mut harness);
     assert!(!harness.state_mut().home_screen_up(), "Escape should leave Home");

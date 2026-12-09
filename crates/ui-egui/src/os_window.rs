@@ -1,6 +1,6 @@
-//! The app id every gdd AI image OS window carries: the main window (`main.rs`), the runtime's
+//! The app id every 朝晖影像 OS window carries: the main window (`main.rs`), the runtime's
 //! windows (`InstallSpec::app_id`) and the extra windows built with [`builder`], so docks show
-//! the gdd AI image icon on them and Wayland compositors' window rules can match them (Hyprland's
+//! the 朝晖影像 icon on them and Wayland compositors' window rules can match them (Hyprland's
 //! `class:`, #6697). Without one the app id is empty.
 
 /// Matches the `.desktop` file and hicolor icon name, so Wayland docks pick up the icon.
@@ -43,8 +43,8 @@ pub fn app_id() -> &'static str {
 
 pub const fn name_for(identity: LaunchIdentity) -> &'static str {
     match identity {
-        LaunchIdentity::Stable => "gdd AI image",
-        LaunchIdentity::NightlyV1 => "gdd AI image Nightly",
+        LaunchIdentity::Stable => "朝晖影像",
+        LaunchIdentity::NightlyV1 => "朝晖影像 Nightly",
     }
 }
 

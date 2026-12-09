@@ -1,4 +1,4 @@
-//! The gdd AI image document model: pure data, no rendering, no UI.
+//! The 朝晖影像 document model: pure data, no rendering, no UI.
 //!
 //! Layer order: inside every group (and the root), `children[0]` is the **bottom** layer, matching
 //! compositing order and the PSD file order. UIs display the list reversed.
@@ -983,7 +983,7 @@ pub struct Metadata {
     /// Historical conversion information; never consulted by native rendering or editing.
     /// Shared so document/history clones do not duplicate report entries, strings or retained payloads.
     pub import_conversion: Option<Arc<import_conversion::ImportConversion>>,
-    /// The XMP packet as stored, kept as text so properties gdd AI image doesn't model survive.
+    /// The XMP packet as stored, kept as text so properties 朝晖影像 doesn't model survive.
     /// Shared like the other payloads here: cloning a document or a history state never copies
     /// it (#4535).
     pub xmp: Option<Arc<str>>,

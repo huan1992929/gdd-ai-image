@@ -13,7 +13,7 @@ use super::{
 };
 use crate::Session;
 
-/// Everything gdd AI image keeps in its settings file: the preferences at the top level (their
+/// Everything 朝晖影像 keeps in its settings file: the preferences at the top level (their
 /// sections as `[general]`, `[interface]`, ...), Edit › Color Settings as `colorSettings` and the
 /// preset libraries as `presets`. The type the settings store holds
 /// (`craft::settings::SettingsStore<SavedPrefs>`); [`SavedPrefsExt::saved_prefs`] and

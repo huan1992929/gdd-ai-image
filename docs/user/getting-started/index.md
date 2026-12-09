@@ -1,16 +1,16 @@
 ---
 title: Getting started
-description: Install gdd AI image and open your first image.
+description: Install 朝晖影像 and open your first image.
 order: 10
 verified: 0.8.2
 ---
 
-Install gdd AI image, then open an image with **File › Open…**. The panels you use most are **Layers**, **Properties** and **History**.
+Install 朝晖影像, then open an image with **File › Open…**. The panels you use most are **Layers**, **Properties** and **History**.
 
-1. [Install gdd AI image](install.md).
-2. Start gdd AI image and choose **File › Open…**. To start from nothing, choose **File › New…** and click **Create**.
+1. [Install 朝晖影像](install.md).
+2. Start 朝晖影像 and choose **File › Open…**. To start from nothing, choose **File › New…** and click **Create**.
 3. Pick the **Horizontal Type Tool**, a selection tool or an adjustment, and work on the image. Every step is listed in the **History** panel and can be undone.
-4. Keep your layers with **File › Save As…** (PSD or gdd AI image), or make a flat copy with **File › Export › Export As…**.
+4. Keep your layers with **File › Save As…** (PSD or 朝晖影像), or make a flat copy with **File › Export › Export As…**.
 
 The guides walk through each of these:
 

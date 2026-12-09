@@ -6,7 +6,7 @@ This note goes with the review and completion of the Spanish catalog
 Spanish-speaking image editor already knows, fixed mistranslations, and made the register
 consistent. A later pass added the 1,276 runtime-only labels it still lacked. No proprietary
 translation resources, fonts, screenshots or user documents are included: every translation was
-written from the meaning of gdd AI image's own English label.
+written from the meaning of 朝晖影像's own English label.
 
 ## Register and style
 

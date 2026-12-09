@@ -14,9 +14,9 @@ fn binary() -> std::ffi::OsString {
     std::env::var_os("NEXTEST_BIN_EXE_gdd_ai_image_cli").unwrap_or_else(|| env!("CARGO_BIN_EXE_gdd-ai-image-cli").into())
 }
 
-/// The CLI, kept away from this machine's own gdd AI image settings, ArtCraft Launcher and feature
+/// The CLI, kept away from this machine's own 朝晖影像 settings, ArtCraft Launcher and feature
 /// flags: plain `mcp` works in the open app when the launcher's switch lets agents use it, and
-/// would otherwise find (or start) the developer's own gdd AI image. A test that needs a settings
+/// would otherwise find (or start) the developer's own 朝晖影像. A test that needs a settings
 /// folder of its own sets `PHOTOCRAFT_CONFIG_DIR` again; the last value wins.
 fn command() -> std::process::Command {
     let base = std::env::temp_dir().join(format!("pc-cli-it-isolated-{}", std::process::id()));

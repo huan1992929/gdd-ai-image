@@ -1,6 +1,6 @@
 ---
 title: Guides
-description: Step-by-step guides for the everyday tasks in gdd AI image.
+description: Step-by-step guides for the everyday tasks in 朝晖影像.
 order: 20
 verified: 0.8.2
 ---

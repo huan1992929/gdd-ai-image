@@ -1,4 +1,4 @@
-//! The Layers panel filter over gdd AI image's layers: what the app adds to `listed` (the fill rule,
+//! The Layers panel filter over 朝晖影像's layers: what the app adds to `listed` (the fill rule,
 //! missing links) and the control channel's reading of the criteria (`patched`).
 
 use craft::layers::ui::filter::{EffectKind, FilterBy, FilterKind, LayerAttribute, LayerFilter, SmartKind};

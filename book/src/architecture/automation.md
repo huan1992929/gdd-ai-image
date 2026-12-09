@@ -1,6 +1,6 @@
 # Automation architecture
 
-gdd AI image exposes the same engine through several transports:
+朝晖影像 exposes the same engine through several transports:
 
 ```text
 photocraft-cli commands/run/batch

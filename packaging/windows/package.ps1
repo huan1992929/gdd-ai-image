@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Build, sign and package gdd AI image for Windows.
+  Build, sign and package 朝晖影像 for Windows.
 
 .DESCRIPTION
   Produces, in $env:DIST (default: dist/release):
@@ -61,7 +61,7 @@ if (-not $Nightly) {
   if (-not $env:PHOTOCRAFT_BUILD_DATE) { $env:PHOTOCRAFT_BUILD_DATE = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd') }
 }
 
-Write-Output "gdd AI image $Version for Windows $Arch ($Target)"
+Write-Output "朝晖影像 $Version for Windows $Arch ($Target)"
 
 if ($Nightly) {
   & (Join-Path $PSScriptRoot 'nightly.ps1') -Arch $Arch -Version $Version -Target $Target -TargetDir $TargetDir -Dist $Dist -SkipBuild:$SkipBuild -BuildOnly:$BuildOnly
@@ -98,7 +98,7 @@ foreach ($check in @(@('gdd-ai-image.exe', 2), @('gdd-ai-image-cli.exe', 3))) {
   if ($h.Subsystem -ne $check[1]) { throw "$($check[0]) has PE subsystem $($h.Subsystem), expected $($check[1])" }
   Write-Output "ok $($check[0]): $Arch, PE subsystem $($h.Subsystem)"
 }
-if ((Get-Item -LiteralPath (Join-Path $Bin 'gdd-ai-image.exe')).VersionInfo.ProductName -eq 'gdd AI image Nightly') {
+if ((Get-Item -LiteralPath (Join-Path $Bin 'gdd-ai-image.exe')).VersionInfo.ProductName -eq '朝晖影像 Nightly') {
   throw 'a nightly executable cannot be packaged as stable'
 }
 $Stage = Join-Path $TargetDir "windows-package\$Arch"
@@ -124,7 +124,7 @@ if ($env:CRAFT_FONTS_DIR) {
 # ---- end font notices for the MSI --------------------------------------------------------------
 
 # ---- MSI ---------------------------------------------------------------------------------------
-# The setup wizard's art, drawn here from the app icon so the MSI shows gdd AI image rather than
+# The setup wizard's art, drawn here from the app icon so the MSI shows 朝晖影像 rather than
 # WiX's stock bitmaps: a 493x58 banner across the top of the inner pages (the page title is drawn
 # over its left side, so that stays white) and a 493x312 backdrop for the Welcome and Finish pages
 # (their text sits on the right; the left 164 px are ours). Both must be 24-bit BMPs.
@@ -220,7 +220,7 @@ Remove-Item -Recurse -Force $Check -ErrorAction SilentlyContinue
 # ---- debug symbols -----------------------------------------------------------------------------
 # The linker writes a PDB beside each exe, and the exe names it without a path (gdd_ai_image.pdb,
 # gdd_ai_image_cli.pdb). They ship as a separate, optional download so profilers (Windows Performance
-# Analyzer, Superluminal, Visual Studio) show gdd AI image's function names for the released
+# Analyzer, Superluminal, Visual Studio) show 朝晖影像's function names for the released
 # binaries (#688). Signing doesn't change the PDB signature an exe records, so they match the
 # signed exes; a rebuild of the same commit writes a PDB that doesn't.
 $Symbols = Join-Path $TargetDir "windows-package\gdd-ai-image-$Version-windows-$Arch-symbols"

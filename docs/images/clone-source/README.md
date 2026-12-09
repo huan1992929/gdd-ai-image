@@ -1,7 +1,7 @@
 # Clone source preview captures
 
 These screenshots use an original synthetic red circle on white, rendered offscreen with the
-gdd AI image `snapshot` example. UI and artwork: gdd AI image contributors, MIT OR Apache-2.0;
+朝晖影像 `snapshot` example. UI and artwork: 朝晖影像 contributors, MIT OR Apache-2.0;
 see the repository license files. No external artwork or fonts are included here.
 
 - `opacity-flow-before.png`: the original hover renderer, with full-strength preview despite

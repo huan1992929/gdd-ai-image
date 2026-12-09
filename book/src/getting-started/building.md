@@ -1,6 +1,6 @@
 # Building
 
-gdd AI image uses the Rust workspace at the repository root. Install the stable Rust toolchain, clone the repository, and run commands from that root.
+朝晖影像 uses the Rust workspace at the repository root. Install the stable Rust toolchain, clone the repository, and run commands from that root.
 
 On Linux, install the windowing, GL and GTK development packages first. The development guide's
 [Prerequisites](https://github.com/storytold/photocraft/blob/main/docs/development.md#prerequisites)

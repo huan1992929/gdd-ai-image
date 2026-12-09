@@ -1,8 +1,10 @@
-gdd AI image placeholder icon (the SVG, ICO, ICNS, and PNG files in this directory).
+朝晖影像 app icon (the SVG, ICO, ICNS, and PNG files in this directory).
 
-A solid green square with the letter G, drawn for this fork. It is not the upstream application's artwork. Licensed like the rest of this repository, under either of
+The raster icons are cropped from artwork supplied for this fork: an ink-blue and teal mountain scene in a white frame, with warm light at the lower right. The wordmark under that artwork is not included. The drawing has no sun disc and no rays. It is not the upstream application's artwork.
+
+Licensed like the rest of this repository, under either of
 
   * Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
   * MIT license (https://opensource.org/licenses/MIT)
 
-at your option. The letter is set in Inter Bold, which is covered by assets/fonts/OFL-Inter.txt.
+at your option.

@@ -1,6 +1,6 @@
 # Scratch disks and memory residency
 
-Native gdd AI image keeps pixel tiles in RAM and spills cold tiles to a configured scratch
+Native 朝晖影像 keeps pixel tiles in RAM and spills cold tiles to a configured scratch
 directory. A read or write guard keeps a tile resident while a consumer uses its bytes. Undo
 snapshots keep their copy-on-write tiles, including disk-backed tiles, until History States
 retires them. Web builds retain their explicit memory limit (capped like Memory Usage) and do not use a

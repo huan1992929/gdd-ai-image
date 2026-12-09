@@ -102,7 +102,7 @@ pub(crate) fn intercept(app: &mut PhotocraftApp, id: &str, params: &Value) -> Op
         return None;
     }
     let doc = st.doc.id;
-    // Contents already open in gdd AI image's own editor: the engine switches to that document.
+    // Contents already open in 朝晖影像's own editor: the engine switches to that document.
     if app.session.smart_links.iter().any(|link| link.parent == doc && link.contents_id == smart.contents_id) {
         return None;
     }
@@ -231,7 +231,7 @@ const CHOICES: [(Editor, &str, &str); 4] = [
     (Editor::VectorCraft, "vectorCraft", "VectorCraft"),
     (Editor::Illustrator, "illustrator", "Adobe Illustrator"),
     (Editor::Program, "program", "Other application"),
-    (Editor::Internal, "internal", "gdd AI image (internal editor)"),
+    (Editor::Internal, "internal", "朝晖影像 (internal editor)"),
 ];
 
 fn editor_id(editor: Editor) -> &'static str {
@@ -266,9 +266,9 @@ fn params(svg: bool) -> Vec<Param> {
         Param::new("program", Label::from(tr("Executable")), ParamKind::text("")).browse(PathKind::open_file(extensions)).visible_when("editor", "program"),
     );
     let saved = tr(if svg {
-        "Save to the opened SVG file. Each saved change becomes one undo step in gdd AI image."
+        "Save to the opened SVG file. Each saved change becomes one undo step in 朝晖影像."
     } else {
-        "Save to the opened original-format file. Each saved change becomes one undo step in gdd AI image."
+        "Save to the opened original-format file. Each saved change becomes one undo step in 朝晖影像."
     });
     rows.push(Param::read_only_text("savedNote", Label::Empty, Label::from(saved)).full_width());
     rows.push(

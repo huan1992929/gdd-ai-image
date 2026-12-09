@@ -1,4 +1,4 @@
-//! Inspect the title bar that the floating-window path actually draws, using gdd AI image's bundled mark.
+//! Inspect the title bar that the floating-window path actually draws, using 朝晖影像's bundled mark.
 
 use craft::ui::shell::{Title, TitleBar};
 use craft::window::policy::{CaptionFamily, Captions, Decision, Desktop, DesktopKind, Frame};

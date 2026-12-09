@@ -1,6 +1,6 @@
 //! Agents in the open window: the agent link follows Preferences › Integrations and the ArtCraft
 //! Launcher's switch without a restart. The link, the switch and the Agents page are the
-//! framework's (`craft::automation::agents`, `custom_rows::AGENTS_PAGE`); gdd AI image supplies what
+//! framework's (`craft::automation::agents`, `custom_rows::AGENTS_PAGE`); 朝晖影像 supplies what
 //! agent requests may read, write and run (`Services::agent_automation`).
 
 use craft::automation::agents::LinkProblem;

@@ -139,7 +139,7 @@ rustPlatform.buildRustPackage {
     mkdir -p "$app/MacOS" "$app/Resources"
     mv $out/bin/photocraft "$app/MacOS/gdd AI image"
     ln -s ../Applications/gdd AI image.app/Contents/MacOS/gdd AI image $out/bin/photocraft
-    cp assets/app-icon/gdd-ai-image.icns "$app/Resources/gdd AI image.icns"
+    cp assets/app-icon/gdd-ai-image.icns "$app/Resources/朝晖影像.icns"
     substitute packaging/macos/Info.plist.in "$app/Info.plist" \
       --subst-var-by VERSION ${version} --subst-var-by SHORT_VERSION ${lib.head (lib.splitString "-" version)} \
       --subst-var-by BUILD_SHA unknown \

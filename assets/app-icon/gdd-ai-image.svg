@@ -1,4 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#1B6B45"/>
-  <text x="256" y="348" text-anchor="middle" font-family="Inter, sans-serif" font-size="340" font-weight="700" fill="#F7F4EC">G</text>
+  <!-- Simplified scalable mark of the 朝晖影像 logo: ink-blue and teal mountains,
+       a white frame, warm light at the lower right. No sun disc and no rays.
+       The PNG, ICO and ICNS icons are cropped from the supplied artwork, not this drawing. -->
+  <rect width="512" height="512" rx="112" fill="#0C3E6E"/>
+  <rect x="78" y="78" width="356" height="356" rx="78" fill="none" stroke="#F4F7F8" stroke-width="22"/>
+  <g clip-path="url(#frame)">
+    <rect x="78" y="78" width="356" height="356" fill="#163E66"/>
+    <path d="M78 300 L150 210 L210 270 L280 150 L360 250 L434 190 L434 434 L78 434 Z" fill="#1F6A86"/>
+    <path d="M78 340 L140 250 L230 330 L300 220 L390 320 L434 280 L434 434 L78 434 Z" fill="#2E8C96"/>
+    <path d="M78 390 L160 310 L250 380 L330 300 L434 360 L434 434 L78 434 Z" fill="#123A5C"/>
+    <path d="M200 400 C260 360 320 390 434 340 L434 434 L200 434 Z" fill="#E7B07A" opacity="0.85"/>
+  </g>
+  <defs>
+    <clipPath id="frame">
+      <rect x="90" y="90" width="332" height="332" rx="68"/>
+    </clipPath>
+  </defs>
 </svg>

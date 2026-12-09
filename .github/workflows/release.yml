@@ -1,4 +1,4 @@
-name: gdd AI image release (unsigned dry run)
+name: 朝晖影像 release (unsigned dry run)
 
 on:
   # A nightly dry run on main: every release build except macOS, nothing signed or released
@@ -36,7 +36,7 @@ jobs:
       # Always a dry run: no signing, no draft release, no upload to the original authors' services.
       dry-run: true
       app-name: photocraft
-      app-title: gdd AI image
+      app-title: 朝晖影像
       craft-fonts-ref: cc9269cd8d8258785dac603fba3122e5d2556795
       version: ${{ inputs.version }}
       contributors-artifact: ${{ needs.credits.outputs.artifact-name }}

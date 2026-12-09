@@ -3,7 +3,7 @@
 //! contributors/contributors.json; nothing is read at run time. The framework's `AboutDialog` draws them.
 
 use craft::ui::dialog::DialogId;
-use craft::ui::patterns::form_dialogs::{AboutInfo, AboutLink, AboutTab, Contributor as CreditedPerson, Credits, HostedAbout, HostedReport, ModelCredit};
+use craft::ui::patterns::form_dialogs::{AboutInfo, AboutTab, Contributor as CreditedPerson, Credits, HostedAbout, HostedReport, ModelCredit};
 
 use crate::PhotocraftApp;
 
@@ -84,17 +84,9 @@ pub fn about_info(_app: &PhotocraftApp) -> AboutInfo {
 
 fn about_info_for(identity: crate::os_window::LaunchIdentity, version: String, commit: Option<&str>) -> AboutInfo {
     let nightly = identity == crate::os_window::LaunchIdentity::NightlyV1;
-    let mut links = vec![
-        AboutLink::new(tl!("gdd AI image website"), crate::links::APP_PAGE),
-        AboutLink::new(tl!("GitHub"), crate::links::GITHUB),
-    ];
-    if nightly {
-        // Opens only after a user click. No diagnostics, paths or documents are sent automatically.
-        links.push(AboutLink::new(tl!("Report a problem"), crate::links::ISSUES));
-    }
     let version = if nightly { nightly_about_version(&version, commit) } else { version };
-    AboutInfo::new(crate::os_window::name_for(identity), tl!("gdd AI image — an open-source, native image editor written in Rust."), version)
-        .links(links)
+    // No website, repository, or issue links. The name, version, and credits stay.
+    AboutInfo::new(crate::os_window::name_for(identity), tl!("朝晖影像 — an open-source, native image editor written in Rust."), version)
         .built_with("egui · wgpu · photocraft-engine")
 }
 
@@ -135,13 +127,10 @@ mod nightly_about_tests {
     #[test]
     fn stable_about_preserves_its_name_version_and_existing_links() {
         let info = about_info_for(LaunchIdentity::Stable, "0.23.1 (dev build)".into(), None);
-        let expected = AboutInfo::new("gdd AI image", "", "0.23.1 (dev build)".to_owned());
+        let expected = AboutInfo::new("朝晖影像", "", "0.23.1 (dev build)".to_owned());
         assert_eq!(info.app_name, expected.app_name);
         assert_eq!(info.version, expected.version);
-        assert_eq!(
-            info.links.iter().map(|link| link.url.as_str()).collect::<Vec<_>>(),
-            [crate::links::APP_PAGE, crate::links::GITHUB]
-        );
+        assert!(info.links.is_empty(), "About does not offer a website or repository");
         assert!(info.community.is_none());
     }
 
@@ -150,11 +139,10 @@ mod nightly_about_tests {
         let commit = "0123456789abcdef0123456789abcdef01234567";
         let version = "0.23.1-nightly.20261121.17.1.g0123456789ab";
         let info = about_info_for(LaunchIdentity::NightlyV1, version.into(), Some(commit));
-        let expected = AboutInfo::new("gdd AI image Nightly", "", nightly_about_version(version, Some(commit)));
+        let expected = AboutInfo::new("朝晖影像 Nightly", "", nightly_about_version(version, Some(commit)));
         assert_eq!(info.app_name, expected.app_name);
         assert_eq!(info.version, expected.version);
-        assert_eq!(info.links.len(), 3);
-        assert_eq!(info.links.last().unwrap().url, crate::links::ISSUES);
+        assert!(info.links.is_empty(), "About does not offer an issue tracker");
         assert!(info.community.is_none());
     }
 

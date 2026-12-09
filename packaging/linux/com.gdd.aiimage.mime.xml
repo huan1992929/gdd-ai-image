@@ -3,7 +3,7 @@
      Installed to /usr/share/mime/packages/ (update-mime-database runs on install). -->
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="application/x-gdd-ai-image">
-    <comment>gdd AI image document</comment>
+    <comment>朝晖影像 document</comment>
     <icon name="com.gdd.aiimage"/>
     <glob pattern="*.pcraft"/>
   </mime-type>

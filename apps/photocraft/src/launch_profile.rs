@@ -27,18 +27,18 @@ pub fn profile_spec() -> craft_nightly::AppProfileSpec {
 }
 
 /// App-specific stable installation and platform state paths that were fenced by the prior
-/// gdd AI image validator, in addition to the shared config/data/cache directory names.
+/// 朝晖影像 validator, in addition to the shared config/data/cache directory names.
 fn extra_install_roots(env: impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf> {
     let absolute = |key: &str| env(key).map(PathBuf::from).filter(|path| path.is_absolute());
     let mut roots = Vec::new();
     #[cfg(windows)]
     {
         if let Some(local) = absolute("LOCALAPPDATA") {
-            roots.push(local.join("Programs/gdd AI image"));
+            roots.push(local.join("Programs/朝晖影像"));
         }
         for key in ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"] {
             if let Some(base) = absolute(key) {
-                roots.push(base.join("gdd AI image"));
+                roots.push(base.join("朝晖影像"));
             }
         }
     }
@@ -64,7 +64,7 @@ fn extra_install_roots(env: impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf> {
 pub fn profile_spec_with_extra(extra_forbidden_roots: Vec<PathBuf>) -> craft_nightly::AppProfileSpec {
     craft_nightly::AppProfileSpec {
         app_id: APP_ID,
-        display_name: "gdd AI image",
+        display_name: "朝晖影像",
         stable_dir_names: STABLE_DIR_NAMES,
         stable_package_id: "com.gdd.aiimage",
         nightly_package_id: "com.gdd.aiimage.nightly",
@@ -106,8 +106,8 @@ mod tests {
         let roots = extra_install_roots(|_| Some(base.clone().into_os_string()));
         #[cfg(windows)]
         {
-            assert!(roots.contains(&base.join("Programs/gdd AI image")));
-            assert!(roots.contains(&base.join("gdd AI image")));
+            assert!(roots.contains(&base.join("Programs/朝晖影像")));
+            assert!(roots.contains(&base.join("朝晖影像")));
         }
         #[cfg(all(unix, not(target_os = "macos")))]
         {

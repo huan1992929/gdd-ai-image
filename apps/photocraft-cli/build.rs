@@ -34,8 +34,8 @@ fn main() -> std::io::Result<()> {
     // to `WindowsResource::new`, which reads the Cargo package version. A pre-release such as
     // `1.2.3-rc.1` stays in the strings; the numeric fields are `1.2.3.0`.
     res.set_icon("../../assets/app-icon/gdd-ai-image.ico")
-        .set("ProductName", "gdd AI image")
-        .set("FileDescription", "gdd AI image command-line interface")
+        .set("ProductName", "朝晖影像")
+        .set("FileDescription", "朝晖影像 command-line interface")
         .set("CompanyName", "Learning Machines LLC")
         .set("LegalCopyright", "Copyright (c) the PhotoCraft authors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "gdd-ai-image-cli.exe")

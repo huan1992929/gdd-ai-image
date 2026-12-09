@@ -18,8 +18,8 @@ Workspace applications are:
 
 | Application | Path | Purpose |
 |---|---|---|
-| gdd AI image desktop | `apps/photocraft` | eframe/wgpu application and loopback control server |
-| gdd AI image CLI | `apps/photocraft-cli` | Convert, inspect, run, batch, JSON-lines serve, and MCP |
-| gdd AI image web | `apps/photocraft-web` | The UI and engine compiled for WebAssembly |
+| 朝晖影像 desktop | `apps/photocraft` | eframe/wgpu application and loopback control server |
+| 朝晖影像 CLI | `apps/photocraft-cli` | Convert, inspect, run, batch, JSON-lines serve, and MCP |
+| 朝晖影像 web | `apps/photocraft-web` | The UI and engine compiled for WebAssembly |
 
 New crates must be registered in `xtask/src/layers.rs`. Nothing below `ui-egui` may depend on egui, eframe, winit, or rfd. The `psd` and `codecs` crates have additional independence requirements documented in [`AGENTS.md`](https://github.com/storytold/photocraft/blob/main/AGENTS.md).

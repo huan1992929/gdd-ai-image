@@ -1,4 +1,4 @@
-//! The mark a Layers panel row carries from the document: a warning on an adjustment gdd AI image
+//! The mark a Layers panel row carries from the document: a warning on an adjustment 朝晖影像
 //! keeps as imported but cannot render (#6541).
 
 use craft::layers::ui::tree::LayerTree;

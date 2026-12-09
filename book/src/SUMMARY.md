@@ -1,6 +1,6 @@
 # Summary
 
-[gdd AI image Documentation](README.md)
+[朝晖影像 Documentation](README.md)
 
 # Getting started
 

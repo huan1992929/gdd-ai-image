@@ -30,7 +30,7 @@ fn mode_name(mode: TransformMode) -> &'static str {
     }
 }
 
-/// The app's warp as the framework session holds it in the Warp phase: gdd AI image's [`Warp`](photocraft_geom::warp::Warp)
+/// The app's warp as the framework session holds it in the Warp phase: 朝晖影像's [`Warp`](photocraft_geom::warp::Warp)
 /// with the control mesh the imaging warp grid edits, copied once when the warp is made.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SessionWarp {
@@ -124,7 +124,7 @@ impl DocMap {
     }
 }
 
-/// Free Transform in progress: the framework session (box, mode, warp, undo steps) and what gdd AI image
+/// Free Transform in progress: the framework session (box, mode, warp, undo steps) and what 朝晖影像
 /// adds to say what the box moves.
 #[derive(Clone, Debug)]
 pub struct FreeTransform {

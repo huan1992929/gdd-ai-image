@@ -1,4 +1,4 @@
-//! Format-neutral sensor data consumed by gdd AI image's develop pipeline.
+//! Format-neutral sensor data consumed by 朝晖影像's develop pipeline.
 
 use crate::RawFormat;
 use crate::color::ColorInfo;

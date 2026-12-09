@@ -262,7 +262,7 @@ impl PhotocraftApp {
                 }
             }
             Err(e) => {
-                if id == "file.scripts.imageProcessor" && e == "There were no source files that could be opened by gdd AI image." {
+                if id == "file.scripts.imageProcessor" && e == "There were no source files that could be opened by 朝晖影像." {
                     crate::dialogs::alerts::alert(self, e.clone());
                 }
                 let quick_mask_refusal = photocraft_engine::channel_cmds::BITMAP_QUICK_MASK_REFUSAL;
@@ -611,7 +611,7 @@ mod image_processor_empty_source_tests {
         crate::dialogs::confirm(&mut app, &ctx, id).unwrap();
         assert!(app.framework.dialogs.get_dyn(id).is_none());
         assert_eq!(crate::dialogs::alerts::alerts(&app).len(), 1);
-        assert_eq!(app.ui.status, "There were no source files that could be opened by gdd AI image.");
+        assert_eq!(app.ui.status, "There were no source files that could be opened by 朝晖影像.");
         assert!(!output.exists());
     }
 }
